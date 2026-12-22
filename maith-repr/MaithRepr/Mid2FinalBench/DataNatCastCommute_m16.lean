@@ -1,4 +1,7 @@
+import MaithRepr.Basic
 import MaithRepr.Mid2FinalSrc.DataNatCastCommute
+
+open MaithRepr.R
 
 variable {α : Type*}
 namespace SemiconjBy

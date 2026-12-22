@@ -1,4 +1,7 @@
+import MaithRepr.Basic
 import MaithRepr.Mid2FinalSrc.CombinatoricsAdditiveAPThreeBehrend
+
+open MaithRepr.R
 
 open Nat hiding log
 open Finset Metric Real WithLp

@@ -17,7 +17,14 @@
   * `finish`                     — try a fixed battery of closers and report
                                    which one worked.
 -/
-import Mathlib
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.DepRewrite
+import Mathlib.Tactic.NormNum.Basic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring.RingNF
+import Mathlib.Tactic.Ring.Basic
+import Mathlib.Tactic.Linarith.Frontend
+import Mathlib.Tactic.Positivity.Core
 
 namespace MaithRepr
 namespace R

@@ -1,4 +1,7 @@
+import MaithRepr.Basic
 import MaithRepr.Mid2FinalSrc.DataMatrixBasis
+
+open MaithRepr.R
 
 variable {l m n o : Type*}
 variable {R S α β γ : Type*}

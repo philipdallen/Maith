@@ -1,4 +1,7 @@
+import MaithRepr.Basic
 import MaithRepr.Mid2FinalSrc.CombinatoricsSimpleGraphOperations
+
+open MaithRepr.R
 
 open Finset
 namespace SimpleGraph

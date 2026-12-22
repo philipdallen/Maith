@@ -1,4 +1,7 @@
+import MaithRepr.Basic
 import MaithRepr.Mid2FinalSrc.DataMultisetBasic
+
+open MaithRepr.R
 
 universe v
 open List Subtype Nat Function

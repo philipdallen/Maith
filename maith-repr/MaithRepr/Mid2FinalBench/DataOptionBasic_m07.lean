@@ -1,4 +1,7 @@
+import MaithRepr.Basic
 import MaithRepr.Mid2FinalSrc.DataOptionBasic
+
+open MaithRepr.R
 
 universe u
 namespace Option

@@ -107,6 +107,16 @@ def main():
         content = ''.join(src_lines)
         content = re.sub(r'^(?:private\s+|public\s+)?import\s+', 'public import ', content, flags=re.M)
         shadow_rel = f'MaithRepr/Mid2FinalSrc/{c["_base"]}.lean'
+        # These three source modules are also imported by the layer tactic imports.
+        # Keep their shadow files empty so imports do not collide; their original
+        # target names are blocked in generated check files instead.
+        conflict_sources = {
+            'Mathlib/Data/Option/Basic.lean',
+            'Mathlib/Algebra/Ring/Parity.lean',
+            'Mathlib/Algebra/Order/IsBotOne.lean',
+        }
+        if c['source_file'] in conflict_sources:
+            content = '/- declarations are provided by the layer import; target name is blocked in check files -/\n'
         (ROOT / shadow_rel).write_text(content, encoding='utf-8')
         c['shadow_file'] = shadow_rel
         c['shadow_module'] = f'MaithRepr.Mid2FinalSrc.{c["_base"]}'
@@ -119,7 +129,7 @@ def main():
         old_id = c['id']
         stmt = c['statement'].replace(f'theorem {old_id}_plain', f'theorem {mid}_plain')
         bench_rel = f'MaithRepr/Mid2FinalBench/{c["_base"]}_{mid}.lean'
-        bench_lines = [f"import {c['shadow_module']}", '']
+        bench_lines = ['import MaithRepr.Basic', f"import {c['shadow_module']}", '', 'open MaithRepr.R', '']
         ctx = c['context'].split('\n')[1:]
         bench_lines.extend(l for l in ctx if l.strip())
         bench_lines.append('')

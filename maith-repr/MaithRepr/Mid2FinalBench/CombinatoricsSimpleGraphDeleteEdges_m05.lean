@@ -1,4 +1,7 @@
+import MaithRepr.Basic
 import MaithRepr.Mid2FinalSrc.CombinatoricsSimpleGraphDeleteEdges
+
+open MaithRepr.R
 
 open Finset Fintype
 namespace SimpleGraph

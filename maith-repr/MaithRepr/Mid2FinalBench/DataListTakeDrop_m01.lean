@@ -1,4 +1,7 @@
+import MaithRepr.Basic
 import MaithRepr.Mid2FinalSrc.DataListTakeDrop
+
+open MaithRepr.R
 
 open Function
 open Nat hiding one_pos

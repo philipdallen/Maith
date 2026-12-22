@@ -304,7 +304,7 @@ def build(args):
                 raise RuntimeError(f'cannot mark private for {src_rel}:{c["source_line"]}: {line!r}')
             lines[idx] = m.group(1) + 'private ' + m.group(2) + m.group(3) + line[m.end():]
             # write bench file
-            bench_lines = [f"import {c['shadow_module']}", '']
+            bench_lines = ['import MaithRepr.Basic', f"import {c['shadow_module']}", '', 'open MaithRepr.R', '']
             ctx = c['context'].split('\n')[1:]  # drop source comment
             bench_lines.extend(l for l in ctx if l.strip())
             bench_lines.append('')

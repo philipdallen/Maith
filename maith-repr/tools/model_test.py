@@ -214,8 +214,13 @@ def validate_proof(proof: str | None, condition: str, spec: dict) -> list[str]:
     return errors
 
 
-def make_check_file(lemma: dict, proof: str) -> str:
-    """Copy the bench file and replace the target `_plain` proof body."""
+def make_check_file(lemma: dict, proof: str, include_layer: bool = False) -> str:
+    """Copy the bench file and replace the target `_plain` proof body.
+
+    When ``include_layer`` is true (conditions C and C2), ensure the layer is
+    imported and opened in the generated check file even if the bench file does
+    not already do so.
+    """
     src_path = ROOT / lemma["file"]
     lines = src_path.read_text(encoding="utf-8").splitlines()
     target = lemma["id"] + "_plain"
@@ -247,7 +252,43 @@ def make_check_file(lemma: dict, proof: str) -> str:
     new_lines.append(before + ":= by")
     new_lines.extend(proof_lines)
     new_lines.extend(lines[k:])
-    return "\n".join(new_lines) + "\n"
+    check_text = "\n".join(new_lines) + "\n"
+    if include_layer:
+        clines = check_text.splitlines()
+        if not any(ln.strip() == "import MaithRepr.Basic" for ln in clines):
+            clines.insert(0, "import MaithRepr.Basic")
+        if not any(ln.strip() == "open MaithRepr.R" for ln in clines):
+            last_import = 0
+            for idx, ln in enumerate(clines):
+                if ln.strip().startswith("import "):
+                    last_import = idx
+                elif ln.strip() and last_import:
+                    break
+            if last_import == 0:
+                clines.insert(0, "open MaithRepr.R")
+            else:
+                clines.insert(last_import + 1, "")
+                clines.insert(last_import + 2, "open MaithRepr.R")
+        # The layer's tactic imports load three original Mathlib modules whose
+        # target theorems are hidden in the shadow bench copies.  Block those
+        # original names in the check environment so the target cannot be used.
+        leaked = {
+            "m07": ["exists_mem_map", "Option.exists_mem_map"],
+            "m08": ["odd_neg_one"],
+            "m18": ["one_min"],
+        }.get(lemma.get("id"), [])
+        if leaked:
+            target = lemma["id"] + "_plain"
+            ins = next((i for i, ln in enumerate(clines)
+                        if re.match(rf"^\s*theorem\s+{re.escape(target)}\b", ln)), None)
+            if ins is not None:
+                macros = []
+                for name in leaked:
+                    for variant in (name, "_root_." + name):
+                        macros.append(f'local macro "{variant}" : term => `(by exfalso; omega)')
+                clines[ins:ins] = macros
+        check_text = "\n".join(clines) + "\n"
+    return check_text
 
 
 def compile_proof(lemma: dict, proof: str, timeout: int = 180) -> dict:

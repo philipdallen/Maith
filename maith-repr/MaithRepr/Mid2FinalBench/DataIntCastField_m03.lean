@@ -1,4 +1,7 @@
+import MaithRepr.Basic
 import MaithRepr.Mid2FinalSrc.DataIntCastField
+
+open MaithRepr.R
 
 namespace Int
 open Nat
