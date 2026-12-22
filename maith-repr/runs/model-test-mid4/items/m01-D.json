@@ -1,0 +1,209 @@
+{
+  "lemma": "m01",
+  "group": "List",
+  "file": "MaithRepr/Mid2FinalBench/DataListTakeDrop_m01.lean",
+  "statement": "theorem m01_plain (l : List α) (i : ℕ) (h : i < l.length) :\n    l.take i ++ [l[i]] = l.take (i + 1)",
+  "condition": "D",
+  "condition_name": "representation layer required",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/List/TakeDrop.lean\nopen Function\nopen Nat hiding one_pos\nnamespace List\nuniverse u v w\nvariable {ι : Type*} {α : Type u} {β : Type v} {γ : Type w} {l₁ l₂ : List α}\n```\n\nTheorem statement:\n```lean\ntheorem m01_plain (l : List α) (i : ℕ) (h : i < l.length) :\n    l.take i ++ [l[i]] = l.take (i + 1)\n  <your proof body goes here>\n```\n\nCondition D — representation layer required:\n- The proof must use at least one MaithRepr construct: `steps`, `calc_block`, `close_from`, `unfold_norm`, or `finish`. A plain `simp`, `omega`, `decide`, or other proof with no layer construct is rejected.\n- You may mix layer constructs with plain Lean tactics. The checker imports `MaithRepr.Basic` and runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nMaithRepr construct reference. The checker imports `MaithRepr.Basic` and runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "aeed296f0b06fb7fc660f5ee11a07ec7cc8c3541f503ecb8b742b02386feed47",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "induction i generalizing l with\n| zero => simp\n| succ i ih =>\n  cases l with\n  | nil => simp at h\n  | cons a l =>\n    simp only [length_cons, Nat.succ_lt_succ_iff] at h\n    finish [take_succ_cons, cons_append, ih l h]",
+  "final_proof_chars": 203,
+  "used_layer": [
+    "finish"
+  ],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1,
+      "reply": "```lean\n  induction i generalizing l with\n  | zero => simp\n  | succ i ih =>\n    cases l with\n    | nil => simp at h\n    | cons a l =>\n      simp only [length_cons, Nat.succ_lt_succ_iff] at h\n      simp only [take_succ_cons, cons_append, cons.injEq, and_true]\n      exact ih l h\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "induction i generalizing l with\n| zero => simp\n| succ i ih =>\n  cases l with\n  | nil => simp at h\n  | cons a l =>\n    simp only [length_cons, Nat.succ_lt_succ_iff] at h\n    simp only [take_succ_cons, cons_append, cons.injEq, and_true]\n    exact ih l h",
+      "proof_info": {
+        "chars": 233,
+        "lines": 9,
+        "names": 6,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [
+        "This condition requires at least one MaithRepr layer construct: `steps`, `calc_block`, `close_from`, `unfold_norm`, or `finish`."
+      ],
+      "compile": {
+        "compile_attempted": false,
+        "compile_success": false,
+        "compiler_returncode": null,
+        "compiler_output": "",
+        "build_ms": 0,
+        "check_file": null
+      },
+      "success": false,
+      "checker_error": "This condition requires at least one MaithRepr layer construct: `steps`, `calc_block`, `close_from`, `unfold_norm`, or `finish`."
+    },
+    {
+      "phase": "repair",
+      "call_index": 2,
+      "reply": "```lean\n  induction i generalizing l with\n  | zero => simp\n  | succ i ih =>\n    cases l with\n    | nil => simp at h\n    | cons a l =>\n      simp only [length_cons, Nat.succ_lt_succ_iff] at h\n      finish [take_succ_cons, cons_append, ih l h]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "induction i generalizing l with\n| zero => simp\n| succ i ih =>\n  cases l with\n  | nil => simp at h\n  | cons a l =>\n    simp only [length_cons, Nat.succ_lt_succ_iff] at h\n    finish [take_succ_cons, cons_append, ih l h]",
+      "proof_info": {
+        "chars": 203,
+        "lines": 8,
+        "names": 4,
+        "used_layer": [
+          "finish"
+        ],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_258147_4.lean:15:9: error: unsolved goals\ncase zero\nα : Type u\nl : List α\nh : 0 < l.length\n⊢ [l[0]] = take 1 l\nfinish: closed by `simp [take_succ_cons, cons_append, ih l h]`\n",
+        "build_ms": 2776,
+        "check_file": "import MaithRepr.Basic\nimport MaithRepr.Mid2FinalSrc.DataListTakeDrop\n\nopen MaithRepr.R\n\nopen Function\nopen Nat hiding one_pos\nnamespace List\nuniverse u v w\nvariable {ι : Type*} {α : Type u} {β : Type v} {γ : Type w} {l₁ l₂ : List α}\n\ntheorem m01_plain (l : List α) (i : ℕ) (h : i < l.length) :\n    l.take i ++ [l[i]] = l.take (i + 1) := by\n  induction i generalizing l with\n  | zero => simp\n  | succ i ih =>\n    cases l with\n    | nil => simp at h\n    | cons a l =>\n      simp only [length_cons, Nat.succ_lt_succ_iff] at h\n      finish [take_succ_cons, cons_append, ih l h]\nend List\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_258147_4.lean:15:9: error: unsolved goals\ncase zero\nα : Type u\nl : List α\nh : 0 < l.length\n⊢ [l[0]] = take 1 l\nfinish: closed by `simp [take_succ_cons, cons_append, ih l h]`"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1,
+      "lemma": "m01",
+      "condition": "D",
+      "phase": "initial",
+      "started_at": "2026-12-22T13:33:49+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/List/TakeDrop.lean\nopen Function\nopen Nat hiding one_pos\nnamespace List\nuniverse u v w\nvariable {ι : Type*} {α : Type u} {β : Type v} {γ : Type w} {l₁ l₂ : List α}\n```\n\nTheorem statement:\n```lean\ntheorem m01_plain (l : List α) (i : ℕ) (h : i < l.length) :\n    l.take i ++ [l[i]] = l.take (i + 1)\n  <your proof body goes here>\n```\n\nCondition D — representation layer required:\n- The proof must use at least one MaithRepr construct: `steps`, `calc_block`, `close_from`, `unfold_norm`, or `finish`. A plain `simp`, `omega`, `decide`, or other proof with no layer construct is rejected.\n- You may mix layer constructs with plain Lean tactics. The checker imports `MaithRepr.Basic` and runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nMaithRepr construct reference. The checker imports `MaithRepr.Basic` and runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  induction i generalizing l with\n  | zero => simp\n  | succ i ih =>\n    cases l with\n    | nil => simp at h\n    | cons a l =>\n      simp only [length_cons, Nat.succ_lt_succ_iff] at h\n      simp only [take_succ_cons, cons_append, cons.injEq, and_true]\n      exact ih l h\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 93,
+        "prompt_tokens": 850,
+        "total_tokens": 943,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 256,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 8.630664e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 8.630664e-05,
+          "upstream_inference_prompt_cost": 5.896464e-05,
+          "upstream_inference_completions_cost": 2.7342e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 938,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 2,
+      "lemma": "m01",
+      "condition": "D",
+      "phase": "repair",
+      "started_at": "2026-12-22T13:33:50+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/List/TakeDrop.lean\nopen Function\nopen Nat hiding one_pos\nnamespace List\nuniverse u v w\nvariable {ι : Type*} {α : Type u} {β : Type v} {γ : Type w} {l₁ l₂ : List α}\n```\n\nTheorem statement:\n```lean\ntheorem m01_plain (l : List α) (i : ℕ) (h : i < l.length) :\n    l.take i ++ [l[i]] = l.take (i + 1)\n  <your proof body goes here>\n```\n\nCondition D — representation layer required:\n- The proof must use at least one MaithRepr construct: `steps`, `calc_block`, `close_from`, `unfold_norm`, or `finish`. A plain `simp`, `omega`, `decide`, or other proof with no layer construct is rejected.\n- You may mix layer constructs with plain Lean tactics. The checker imports `MaithRepr.Basic` and runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nMaithRepr construct reference. The checker imports `MaithRepr.Basic` and runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  induction i generalizing l with\n  | zero => simp\n  | succ i ih =>\n    cases l with\n    | nil => simp at h\n    | cons a l =>\n      simp only [length_cons, Nat.succ_lt_succ_iff] at h\n      simp only [take_succ_cons, cons_append, cons.injEq, and_true]\n      exact ih l h\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\nThis condition requires at least one MaithRepr layer construct: `steps`, `calc_block`, `close_from`, `unfold_norm`, or `finish`.\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  induction i generalizing l with\n  | zero => simp\n  | succ i ih =>\n    cases l with\n    | nil => simp at h\n    | cons a l =>\n      simp only [length_cons, Nat.succ_lt_succ_iff] at h\n      finish [take_succ_cons, cons_append, ih l h]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 82,
+        "prompt_tokens": 1041,
+        "total_tokens": 1123,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 896,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 4.095224e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.095224e-05,
+          "upstream_inference_prompt_cost": 1.684424e-05,
+          "upstream_inference_completions_cost": 2.4108e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1011,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T13:33:52+00:00"
+}

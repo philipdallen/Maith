@@ -1,0 +1,210 @@
+{
+  "lemma": "m11",
+  "group": "SimpleGraph",
+  "file": "MaithRepr/Mid2FinalBench/CombinatoricsSimpleGraphOperations_m11.lean",
+  "statement": "theorem m11_plain {w : V} (hw : w ≠ t) :\n    (G.replaceVertex s t).Adj t w ↔ G.Adj s w",
+  "condition": "D",
+  "condition_name": "representation layer required",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/SimpleGraph/Operations.lean\nopen Finset\nnamespace SimpleGraph\nvariable {V : Type*} (G : SimpleGraph V) (s t : V)\nvariable [DecidableEq V]\nvariable {t}\n```\n\nTheorem statement:\n```lean\ntheorem m11_plain {w : V} (hw : w ≠ t) :\n    (G.replaceVertex s t).Adj t w ↔ G.Adj s w\n  <your proof body goes here>\n```\n\nCondition D — representation layer required:\n- The proof must use at least one MaithRepr construct: `steps`, `calc_block`, `close_from`, `unfold_norm`, or `finish`. A plain `simp`, `omega`, `decide`, or other proof with no layer construct is rejected.\n- You may mix layer constructs with plain Lean tactics. The checker imports `MaithRepr.Basic` and runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nMaithRepr construct reference. The checker imports `MaithRepr.Basic` and runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "c27d4bcc4c1f3b792acfe3fbe5f1ce461103de3fa910c4ad16a4b287a689ea13",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "unfold_norm [SimpleGraph.replaceVertex]\nconstructor\n· intro h\n  rcases h with h | h\n  · exact h.1\n  · exact absurd hw h.1\n· intro h\n  exact Or.inl ⟨h, hw⟩",
+  "final_proof_chars": 146,
+  "used_layer": [
+    "steps",
+    "unfold_norm"
+  ],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 19,
+      "reply": "```lean\n  steps [SimpleGraph.replaceVertex_adj]\n  constructor\n  · intro h\n    rcases h with h | h\n    · exact h.1\n    · exact absurd hw h.1\n  · intro h\n    exact Or.inl ⟨h, hw⟩\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "steps [SimpleGraph.replaceVertex_adj]\nconstructor\n· intro h\n  rcases h with h | h\n  · exact h.1\n  · exact absurd hw h.1\n· intro h\n  exact Or.inl ⟨h, hw⟩",
+      "proof_info": {
+        "chars": 144,
+        "lines": 8,
+        "names": 4,
+        "used_layer": [
+          "steps"
+        ],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_258147_11.lean:14:2: error: steps: step 1 of 1 failed (rule `SimpleGraph.replaceVertex_adj`).\n  goal at that step:\n  (G.replaceVertex s t).Adj t w ↔ G.Adj s w\n  detail: internal exception #5\n",
+        "build_ms": 2530,
+        "check_file": "import MaithRepr.Basic\nimport MaithRepr.Mid2FinalSrc.CombinatoricsSimpleGraphOperations\n\nopen MaithRepr.R\n\nopen Finset\nnamespace SimpleGraph\nvariable {V : Type*} (G : SimpleGraph V) (s t : V)\nvariable [DecidableEq V]\nvariable {t}\n\ntheorem m11_plain {w : V} (hw : w ≠ t) :\n    (G.replaceVertex s t).Adj t w ↔ G.Adj s w := by\n  steps [SimpleGraph.replaceVertex_adj]\n  constructor\n  · intro h\n    rcases h with h | h\n    · exact h.1\n    · exact absurd hw h.1\n  · intro h\n    exact Or.inl ⟨h, hw⟩\nend SimpleGraph\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_258147_11.lean:14:2: error: steps: step 1 of 1 failed (rule `SimpleGraph.replaceVertex_adj`).\n  goal at that step:\n  (G.replaceVertex s t).Adj t w ↔ G.Adj s w\n  detail: internal exception #5"
+    },
+    {
+      "phase": "repair",
+      "call_index": 20,
+      "reply": "```lean\n  unfold_norm [SimpleGraph.replaceVertex]\n  constructor\n  · intro h\n    rcases h with h | h\n    · exact h.1\n    · exact absurd hw h.1\n  · intro h\n    exact Or.inl ⟨h, hw⟩\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "unfold_norm [SimpleGraph.replaceVertex]\nconstructor\n· intro h\n  rcases h with h | h\n  · exact h.1\n  · exact absurd hw h.1\n· intro h\n  exact Or.inl ⟨h, hw⟩",
+      "proof_info": {
+        "chars": 146,
+        "lines": 8,
+        "names": 4,
+        "used_layer": [
+          "unfold_norm"
+        ],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_258147_15.lean:15:2: error: Tactic `constructor` failed: target is not an inductive datatype\n\nV : Type u_1\nG : SimpleGraph V\ns t : V\ninst✝ : DecidableEq V\nw : V\nhw : w ≠ t\n⊢ G.Adj s w → ¬w = t\n",
+        "build_ms": 2536,
+        "check_file": "import MaithRepr.Basic\nimport MaithRepr.Mid2FinalSrc.CombinatoricsSimpleGraphOperations\n\nopen MaithRepr.R\n\nopen Finset\nnamespace SimpleGraph\nvariable {V : Type*} (G : SimpleGraph V) (s t : V)\nvariable [DecidableEq V]\nvariable {t}\n\ntheorem m11_plain {w : V} (hw : w ≠ t) :\n    (G.replaceVertex s t).Adj t w ↔ G.Adj s w := by\n  unfold_norm [SimpleGraph.replaceVertex]\n  constructor\n  · intro h\n    rcases h with h | h\n    · exact h.1\n    · exact absurd hw h.1\n  · intro h\n    exact Or.inl ⟨h, hw⟩\nend SimpleGraph\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_258147_15.lean:15:2: error: Tactic `constructor` failed: target is not an inductive datatype\n\nV : Type u_1\nG : SimpleGraph V\ns t : V\ninst✝ : DecidableEq V\nw : V\nhw : w ≠ t\n⊢ G.Adj s w → ¬w = t"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 19,
+      "lemma": "m11",
+      "condition": "D",
+      "phase": "initial",
+      "started_at": "2026-12-22T13:33:56+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/SimpleGraph/Operations.lean\nopen Finset\nnamespace SimpleGraph\nvariable {V : Type*} (G : SimpleGraph V) (s t : V)\nvariable [DecidableEq V]\nvariable {t}\n```\n\nTheorem statement:\n```lean\ntheorem m11_plain {w : V} (hw : w ≠ t) :\n    (G.replaceVertex s t).Adj t w ↔ G.Adj s w\n  <your proof body goes here>\n```\n\nCondition D — representation layer required:\n- The proof must use at least one MaithRepr construct: `steps`, `calc_block`, `close_from`, `unfold_norm`, or `finish`. A plain `simp`, `omega`, `decide`, or other proof with no layer construct is rejected.\n- You may mix layer constructs with plain Lean tactics. The checker imports `MaithRepr.Basic` and runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nMaithRepr construct reference. The checker imports `MaithRepr.Basic` and runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  steps [SimpleGraph.replaceVertex_adj]\n  constructor\n  · intro h\n    rcases h with h | h\n    · exact h.1\n    · exact absurd hw h.1\n  · intro h\n    exact Or.inl ⟨h, hw⟩\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 66,
+        "prompt_tokens": 831,
+        "total_tokens": 897,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.000100842,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.000100842,
+          "upstream_inference_prompt_cost": 8.1438e-05,
+          "upstream_inference_completions_cost": 1.9404e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 797,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 20,
+      "lemma": "m11",
+      "condition": "D",
+      "phase": "repair",
+      "started_at": "2026-12-22T13:34:00+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/SimpleGraph/Operations.lean\nopen Finset\nnamespace SimpleGraph\nvariable {V : Type*} (G : SimpleGraph V) (s t : V)\nvariable [DecidableEq V]\nvariable {t}\n```\n\nTheorem statement:\n```lean\ntheorem m11_plain {w : V} (hw : w ≠ t) :\n    (G.replaceVertex s t).Adj t w ↔ G.Adj s w\n  <your proof body goes here>\n```\n\nCondition D — representation layer required:\n- The proof must use at least one MaithRepr construct: `steps`, `calc_block`, `close_from`, `unfold_norm`, or `finish`. A plain `simp`, `omega`, `decide`, or other proof with no layer construct is rejected.\n- You may mix layer constructs with plain Lean tactics. The checker imports `MaithRepr.Basic` and runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nMaithRepr construct reference. The checker imports `MaithRepr.Basic` and runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  steps [SimpleGraph.replaceVertex_adj]\n  constructor\n  · intro h\n    rcases h with h | h\n    · exact h.1\n    · exact absurd hw h.1\n  · intro h\n    exact Or.inl ⟨h, hw⟩\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_258147_11.lean:14:2: error: steps: step 1 of 1 failed (rule `SimpleGraph.replaceVertex_adj`).\n  goal at that step:\n  (G.replaceVertex s t).Adj t w ↔ G.Adj s w\n  detail: internal exception #5\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  unfold_norm [SimpleGraph.replaceVertex]\n  constructor\n  · intro h\n    rcases h with h | h\n    · exact h.1\n    · exact absurd hw h.1\n  · intro h\n    exact Or.inl ⟨h, hw⟩\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 66,
+        "prompt_tokens": 1054,
+        "total_tokens": 1120,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 768,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 4.968992e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.968992e-05,
+          "upstream_inference_prompt_cost": 3.028592e-05,
+          "upstream_inference_completions_cost": 1.9404e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 737,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T13:34:02+00:00"
+}

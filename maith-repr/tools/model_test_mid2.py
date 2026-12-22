@@ -22,7 +22,7 @@ BASE_SPEC = ROOT / 'tools' / 'model_test_hard_prompts.json'
 CANDIDATES = ROOT / 'tools' / 'model_test_mid2_candidates.json'
 FINAL_SPEC = ROOT / 'tools' / 'model_test_mid2_prompts.json'
 OUT_ROOT = ROOT / 'runs' / 'model-test-mid2'
-COND_ORDER = ['A', 'B', 'C', 'C2']
+COND_ORDER = ['A', 'B', 'C', 'C2', 'D']
 CHEAT_SHEET = ("One-line cheat sheet (five MaithRepr constructs): "
                "`steps [h1, ← h2, h3]` (rewrite chain), "
                "`calc_block | h1 | h2` (vertical rewrite chain), "
@@ -86,7 +86,7 @@ _tmp_lock = threading.Lock()
 def compile_proof(lemma: dict, proof: str, timeout: int = 180, condition: str | None = None) -> dict:
     global _tmp_counter
     try:
-        check_text = mt.make_check_file(lemma, proof, include_layer=condition in ('C', 'C2'))
+        check_text = mt.make_check_file(lemma, proof, include_layer=condition in ('C', 'C2', 'D'))
         tmp_dir = ROOT / 'MaithRepr' / 'Mid2Tmp'
         tmp_dir.mkdir(parents=True, exist_ok=True)
         with _tmp_lock:
