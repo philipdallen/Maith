@@ -197,6 +197,14 @@ consumers still overrides the default.
 
 > Note: exact Python binary and lake paths vary by machine. See `AGENTS_LOCAL.md`.
 
+## Model-test protocol (MaithRepr layer)
+
+- Before any scored run, run a positive control: a known-good file that compiles with every construct in scope, and the same file with the import removed must fail. A condition with no passing control is not scored.
+- After any checker or wiring fix, replay saved failed attempts under the fixed checker and report how many flip. Post-hoc replays never change an old run's score.
+- Report blocked items as blocked, not as model failures. If a dependency stops an item, say so.
+- Audit axioms on every accepted proof: no `sorry`, no new axioms, and only the standard ones. Fail the run if this check fails.
+- Do not merge or retune a run's numbers after a replay.
+
 ## Git workflow
 
 **Working branch: `main` (convention changed 2026-09-22).** All work lands on

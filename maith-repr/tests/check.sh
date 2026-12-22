@@ -62,6 +62,19 @@ else
   bad "layer usage control failed"
 fi
 
+step "rule fixtures (tests/test_rules.py)"
+if python3 tests/test_rules.py -v >/tmp/maith_rules_tests.log 2>&1; then
+  if grep -q "Ran 2 tests" /tmp/maith_rules_tests.log && grep -q "^OK$" /tmp/maith_rules_tests.log; then
+    ok "2 rule tests passed (sorry audit caught; no-import control failed)"
+  else
+    tail -30 /tmp/maith_rules_tests.log
+    bad "expected 2 rule tests to pass"
+  fi
+else
+  tail -40 /tmp/maith_rules_tests.log
+  bad "rule fixtures tests failed"
+fi
+
 step "diagnostics (tests/Diagnostics.lean must fail with four messages)"
 if lake env lean tests/Diagnostics.lean >/tmp/maith_diag.log 2>&1; then
   bad "Diagnostics.lean compiled; it should fail"
