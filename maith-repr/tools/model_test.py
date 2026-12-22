@@ -211,13 +211,20 @@ def validate_proof(proof: str | None, condition: str, spec: dict) -> list[str]:
             errors.append(
                 "MaithRepr layer constructs are not allowed in a plain condition: " + ", ".join(hits)
             )
+    if c.get("require_layer_constructs"):
+        hits = sorted(set(LAYER_RE.findall(code)))
+        if not hits:
+            errors.append(
+                "This condition requires at least one MaithRepr layer construct: "
+                "`steps`, `calc_block`, `close_from`, `unfold_norm`, or `finish`."
+            )
     return errors
 
 
 def make_check_file(lemma: dict, proof: str, include_layer: bool = False) -> str:
     """Copy the bench file and replace the target `_plain` proof body.
 
-    When ``include_layer`` is true (conditions C and C2), ensure the layer is
+    When ``include_layer`` is true (conditions C, C2, and D), ensure the layer is
     imported and opened in the generated check file even if the bench file does
     not already do so.
     """

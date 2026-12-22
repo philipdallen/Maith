@@ -37,6 +37,15 @@
       "include_layer_reference": true,
       "ban_shortcuts": true,
       "ban_layer_constructs": false
+    },
+    "D": {
+      "name": "representation layer required",
+      "rules": "Condition D — representation layer required:\n- The proof must use at least one MaithRepr construct: `steps`, `calc_block`, `close_from`, `unfold_norm`, or `finish`. A plain `simp`, `omega`, `decide`, or other proof with no layer construct is rejected.\n- You may mix layer constructs with plain Lean tactics. The checker imports `MaithRepr.Basic` and runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.",
+      "include_plain_style": false,
+      "include_layer_reference": true,
+      "ban_shortcuts": true,
+      "ban_layer_constructs": false,
+      "require_layer_constructs": true
     }
   },
   "repair_template": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n{error}\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before.",
