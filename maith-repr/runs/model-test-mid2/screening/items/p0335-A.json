@@ -1,0 +1,203 @@
+{
+  "lemma": "p0335",
+  "group": "Sum",
+  "file": "MaithRepr/Mid2Bench/DataSumInterval_p0335.lean",
+  "statement": "theorem p0335_plain {c₂ : γ₂} :\n    inr c₂ ∈ sumLexLift f₁ f₂ g₁ g₂ a b ↔\n      (∃ a₁ b₂, a = inl a₁ ∧ b = inr b₂ ∧ c₂ ∈ g₂ a₁ b₂) ∨\n        ∃ a₂ b₂, a = inr a₂ ∧ b = inr b₂ ∧ c₂ ∈ f₂ a₂ b₂",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Sum/Interval.lean\nopen Function Sum\nnamespace Finset\nvariable {α₁ α₂ β₁ β₂ γ₁ γ₂ : Type*}\nvariable (f₁ f₁' : α₁ → β₁ → Finset γ₁) (f₂ f₂' : α₂ → β₂ → Finset γ₂)\n  (g₁ g₁' : α₁ → β₂ → Finset γ₁) (g₂ g₂' : α₁ → β₂ → Finset γ₂)\nvariable {f₁ g₁ f₂ g₂ f₁' g₁' f₂' g₂'} {a : α₁ ⊕ α₂} {b : β₁ ⊕ β₂} {c : γ₁ ⊕ γ₂}\n```\n\nTheorem statement:\n```lean\ntheorem p0335_plain {c₂ : γ₂} :\n    inr c₂ ∈ sumLexLift f₁ f₂ g₁ g₂ a b ↔\n      (∃ a₁ b₂, a = inl a₁ ∧ b = inr b₂ ∧ c₂ ∈ g₂ a₁ b₂) ∨\n        ∃ a₂ b₂, a = inr a₂ ∧ b = inr b₂ ∧ c₂ ∈ f₂ a₂ b₂\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "a9f6222c0f0ee1d95248f8b7566ce22e09058ff73c7bc919f9282e3c66251716",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "rw [sumLexLift]\ncases a with\n| inl a₁ =>\n  cases b with\n  | inl b₁ => simp\n  | inr b₂ =>\n    simp only [Sum.mem_disjSum, Sum.mem_map, Sum.exists, Sum.inr.injEq]\n    constructor\n    · rintro (⟨c₁, hc, rfl⟩ | ⟨c₂', hc, rfl⟩)\n      · exact Or.inl ⟨a₁, b₂, rfl, rfl, hc⟩\n      · exact Or.inr ⟨a₁, b₂, rfl, rfl, hc⟩\n    · rintro (⟨a₁', b₂', ha, hb, hc⟩ | ⟨a₂, b₂', ha, hb, hc⟩)\n      · cases ha; cases hb; exact Or.inl ⟨c₂, hc, rfl⟩\n      · cases ha\n| inr a₂ =>\n  cases b with\n  | inl b₁ => simp\n  | inr b₂ =>\n    simp only [Sum.mem_map, Sum.exists, Sum.inr.injEq]\n    constructor\n    · rintro ⟨c₂', hc, rfl⟩\n      exact Or.inr ⟨a₂, b₂, rfl, rfl, hc⟩\n    · rintro (⟨a₁, b₂', ha, hb, hc⟩ | ⟨a₂', b₂', ha, hb, hc⟩)\n      · cases ha\n      · cases ha; cases hb; exact ⟨c₂, hc, rfl⟩",
+  "final_proof_chars": 686,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 444,
+      "reply": "```lean\n  simp only [sumLexLift, mem_sumLex, mem_biUnion, mem_image, Sum.exists]\n  constructor\n  · rintro (⟨a₁, b₂, ha, hb, hc⟩ | ⟨a₂, b₂, ha, hb, hc⟩)\n    · exact Or.inl ⟨a₁, b₂, ha, hb, hc⟩\n    · exact Or.inr ⟨a₂, b₂, ha, hb, hc⟩\n  · rintro (⟨a₁, b₂, ha, hb, hc⟩ | ⟨a₂, b₂, ha, hb, hc⟩)\n    · exact Or.inl ⟨a₁, b₂, ha, hb, hc⟩\n    · exact Or.inr ⟨a₂, b₂, ha, hb, hc⟩\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "simp only [sumLexLift, mem_sumLex, mem_biUnion, mem_image, Sum.exists]\nconstructor\n· rintro (⟨a₁, b₂, ha, hb, hc⟩ | ⟨a₂, b₂, ha, hb, hc⟩)\n  · exact Or.inl ⟨a₁, b₂, ha, hb, hc⟩\n  · exact Or.inr ⟨a₂, b₂, ha, hb, hc⟩\n· rintro (⟨a₁, b₂, ha, hb, hc⟩ | ⟨a₂, b₂, ha, hb, hc⟩)\n  · exact Or.inl ⟨a₁, b₂, ha, hb, hc⟩\n  · exact Or.inr ⟨a₂, b₂, ha, hb, hc⟩",
+      "proof_info": {
+        "chars": 336,
+        "lines": 8,
+        "names": 8,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:14:25: error(lean.unknownIdentifier): Unknown identifier `mem_sumLex`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:16:12: error: Tactic `rcases` failed: `a✝ : Quot.lift (fun l => inr c₂ ∈ l) ⋯\n  (match a, b with\n    | inl a, inl b => map Embedding.inl (f₁ a b)\n    | inl a, inr b => (g₁ a b).disjSum (g₂ a b)\n    | inr val, inl val_1 => ∅\n    | inr a, inr b => map { toFun := inr, inj' := ⋯ } (f₂ a b)).val` is not an inductive datatype\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:20:19: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:21:19: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:14:37: warning: This simp argument is unused:\n  mem_biUnion\n\nHint: Omit it from the simp argument list.\n  simp only [sumLexLift, mem_sumLex, m̵e̵m̵_̵b̵i̵U̵n̵i̵o̵n̵,̵ ̵mem_image, Sum.exists]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:14:50: warning: This simp argument is unused:\n  mem_image\n\nHint: Omit it from the simp argument list.\n  simp only [sumLexLift, mem_sumLex, mem_biUnion, m̵e̵m̵_̵i̵m̵a̵g̵e̵,̵ ̵Sum.exists]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:14:61: warning: This simp argument is unused:\n  Sum.exists\n\nHint: Omit it from the simp argument list.\n  simp only [sumLexLift, mem_sumLex, mem_biUnion, mem_image,̵ ̵S̵u̵m̵.̵e̵x̵i̵s̵t̵s̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+        "build_ms": 2623,
+        "check_file": "import MaithRepr.Mid2Shadow.DataSumInterval\n\nopen Function Sum\nnamespace Finset\nvariable {α₁ α₂ β₁ β₂ γ₁ γ₂ : Type*}\nvariable (f₁ f₁' : α₁ → β₁ → Finset γ₁) (f₂ f₂' : α₂ → β₂ → Finset γ₂)\n  (g₁ g₁' : α₁ → β₂ → Finset γ₁) (g₂ g₂' : α₁ → β₂ → Finset γ₂)\nvariable {f₁ g₁ f₂ g₂ f₁' g₁' f₂' g₂'} {a : α₁ ⊕ α₂} {b : β₁ ⊕ β₂} {c : γ₁ ⊕ γ₂}\n\ntheorem p0335_plain {c₂ : γ₂} :\n    inr c₂ ∈ sumLexLift f₁ f₂ g₁ g₂ a b ↔\n      (∃ a₁ b₂, a = inl a₁ ∧ b = inr b₂ ∧ c₂ ∈ g₂ a₁ b₂) ∨\n        ∃ a₂ b₂, a = inr a₂ ∧ b = inr b₂ ∧ c₂ ∈ f₂ a₂ b₂ := by\n  simp only [sumLexLift, mem_sumLex, mem_biUnion, mem_image, Sum.exists]\n  constructor\n  · rintro (⟨a₁, b₂, ha, hb, hc⟩ | ⟨a₂, b₂, ha, hb, hc⟩)\n    · exact Or.inl ⟨a₁, b₂, ha, hb, hc⟩\n    · exact Or.inr ⟨a₂, b₂, ha, hb, hc⟩\n  · rintro (⟨a₁, b₂, ha, hb, hc⟩ | ⟨a₂, b₂, ha, hb, hc⟩)\n    · exact Or.inl ⟨a₁, b₂, ha, hb, hc⟩\n    · exact Or.inr ⟨a₂, b₂, ha, hb, hc⟩\nend Finset\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:14:25: error(lean.unknownIdentifier): Unknown identifier `mem_sumLex`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:16:12: error: Tactic `rcases` failed: `a✝ : Quot.lift (fun l => inr c₂ ∈ l) ⋯\n  (match a, b with\n    | inl a, inl b => map Embedding.inl (f₁ a b)\n    | inl a, inr b => (g₁ a b).disjSum (g₂ a b)\n    | inr val, inl val_1 => ∅\n    | inr a, inr b => map { toFun := inr, inj' := ⋯ } (f₂ a b)).val` is not an inductive datatype\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:20:19: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:21:19: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:14:37: warning: This simp argument is unused:\n  mem_biUnion\n\nHint: Omit it from the simp argument list.\n  simp only [sumLexLift, mem_sumLex, m̵e̵m̵_̵b̵i̵U̵n̵i̵o̵n̵,̵ ̵mem_image, Sum.exists]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:14:50: warning: This simp argument is unused:\n  mem_image\n\nHint: Omit it from the simp argument list.\n  simp only [sumLexLift, mem_sumLex, mem_biUnion, m̵e̵m̵_̵i̵m̵a̵g̵e̵,̵ ̵Sum.exists]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:14:61: warning: This simp argument is unused:\n  Sum.exists\n\nHint: Omit it from the simp argument list.\n  simp only [sumLexLift, mem_sumLex, mem_biUnion, mem_image,̵ ̵S̵u̵m̵.̵e̵x̵i̵s̵t̵s̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    },
+    {
+      "phase": "repair",
+      "call_index": 445,
+      "reply": "```lean\n  rw [sumLexLift]\n  cases a with\n  | inl a₁ =>\n    cases b with\n    | inl b₁ => simp\n    | inr b₂ =>\n      simp only [Sum.mem_disjSum, Sum.mem_map, Sum.exists, Sum.inr.injEq]\n      constructor\n      · rintro (⟨c₁, hc, rfl⟩ | ⟨c₂', hc, rfl⟩)\n        · exact Or.inl ⟨a₁, b₂, rfl, rfl, hc⟩\n        · exact Or.inr ⟨a₁, b₂, rfl, rfl, hc⟩\n      · rintro (⟨a₁', b₂', ha, hb, hc⟩ | ⟨a₂, b₂', ha, hb, hc⟩)\n        · cases ha; cases hb; exact Or.inl ⟨c₂, hc, rfl⟩\n        · cases ha\n  | inr a₂ =>\n    cases b with\n    | inl b₁ => simp\n    | inr b₂ =>\n      simp only [Sum.mem_map, Sum.exists, Sum.inr.injEq]\n      constructor\n      · rintro ⟨c₂', hc, rfl⟩\n        exact Or.inr ⟨a₂, b₂, rfl, rfl, hc⟩\n      · rintro (⟨a₁, b₂', ha, hb, hc⟩ | ⟨a₂', b₂', ha, hb, hc⟩)\n        · cases ha\n        · cases ha; cases hb; exact ⟨c₂, hc, rfl⟩\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [sumLexLift]\ncases a with\n| inl a₁ =>\n  cases b with\n  | inl b₁ => simp\n  | inr b₂ =>\n    simp only [Sum.mem_disjSum, Sum.mem_map, Sum.exists, Sum.inr.injEq]\n    constructor\n    · rintro (⟨c₁, hc, rfl⟩ | ⟨c₂', hc, rfl⟩)\n      · exact Or.inl ⟨a₁, b₂, rfl, rfl, hc⟩\n      · exact Or.inr ⟨a₁, b₂, rfl, rfl, hc⟩\n    · rintro (⟨a₁', b₂', ha, hb, hc⟩ | ⟨a₂, b₂', ha, hb, hc⟩)\n      · cases ha; cases hb; exact Or.inl ⟨c₂, hc, rfl⟩\n      · cases ha\n| inr a₂ =>\n  cases b with\n  | inl b₁ => simp\n  | inr b₂ =>\n    simp only [Sum.mem_map, Sum.exists, Sum.inr.injEq]\n    constructor\n    · rintro ⟨c₂', hc, rfl⟩\n      exact Or.inr ⟨a₂, b₂, rfl, rfl, hc⟩\n    · rintro (⟨a₁, b₂', ha, hb, hc⟩ | ⟨a₂', b₂', ha, hb, hc⟩)\n      · cases ha\n      · cases ha; cases hb; exact ⟨c₂, hc, rfl⟩",
+      "proof_info": {
+        "chars": 686,
+        "lines": 25,
+        "names": 11,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_439.lean:14:6: error: Failed to rewrite using equation theorems for `sumLexLift`\n\nHint: Try rewriting with `Finset.sumLexLift.eq_def`\n",
+        "build_ms": 2390,
+        "check_file": "import MaithRepr.Mid2Shadow.DataSumInterval\n\nopen Function Sum\nnamespace Finset\nvariable {α₁ α₂ β₁ β₂ γ₁ γ₂ : Type*}\nvariable (f₁ f₁' : α₁ → β₁ → Finset γ₁) (f₂ f₂' : α₂ → β₂ → Finset γ₂)\n  (g₁ g₁' : α₁ → β₂ → Finset γ₁) (g₂ g₂' : α₁ → β₂ → Finset γ₂)\nvariable {f₁ g₁ f₂ g₂ f₁' g₁' f₂' g₂'} {a : α₁ ⊕ α₂} {b : β₁ ⊕ β₂} {c : γ₁ ⊕ γ₂}\n\ntheorem p0335_plain {c₂ : γ₂} :\n    inr c₂ ∈ sumLexLift f₁ f₂ g₁ g₂ a b ↔\n      (∃ a₁ b₂, a = inl a₁ ∧ b = inr b₂ ∧ c₂ ∈ g₂ a₁ b₂) ∨\n        ∃ a₂ b₂, a = inr a₂ ∧ b = inr b₂ ∧ c₂ ∈ f₂ a₂ b₂ := by\n  rw [sumLexLift]\n  cases a with\n  | inl a₁ =>\n    cases b with\n    | inl b₁ => simp\n    | inr b₂ =>\n      simp only [Sum.mem_disjSum, Sum.mem_map, Sum.exists, Sum.inr.injEq]\n      constructor\n      · rintro (⟨c₁, hc, rfl⟩ | ⟨c₂', hc, rfl⟩)\n        · exact Or.inl ⟨a₁, b₂, rfl, rfl, hc⟩\n        · exact Or.inr ⟨a₁, b₂, rfl, rfl, hc⟩\n      · rintro (⟨a₁', b₂', ha, hb, hc⟩ | ⟨a₂, b₂', ha, hb, hc⟩)\n        · cases ha; cases hb; exact Or.inl ⟨c₂, hc, rfl⟩\n        · cases ha\n  | inr a₂ =>\n    cases b with\n    | inl b₁ => simp\n    | inr b₂ =>\n      simp only [Sum.mem_map, Sum.exists, Sum.inr.injEq]\n      constructor\n      · rintro ⟨c₂', hc, rfl⟩\n        exact Or.inr ⟨a₂, b₂, rfl, rfl, hc⟩\n      · rintro (⟨a₁, b₂', ha, hb, hc⟩ | ⟨a₂', b₂', ha, hb, hc⟩)\n        · cases ha\n        · cases ha; cases hb; exact ⟨c₂, hc, rfl⟩\nend Finset\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_439.lean:14:6: error: Failed to rewrite using equation theorems for `sumLexLift`\n\nHint: Try rewriting with `Finset.sumLexLift.eq_def`"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 444,
+      "lemma": "p0335",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:12:22+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Sum/Interval.lean\nopen Function Sum\nnamespace Finset\nvariable {α₁ α₂ β₁ β₂ γ₁ γ₂ : Type*}\nvariable (f₁ f₁' : α₁ → β₁ → Finset γ₁) (f₂ f₂' : α₂ → β₂ → Finset γ₂)\n  (g₁ g₁' : α₁ → β₂ → Finset γ₁) (g₂ g₂' : α₁ → β₂ → Finset γ₂)\nvariable {f₁ g₁ f₂ g₂ f₁' g₁' f₂' g₂'} {a : α₁ ⊕ α₂} {b : β₁ ⊕ β₂} {c : γ₁ ⊕ γ₂}\n```\n\nTheorem statement:\n```lean\ntheorem p0335_plain {c₂ : γ₂} :\n    inr c₂ ∈ sumLexLift f₁ f₂ g₁ g₂ a b ↔\n      (∃ a₁ b₂, a = inl a₁ ∧ b = inr b₂ ∧ c₂ ∈ g₂ a₁ b₂) ∨\n        ∃ a₂ b₂, a = inr a₂ ∧ b = inr b₂ ∧ c₂ ∈ f₂ a₂ b₂\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  simp only [sumLexLift, mem_sumLex, mem_biUnion, mem_image, Sum.exists]\n  constructor\n  · rintro (⟨a₁, b₂, ha, hb, hc⟩ | ⟨a₂, b₂, ha, hb, hc⟩)\n    · exact Or.inl ⟨a₁, b₂, ha, hb, hc⟩\n    · exact Or.inr ⟨a₂, b₂, ha, hb, hc⟩\n  · rintro (⟨a₁, b₂, ha, hb, hc⟩ | ⟨a₂, b₂, ha, hb, hc⟩)\n    · exact Or.inl ⟨a₁, b₂, ha, hb, hc⟩\n    · exact Or.inr ⟨a₂, b₂, ha, hb, hc⟩\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 194,
+        "prompt_tokens": 636,
+        "total_tokens": 830,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 256,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 9.502864e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 9.502864e-05,
+          "upstream_inference_prompt_cost": 3.799264e-05,
+          "upstream_inference_completions_cost": 5.7036e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 939,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 445,
+      "lemma": "p0335",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:12:28+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Sum/Interval.lean\nopen Function Sum\nnamespace Finset\nvariable {α₁ α₂ β₁ β₂ γ₁ γ₂ : Type*}\nvariable (f₁ f₁' : α₁ → β₁ → Finset γ₁) (f₂ f₂' : α₂ → β₂ → Finset γ₂)\n  (g₁ g₁' : α₁ → β₂ → Finset γ₁) (g₂ g₂' : α₁ → β₂ → Finset γ₂)\nvariable {f₁ g₁ f₂ g₂ f₁' g₁' f₂' g₂'} {a : α₁ ⊕ α₂} {b : β₁ ⊕ β₂} {c : γ₁ ⊕ γ₂}\n```\n\nTheorem statement:\n```lean\ntheorem p0335_plain {c₂ : γ₂} :\n    inr c₂ ∈ sumLexLift f₁ f₂ g₁ g₂ a b ↔\n      (∃ a₁ b₂, a = inl a₁ ∧ b = inr b₂ ∧ c₂ ∈ g₂ a₁ b₂) ∨\n        ∃ a₂ b₂, a = inr a₂ ∧ b = inr b₂ ∧ c₂ ∈ f₂ a₂ b₂\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  simp only [sumLexLift, mem_sumLex, mem_biUnion, mem_image, Sum.exists]\n  constructor\n  · rintro (⟨a₁, b₂, ha, hb, hc⟩ | ⟨a₂, b₂, ha, hb, hc⟩)\n    · exact Or.inl ⟨a₁, b₂, ha, hb, hc⟩\n    · exact Or.inr ⟨a₂, b₂, ha, hb, hc⟩\n  · rintro (⟨a₁, b₂, ha, hb, hc⟩ | ⟨a₂, b₂, ha, hb, hc⟩)\n    · exact Or.inl ⟨a₁, b₂, ha, hb, hc⟩\n    · exact Or.inr ⟨a₂, b₂, ha, hb, hc⟩\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:14:25: error(lean.unknownIdentifier): Unknown identifier `mem_sumLex`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:16:12: error: Tactic `rcases` failed: `a✝ : Quot.lift (fun l => inr c₂ ∈ l) ⋯\n  (match a, b with\n    | inl a, inl b => map Embedding.inl (f₁ a b)\n    | inl a, inr b => (g₁ a b).disjSum (g₂ a b)\n    | inr val, inl val_1 => ∅\n    | inr a, inr b => map { toFun := inr, inj' := ⋯ } (f₂ a b)).val` is not an inductive datatype\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:20:19: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:21:19: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:14:37: warning: This simp argument is unused:\n  mem_biUnion\n\nHint: Omit it from the simp argument list.\n  simp only [sumLexLift, mem_sumLex, m̵e̵m̵_̵b̵i̵U̵n̵i̵o̵n̵,̵ ̵mem_image, Sum.exists]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:14:50: warning: This simp argument is unused:\n  mem_image\n\nHint: Omit it from the simp argument list.\n  simp only [sumLexLift, mem_sumLex, mem_biUnion, m̵e̵m̵_̵i̵m̵a̵g̵e̵,̵ ̵Sum.exists]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_432.lean:14:61: warning: This simp argument is unused:\n  Sum.exists\n\nHint: Omit it from the simp argument list.\n  simp only [sumLexLift, mem_sumLex, mem_biUnion, mem_image,̵ ̵S̵u̵m̵.̵e̵x̵i̵s̵t̵s̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  rw [sumLexLift]\n  cases a with\n  | inl a₁ =>\n    cases b with\n    | inl b₁ => simp\n    | inr b₂ =>\n      simp only [Sum.mem_disjSum, Sum.mem_map, Sum.exists, Sum.inr.injEq]\n      constructor\n      · rintro (⟨c₁, hc, rfl⟩ | ⟨c₂', hc, rfl⟩)\n        · exact Or.inl ⟨a₁, b₂, rfl, rfl, hc⟩\n        · exact Or.inr ⟨a₁, b₂, rfl, rfl, hc⟩\n      · rintro (⟨a₁', b₂', ha, hb, hc⟩ | ⟨a₂, b₂', ha, hb, hc⟩)\n        · cases ha; cases hb; exact Or.inl ⟨c₂, hc, rfl⟩\n        · cases ha\n  | inr a₂ =>\n    cases b with\n    | inl b₁ => simp\n    | inr b₂ =>\n      simp only [Sum.mem_map, Sum.exists, Sum.inr.injEq]\n      constructor\n      · rintro ⟨c₂', hc, rfl⟩\n        exact Or.inr ⟨a₂, b₂, rfl, rfl, hc⟩\n      · rintro (⟨a₁, b₂', ha, hb, hc⟩ | ⟨a₂', b₂', ha, hb, hc⟩)\n        · cases ha\n        · cases ha; cases hb; exact ⟨c₂, hc, rfl⟩\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 365,
+        "prompt_tokens": 1669,
+        "total_tokens": 2034,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 768,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.00019786592,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00019786592,
+          "upstream_inference_prompt_cost": 9.055592e-05,
+          "upstream_inference_completions_cost": 0.00010731
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 3313,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:12:30+00:00"
+}

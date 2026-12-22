@@ -1,0 +1,203 @@
+{
+  "lemma": "p0972",
+  "group": "ConditionallyCompletePartialOrder",
+  "file": "MaithRepr/Mid2Bench/OrderConditionallyCompletePartialOrderIndexed_p0972.lean",
+  "statement": "theorem p0972_plain {p : Prop} {f : p → α} (hp : p) : ⨆ h : p, f h = f hp",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/ConditionallyCompletePartialOrder/Indexed.lean\nopen Function OrderDual Set\nvariable {α β γ : Type*} {ι : Sort*}\nvariable [ConditionallyCompletePartialOrderSup α] {a b : α}\n```\n\nTheorem statement:\n```lean\ntheorem p0972_plain {p : Prop} {f : p → α} (hp : p) : ⨆ h : p, f h = f hp\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "56ccb5a6d4be2160e8b976e33bd8cf3e07551e9b3940d97bd9ab1b77f1d38a97",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "rw [ciSup_eq_of_forall_le_of_forall_lt_exists_gt]\n· exact le_rfl\n· intro h\n  exact le_rfl\n· intro w hw\n  exact ⟨hp, hw⟩",
+  "final_proof_chars": 115,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1370,
+      "reply": "```lean\n  exact ciSup_pos hp\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "exact ciSup_pos hp",
+      "proof_info": {
+        "chars": 18,
+        "lines": 1,
+        "names": 1,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1352.lean:8:8: error(lean.unknownIdentifier): Unknown identifier `ciSup_pos`\n",
+        "build_ms": 1601,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderConditionallyCompletePartialOrderIndexed\n\nopen Function OrderDual Set\nvariable {α β γ : Type*} {ι : Sort*}\nvariable [ConditionallyCompletePartialOrderSup α] {a b : α}\n\ntheorem p0972_plain {p : Prop} {f : p → α} (hp : p) : ⨆ h : p, f h = f hp := by\n  exact ciSup_pos hp\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1352.lean:8:8: error(lean.unknownIdentifier): Unknown identifier `ciSup_pos`"
+    },
+    {
+      "phase": "repair",
+      "call_index": 1371,
+      "reply": "```lean\n  rw [ciSup_eq_of_forall_le_of_forall_lt_exists_gt]\n  · exact le_rfl\n  · intro h\n    exact le_rfl\n  · intro w hw\n    exact ⟨hp, hw⟩\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [ciSup_eq_of_forall_le_of_forall_lt_exists_gt]\n· exact le_rfl\n· intro h\n  exact le_rfl\n· intro w hw\n  exact ⟨hp, hw⟩",
+      "proof_info": {
+        "chars": 115,
+        "lines": 6,
+        "names": 3,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1355.lean:8:6: error(lean.unknownIdentifier): Unknown identifier `ciSup_eq_of_forall_le_of_forall_lt_exists_gt`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1355.lean:7:77: error: unsolved goals\nα : Type u_1\ninst✝ : ConditionallyCompletePartialOrderSup α\np : Prop\nf : p → α\nhp : p\n⊢ ⨆ (h : p), f h = f hp\n",
+        "build_ms": 1825,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderConditionallyCompletePartialOrderIndexed\n\nopen Function OrderDual Set\nvariable {α β γ : Type*} {ι : Sort*}\nvariable [ConditionallyCompletePartialOrderSup α] {a b : α}\n\ntheorem p0972_plain {p : Prop} {f : p → α} (hp : p) : ⨆ h : p, f h = f hp := by\n  rw [ciSup_eq_of_forall_le_of_forall_lt_exists_gt]\n  · exact le_rfl\n  · intro h\n    exact le_rfl\n  · intro w hw\n    exact ⟨hp, hw⟩\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1355.lean:8:6: error(lean.unknownIdentifier): Unknown identifier `ciSup_eq_of_forall_le_of_forall_lt_exists_gt`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1355.lean:7:77: error: unsolved goals\nα : Type u_1\ninst✝ : ConditionallyCompletePartialOrderSup α\np : Prop\nf : p → α\nhp : p\n⊢ ⨆ (h : p), f h = f hp"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1370,
+      "lemma": "p0972",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:24:43+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/ConditionallyCompletePartialOrder/Indexed.lean\nopen Function OrderDual Set\nvariable {α β γ : Type*} {ι : Sort*}\nvariable [ConditionallyCompletePartialOrderSup α] {a b : α}\n```\n\nTheorem statement:\n```lean\ntheorem p0972_plain {p : Prop} {f : p → α} (hp : p) : ⨆ h : p, f h = f hp\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  exact ciSup_pos hp\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 12,
+        "prompt_tokens": 460,
+        "total_tokens": 472,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 4.8608e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.8608e-05,
+          "upstream_inference_prompt_cost": 4.508e-05,
+          "upstream_inference_completions_cost": 3.528e-06
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 520,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 1371,
+      "lemma": "p0972",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:24:46+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/ConditionallyCompletePartialOrder/Indexed.lean\nopen Function OrderDual Set\nvariable {α β γ : Type*} {ι : Sort*}\nvariable [ConditionallyCompletePartialOrderSup α] {a b : α}\n```\n\nTheorem statement:\n```lean\ntheorem p0972_plain {p : Prop} {f : p → α} (hp : p) : ⨆ h : p, f h = f hp\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  exact ciSup_pos hp\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1352.lean:8:8: error(lean.unknownIdentifier): Unknown identifier `ciSup_pos`\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  rw [ciSup_eq_of_forall_le_of_forall_lt_exists_gt]\n  · exact le_rfl\n  · intro h\n    exact le_rfl\n  · intro w hw\n    exact ⟨hp, hw⟩\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 590,
+        "total_tokens": 649,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 384,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 3.866296e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 3.866296e-05,
+          "upstream_inference_prompt_cost": 2.131696e-05,
+          "upstream_inference_completions_cost": 1.7346e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1086,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:24:47+00:00"
+}

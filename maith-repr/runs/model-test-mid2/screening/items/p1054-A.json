@@ -1,0 +1,203 @@
+{
+  "lemma": "p1054",
+  "group": "AtTopBot",
+  "file": "MaithRepr/Mid2Bench/OrderFilterAtTopBotField_p1054.lean",
+  "statement": "theorem p1054_plain [NeBot l] (h : Tendsto f l atBot) :\n    Tendsto (fun x ↦ f x / r) l atBot ↔ 0 < r",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Filter/AtTopBot/Field.lean\nnamespace Filter\nvariable {α β : Type*}\nvariable [Field α] [LinearOrder α] [IsStrictOrderedRing α]\n  {l : Filter β} {f : β → α} {r : α}\n```\n\nTheorem statement:\n```lean\ntheorem p1054_plain [NeBot l] (h : Tendsto f l atBot) :\n    Tendsto (fun x ↦ f x / r) l atBot ↔ 0 < r\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "91c23c17d75ace1580a9c56df7f54e4e06e4aa2e034b11dc4b63101fdb1264fa",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "funext x; simp\n    rw [this] at hdiv\n    exact hdiv.neBot.ne (by simp)\n· intro hr\n  exact h.div_const hr",
+  "final_proof_chars": 94,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1500,
+      "reply": "```lean\nconstructor\n· intro hdiv\n  by_contra hr\n  push_neg at hr\n  rcases lt_or_eq_of_le hr with hr' | rfl\n  · have h1 : Tendsto (fun x ↦ f x / r) l atTop :=\n      h.atTop_div_const_of_neg hr'\n    exact h1.neBot.ne (hdiv.neBot)\n  · simp at hdiv\n· intro hr\n  exact h.div_const hr\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "constructor\n· intro hdiv\n  by_contra hr\n  push_neg at hr\n  rcases lt_or_eq_of_le hr with hr' | rfl\n  · have h1 : Tendsto (fun x ↦ f x / r) l atTop :=\n      h.atTop_div_const_of_neg hr'\n    exact h1.neBot.ne (hdiv.neBot)\n  · simp at hdiv\n· intro hr\n  exact h.div_const hr",
+      "proof_info": {
+        "chars": 248,
+        "lines": 11,
+        "names": 6,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1484.lean:13:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1484.lean:16:8: error: Type mismatch\n  Tendsto.atTop_div_const_of_neg hr' ?m.81\nhas type\n  Tendsto (fun x => ?m.79 x / r) ?m.78 atBot\nbut is expected to have type\n  Tendsto (fun x => f x / r) l atTop\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1484.lean:18:4: error: unsolved goals\ncase mp.inr\nα : Type u_1\nβ : Type u_2\ninst✝³ : Field α\ninst✝² : LinearOrder α\ninst✝¹ : IsStrictOrderedRing α\nl : Filter β\nf : β → α\ninst✝ : l.NeBot\nh : Tendsto f l atBot\nhr : 0 ≤ 0\nhdiv : Tendsto (fun x => 0) l atBot\n⊢ False\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1484.lean:20:12: error(lean.invalidField): Invalid field `div_const`: The environment does not contain `Function.div_const`, so it is not possible to project the field `div_const` from an expression\n  h\nof type\n  ?m.91 ∈ atBot → ?m.91 ∈ map f l\n",
+        "build_ms": 3923,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderFilterAtTopBotField\n\nnamespace Filter\nvariable {α β : Type*}\nvariable [Field α] [LinearOrder α] [IsStrictOrderedRing α]\n  {l : Filter β} {f : β → α} {r : α}\n\ntheorem p1054_plain [NeBot l] (h : Tendsto f l atBot) :\n    Tendsto (fun x ↦ f x / r) l atBot ↔ 0 < r := by\n  constructor\n  · intro hdiv\n    by_contra hr\n    push_neg at hr\n    rcases lt_or_eq_of_le hr with hr' | rfl\n    · have h1 : Tendsto (fun x ↦ f x / r) l atTop :=\n        h.atTop_div_const_of_neg hr'\n      exact h1.neBot.ne (hdiv.neBot)\n    · simp at hdiv\n  · intro hr\n    exact h.div_const hr\nend Filter\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1484.lean:13:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1484.lean:16:8: error: Type mismatch\n  Tendsto.atTop_div_const_of_neg hr' ?m.81\nhas type\n  Tendsto (fun x => ?m.79 x / r) ?m.78 atBot\nbut is expected to have type\n  Tendsto (fun x => f x / r) l atTop\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1484.lean:18:4: error: unsolved goals\ncase mp.inr\nα : Type u_1\nβ : Type u_2\ninst✝³ : Field α\ninst✝² : LinearOrder α\ninst✝¹ : IsStrictOrderedRing α\nl : Filter β\nf : β → α\ninst✝ : l.NeBot\nh : Tendsto f l atBot\nhr : 0 ≤ 0\nhdiv : Tendsto (fun x => 0) l atBot\n⊢ False\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1484.lean:20:12: error(lean.invalidField): Invalid field `div_const`: The environment does not contain `Function.div_const`, so it is not possible to project the field `div_const` from an expression\n  h\nof type\n  ?m.91 ∈ atBot → ?m.91 ∈ map f l"
+    },
+    {
+      "phase": "repair",
+      "call_index": 1501,
+      "reply": "```lean\nconstructor\n· intro hdiv\n  by_contra hr\n  push_neg at hr\n  rcases lt_or_eq_of_le hr with hr' | rfl\n  · have h1 : Tendsto (fun x ↦ f x / r) l atTop :=\n      h.atTop_div_const_of_neg hr'\n    exact h1.neBot.ne hdiv.neBot\n  · have : (fun x ↦ f x / (0:α)) = fun _ ↦ (0:α) := by\n      funext x; simp\n    rw [this] at hdiv\n    exact hdiv.neBot.ne (by simp)\n· intro hr\n  exact h.div_const hr\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "funext x; simp\n    rw [this] at hdiv\n    exact hdiv.neBot.ne (by simp)\n· intro hr\n  exact h.div_const hr",
+      "proof_info": {
+        "chars": 94,
+        "lines": 5,
+        "names": 2,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1493.lean:10:2: error: Tactic `apply` failed: could not unify the conclusion of `@funext`\n  ?f = ?g\nwith the goal\n  Tendsto (fun x => f x / r) l atBot ↔ 0 < r\n\nNote: The full type of `@funext` is\n  ∀ {α : Sort ?u.33} {β : α → Sort ?u.32} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g\n\nα : Type u_1\nβ : Type u_2\ninst✝³ : Field α\ninst✝² : LinearOrder α\ninst✝¹ : IsStrictOrderedRing α\nl : Filter β\nf : β → α\nr : α\ninst✝ : l.NeBot\nh : Tendsto f l atBot\n⊢ Tendsto (fun x => f x / r) l atBot ↔ 0 < r\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1493.lean:11:6: error: unexpected identifier; expected command\n",
+        "build_ms": 2203,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderFilterAtTopBotField\n\nnamespace Filter\nvariable {α β : Type*}\nvariable [Field α] [LinearOrder α] [IsStrictOrderedRing α]\n  {l : Filter β} {f : β → α} {r : α}\n\ntheorem p1054_plain [NeBot l] (h : Tendsto f l atBot) :\n    Tendsto (fun x ↦ f x / r) l atBot ↔ 0 < r := by\n  funext x; simp\n      rw [this] at hdiv\n      exact hdiv.neBot.ne (by simp)\n  · intro hr\n    exact h.div_const hr\nend Filter\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1493.lean:10:2: error: Tactic `apply` failed: could not unify the conclusion of `@funext`\n  ?f = ?g\nwith the goal\n  Tendsto (fun x => f x / r) l atBot ↔ 0 < r\n\nNote: The full type of `@funext` is\n  ∀ {α : Sort ?u.33} {β : α → Sort ?u.32} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g\n\nα : Type u_1\nβ : Type u_2\ninst✝³ : Field α\ninst✝² : LinearOrder α\ninst✝¹ : IsStrictOrderedRing α\nl : Filter β\nf : β → α\nr : α\ninst✝ : l.NeBot\nh : Tendsto f l atBot\n⊢ Tendsto (fun x => f x / r) l atBot ↔ 0 < r\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1493.lean:11:6: error: unexpected identifier; expected command"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1500,
+      "lemma": "p1054",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:26:34+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Filter/AtTopBot/Field.lean\nnamespace Filter\nvariable {α β : Type*}\nvariable [Field α] [LinearOrder α] [IsStrictOrderedRing α]\n  {l : Filter β} {f : β → α} {r : α}\n```\n\nTheorem statement:\n```lean\ntheorem p1054_plain [NeBot l] (h : Tendsto f l atBot) :\n    Tendsto (fun x ↦ f x / r) l atBot ↔ 0 < r\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· intro hdiv\n  by_contra hr\n  push_neg at hr\n  rcases lt_or_eq_of_le hr with hr' | rfl\n  · have h1 : Tendsto (fun x ↦ f x / r) l atTop :=\n      h.atTop_div_const_of_neg hr'\n    exact h1.neBot.ne (hdiv.neBot)\n  · simp at hdiv\n· intro hr\n  exact h.div_const hr\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 107,
+        "prompt_tokens": 477,
+        "total_tokens": 584,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 7.8204e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.8204e-05,
+          "upstream_inference_prompt_cost": 4.6746e-05,
+          "upstream_inference_completions_cost": 3.1458e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 919,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 1501,
+      "lemma": "p1054",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:26:41+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Filter/AtTopBot/Field.lean\nnamespace Filter\nvariable {α β : Type*}\nvariable [Field α] [LinearOrder α] [IsStrictOrderedRing α]\n  {l : Filter β} {f : β → α} {r : α}\n```\n\nTheorem statement:\n```lean\ntheorem p1054_plain [NeBot l] (h : Tendsto f l atBot) :\n    Tendsto (fun x ↦ f x / r) l atBot ↔ 0 < r\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\nconstructor\n· intro hdiv\n  by_contra hr\n  push_neg at hr\n  rcases lt_or_eq_of_le hr with hr' | rfl\n  · have h1 : Tendsto (fun x ↦ f x / r) l atTop :=\n      h.atTop_div_const_of_neg hr'\n    exact h1.neBot.ne (hdiv.neBot)\n  · simp at hdiv\n· intro hr\n  exact h.div_const hr\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1484.lean:13:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1484.lean:16:8: error: Type mismatch\n  Tendsto.atTop_div_const_of_neg hr' ?m.81\nhas type\n  Tendsto (fun x => ?m.79 x / r) ?m.78 atBot\nbut is expected to have type\n  Tendsto (fun x => f x / r) l atTop\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1484.lean:18:4: error: unsolved goals\ncase mp.inr\nα : Type u_1\nβ : Type u_2\ninst✝³ : Field α\ninst✝² : LinearOrder α\ninst✝¹ : IsStrictOrderedRing α\nl : Filter β\nf : β → α\ninst✝ : l.NeBot\nh : Tendsto f l atBot\nhr : 0 ≤ 0\nhdiv : Tendsto (fun x => 0) l atBot\n⊢ False\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1484.lean:20:12: error(lean.invalidField): Invalid field `div_const`: The environment does not contain `Function.div_const`, so it is not possible to project the field `div_const` from an expression\n  h\nof type\n  ?m.91 ∈ atBot → ?m.91 ∈ map f l\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· intro hdiv\n  by_contra hr\n  push_neg at hr\n  rcases lt_or_eq_of_le hr with hr' | rfl\n  · have h1 : Tendsto (fun x ↦ f x / r) l atTop :=\n      h.atTop_div_const_of_neg hr'\n    exact h1.neBot.ne hdiv.neBot\n  · have : (fun x ↦ f x / (0:α)) = fun _ ↦ (0:α) := by\n      funext x; simp\n    rw [this] at hdiv\n    exact hdiv.neBot.ne (by simp)\n· intro hr\n  exact h.div_const hr\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 157,
+        "prompt_tokens": 1144,
+        "total_tokens": 1301,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 512,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.00010959928,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00010959928,
+          "upstream_inference_prompt_cost": 6.344128e-05,
+          "upstream_inference_completions_cost": 4.6158e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 3051,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:26:43+00:00"
+}

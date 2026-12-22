@@ -1,0 +1,203 @@
+{
+  "lemma": "p0098",
+  "group": "Filter",
+  "file": "MaithRepr/Mid2Bench/OrderFilterNAry_p0098.lean",
+  "statement": "theorem p0098_plain : (map₂ m f g).NeBot ↔ f.NeBot ∧ g.NeBot",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Filter/NAry.lean\nopen Function Set\nopen Filter\nnamespace Filter\nvariable {α α' β β' γ γ' δ δ' ε ε' : Type*} {m : α → β → γ} {f f₁ f₂ : Filter α}\n  {g g₁ g₂ : Filter β} {h : Filter γ} {s : Set α} {t : Set β} {u : Set γ}\n  {a : α} {b : β}\n```\n\nTheorem statement:\n```lean\ntheorem p0098_plain : (map₂ m f g).NeBot ↔ f.NeBot ∧ g.NeBot\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "a2afbcbadcf512ec087c9a12f973a0d1b62f2ea3346363cc327c5808cc754f07",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "constructor\n· intro h\n  constructor\n  · intro hf\n    rw [neBot_iff] at h ⊢\n    exact fun s hs => h (image_mem_map₂ hs)\n  · intro hg\n    rw [neBot_iff] at h ⊢\n    exact fun t ht => h (image2_mem_map₂ ht)\n· rintro ⟨hf, hg⟩\n  rw [neBot_iff] at hf hg ⊢\n  intro u hu\n  rw [map₂_eq_map_prod] at hu\n  exact hf.prod hg hu",
+  "final_proof_chars": 283,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 121,
+      "reply": "```lean\nconstructor\n· intro h\n  exact ⟨h.comap (fun a => (·, a)), h.comap (fun b => (b, ·))⟩\n· rintro ⟨hf, hg⟩\n  exact hf.prod hg\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "constructor\n· intro h\n  exact ⟨h.comap (fun a => (·, a)), h.comap (fun b => (b, ·))⟩\n· rintro ⟨hf, hg⟩\n  exact hf.prod hg",
+      "proof_info": {
+        "chars": 117,
+        "lines": 5,
+        "names": 3,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_116.lean:13:13: error(lean.invalidField): Invalid field `comap`: The environment does not contain `Filter.NeBot.comap`, so it is not possible to project the field `comap` from an expression\n  h\nof type `(map₂ m f g).NeBot`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_116.lean:13:40: error(lean.invalidField): Invalid field `comap`: The environment does not contain `Filter.NeBot.comap`, so it is not possible to project the field `comap` from an expression\n  h\nof type `(map₂ m f g).NeBot`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_116.lean:15:4: error: Type mismatch\n  NeBot.prod hf hg\nhas type\n  NeBot.{max u_1 u_3} (f ×ˢ g)\nbut is expected to have type\n  NeBot.{u_5} (map₂ m f g)\n",
+        "build_ms": 1783,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderFilterNAry\n\nopen Function Set\nopen Filter\nnamespace Filter\nvariable {α α' β β' γ γ' δ δ' ε ε' : Type*} {m : α → β → γ} {f f₁ f₂ : Filter α}\n  {g g₁ g₂ : Filter β} {h : Filter γ} {s : Set α} {t : Set β} {u : Set γ}\n  {a : α} {b : β}\n\ntheorem p0098_plain : (map₂ m f g).NeBot ↔ f.NeBot ∧ g.NeBot := by\n  constructor\n  · intro h\n    exact ⟨h.comap (fun a => (·, a)), h.comap (fun b => (b, ·))⟩\n  · rintro ⟨hf, hg⟩\n    exact hf.prod hg\nend Filter\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_116.lean:13:13: error(lean.invalidField): Invalid field `comap`: The environment does not contain `Filter.NeBot.comap`, so it is not possible to project the field `comap` from an expression\n  h\nof type `(map₂ m f g).NeBot`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_116.lean:13:40: error(lean.invalidField): Invalid field `comap`: The environment does not contain `Filter.NeBot.comap`, so it is not possible to project the field `comap` from an expression\n  h\nof type `(map₂ m f g).NeBot`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_116.lean:15:4: error: Type mismatch\n  NeBot.prod hf hg\nhas type\n  NeBot.{max u_1 u_3} (f ×ˢ g)\nbut is expected to have type\n  NeBot.{u_5} (map₂ m f g)"
+    },
+    {
+      "phase": "repair",
+      "call_index": 122,
+      "reply": "```lean\nconstructor\n· intro h\n  constructor\n  · intro hf\n    rw [neBot_iff] at h ⊢\n    exact fun s hs => h (image_mem_map₂ hs)\n  · intro hg\n    rw [neBot_iff] at h ⊢\n    exact fun t ht => h (image2_mem_map₂ ht)\n· rintro ⟨hf, hg⟩\n  rw [neBot_iff] at hf hg ⊢\n  intro u hu\n  rw [map₂_eq_map_prod] at hu\n  exact hf.prod hg hu\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "constructor\n· intro h\n  constructor\n  · intro hf\n    rw [neBot_iff] at h ⊢\n    exact fun s hs => h (image_mem_map₂ hs)\n  · intro hg\n    rw [neBot_iff] at h ⊢\n    exact fun t ht => h (image2_mem_map₂ ht)\n· rintro ⟨hf, hg⟩\n  rw [neBot_iff] at hf hg ⊢\n  intro u hu\n  rw [map₂_eq_map_prod] at hu\n  exact hf.prod hg hu",
+      "proof_info": {
+        "chars": 283,
+        "lines": 14,
+        "names": 7,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_120.lean:14:12: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\ncase mp.left\nα : Type u_1\nβ : Type u_3\nγ : Type u_5\nm : α → β → γ\nf : Filter α\ng : Filter β\nh : (map₂ m f g).NeBot\n⊢ f.NeBot\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_120.lean:17:12: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\ncase mp.right\nα : Type u_1\nβ : Type u_3\nγ : Type u_5\nm : α → β → γ\nf : Filter α\ng : Filter β\nh : (map₂ m f g).NeBot\n⊢ g.NeBot\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_120.lean:22:12: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\ncase mpr\nα : Type u_1\nβ : Type u_3\nγ : Type u_5\nm : α → β → γ\nf : Filter α\ng : Filter β\nhf : f ≠ ⊥\nhg : g ≠ ⊥\nu : map₂ m f g = ⊥\n⊢ False\n",
+        "build_ms": 1943,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderFilterNAry\n\nopen Function Set\nopen Filter\nnamespace Filter\nvariable {α α' β β' γ γ' δ δ' ε ε' : Type*} {m : α → β → γ} {f f₁ f₂ : Filter α}\n  {g g₁ g₂ : Filter β} {h : Filter γ} {s : Set α} {t : Set β} {u : Set γ}\n  {a : α} {b : β}\n\ntheorem p0098_plain : (map₂ m f g).NeBot ↔ f.NeBot ∧ g.NeBot := by\n  constructor\n  · intro h\n    constructor\n    · intro hf\n      rw [neBot_iff] at h ⊢\n      exact fun s hs => h (image_mem_map₂ hs)\n    · intro hg\n      rw [neBot_iff] at h ⊢\n      exact fun t ht => h (image2_mem_map₂ ht)\n  · rintro ⟨hf, hg⟩\n    rw [neBot_iff] at hf hg ⊢\n    intro u hu\n    rw [map₂_eq_map_prod] at hu\n    exact hf.prod hg hu\nend Filter\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_120.lean:14:12: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\ncase mp.left\nα : Type u_1\nβ : Type u_3\nγ : Type u_5\nm : α → β → γ\nf : Filter α\ng : Filter β\nh : (map₂ m f g).NeBot\n⊢ f.NeBot\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_120.lean:17:12: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\ncase mp.right\nα : Type u_1\nβ : Type u_3\nγ : Type u_5\nm : α → β → γ\nf : Filter α\ng : Filter β\nh : (map₂ m f g).NeBot\n⊢ g.NeBot\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_120.lean:22:12: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\ncase mpr\nα : Type u_1\nβ : Type u_3\nγ : Type u_5\nm : α → β → γ\nf : Filter α\ng : Filter β\nhf : f ≠ ⊥\nhg : g ≠ ⊥\nu : map₂ m f g = ⊥\n⊢ False"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 121,
+      "lemma": "p0098",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:08:00+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Filter/NAry.lean\nopen Function Set\nopen Filter\nnamespace Filter\nvariable {α α' β β' γ γ' δ δ' ε ε' : Type*} {m : α → β → γ} {f f₁ f₂ : Filter α}\n  {g g₁ g₂ : Filter β} {h : Filter γ} {s : Set α} {t : Set β} {u : Set γ}\n  {a : α} {b : β}\n```\n\nTheorem statement:\n```lean\ntheorem p0098_plain : (map₂ m f g).NeBot ↔ f.NeBot ∧ g.NeBot\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· intro h\n  exact ⟨h.comap (fun a => (·, a)), h.comap (fun b => (b, ·))⟩\n· rintro ⟨hf, hg⟩\n  exact hf.prod hg\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 504,
+        "total_tokens": 563,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 6.6738e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 6.6738e-05,
+          "upstream_inference_prompt_cost": 4.9392e-05,
+          "upstream_inference_completions_cost": 1.7346e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1104,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 122,
+      "lemma": "p0098",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:08:03+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Filter/NAry.lean\nopen Function Set\nopen Filter\nnamespace Filter\nvariable {α α' β β' γ γ' δ δ' ε ε' : Type*} {m : α → β → γ} {f f₁ f₂ : Filter α}\n  {g g₁ g₂ : Filter β} {h : Filter γ} {s : Set α} {t : Set β} {u : Set γ}\n  {a : α} {b : β}\n```\n\nTheorem statement:\n```lean\ntheorem p0098_plain : (map₂ m f g).NeBot ↔ f.NeBot ∧ g.NeBot\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\nconstructor\n· intro h\n  exact ⟨h.comap (fun a => (·, a)), h.comap (fun b => (b, ·))⟩\n· rintro ⟨hf, hg⟩\n  exact hf.prod hg\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_116.lean:13:13: error(lean.invalidField): Invalid field `comap`: The environment does not contain `Filter.NeBot.comap`, so it is not possible to project the field `comap` from an expression\n  h\nof type `(map₂ m f g).NeBot`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_116.lean:13:40: error(lean.invalidField): Invalid field `comap`: The environment does not contain `Filter.NeBot.comap`, so it is not possible to project the field `comap` from an expression\n  h\nof type `(map₂ m f g).NeBot`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_116.lean:15:4: error: Type mismatch\n  NeBot.prod hf hg\nhas type\n  NeBot.{max u_1 u_3} (f ×ˢ g)\nbut is expected to have type\n  NeBot.{u_5} (map₂ m f g)\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· intro h\n  constructor\n  · intro hf\n    rw [neBot_iff] at h ⊢\n    exact fun s hs => h (image_mem_map₂ hs)\n  · intro hg\n    rw [neBot_iff] at h ⊢\n    exact fun t ht => h (image2_mem_map₂ ht)\n· rintro ⟨hf, hg⟩\n  rw [neBot_iff] at hf hg ⊢\n  intro u hu\n  rw [map₂_eq_map_prod] at hu\n  exact hf.prod hg hu\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 138,
+        "prompt_tokens": 923,
+        "total_tokens": 1061,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 512,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 8.235528e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 8.235528e-05,
+          "upstream_inference_prompt_cost": 4.178328e-05,
+          "upstream_inference_completions_cost": 4.0572e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1061,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:08:05+00:00"
+}

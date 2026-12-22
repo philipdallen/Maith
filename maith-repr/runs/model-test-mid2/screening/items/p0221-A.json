@@ -1,0 +1,203 @@
+{
+  "lemma": "p0221",
+  "group": "Set",
+  "file": "MaithRepr/Mid2Bench/OrderIntervalSetProjIcc_p0221.lean",
+  "statement": "theorem p0221_plain (h : a < b) : projIcc a b h.le x = ⟨b, right_mem_Icc.2 h.le⟩ ↔ b ≤ x",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Interval/Set/ProjIcc.lean\nvariable {α β : Type*} [LinearOrder α]\nopen Function\nnamespace Set\nvariable {a b : α} (h : a ≤ b) {x : α}\n```\n\nTheorem statement:\n```lean\ntheorem p0221_plain (h : a < b) : projIcc a b h.le x = ⟨b, right_mem_Icc.2 h.le⟩ ↔ b ≤ x\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "6f3490d222fddbe323654ece0c0f54a3ab0c72567bc03637fc77f0faf4f30893",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "constructor\n· intro hx\n  by_contra hbx\n  have hxb : x < b := lt_of_not_ge hbx\n  have hx' : x ≤ b := le_of_lt hxb\n  have hmem : x ∈ Icc a b := ⟨le_trans h.le hx', hx'⟩\n  have hval : projIcc a b h.le x = x := projIcc_of_mem h hmem\n  have := congrArg Subtype.val hx\n  rw [hval] at this\n  exact (ne_of_lt hxb) this\n· intro hbx\n  have hmem : x ∈ Icc a b := ⟨le_trans h.le hbx, hbx⟩\n  rw [projIcc_of_mem h hmem]\n  exact Subtype.ext rfl",
+  "final_proof_chars": 407,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 281,
+      "reply": "```lean\nconstructor\n· intro hx\n  by_contra hbx\n  have hxb : x < b := lt_of_not_ge hbx\n  have hx' : x ≤ b := le_of_lt hxb\n  have hmem : x ∈ Icc a b := ⟨le_trans h.le hx', hx'⟩\n  have := congrArg Subtype.val hx\n  simp only [projIcc_of_mem h hmem, Subtype.coe_mk] at this\n  exact (ne_of_lt hxb) this.symm\n· intro hbx\n  have hmem : x ∈ Icc a b := ⟨le_trans h.le hbx, hbx⟩\n  rw [projIcc_of_mem h hmem]\n  exact Subtype.ext rfl\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "constructor\n· intro hx\n  by_contra hbx\n  have hxb : x < b := lt_of_not_ge hbx\n  have hx' : x ≤ b := le_of_lt hxb\n  have hmem : x ∈ Icc a b := ⟨le_trans h.le hx', hx'⟩\n  have := congrArg Subtype.val hx\n  simp only [projIcc_of_mem h hmem, Subtype.coe_mk] at this\n  exact (ne_of_lt hxb) this.symm\n· intro hbx\n  have hmem : x ∈ Icc a b := ⟨le_trans h.le hbx, hbx⟩\n  rw [projIcc_of_mem h hmem]\n  exact Subtype.ext rfl",
+      "proof_info": {
+        "chars": 392,
+        "lines": 13,
+        "names": 14,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_277.lean:14:46: error: Application type mismatch: The argument\n  hx'\nhas type\n  x ≤ b\nbut is expected to have type\n  b ≤ x\nin the application\n  le_trans (LT.lt.le h) hx'\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_277.lean:16:15: error(lean.unknownIdentifier): Unknown identifier `projIcc_of_mem`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_277.lean:17:25: error: Application type mismatch: The argument\n  Eq.symm this\nhas type\n  b = ↑(projIcc a b ⋯ x)\nbut is expected to have type\n  x = b\nin the application\n  ne_of_lt hxb (Eq.symm this)\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_277.lean:19:51: error: Application type mismatch: The argument\n  hbx\nhas type\n  b ≤ x\nbut is expected to have type\n  x ≤ b\nin the application\n  ⟨le_trans (LT.lt.le h) hbx, hbx⟩\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_277.lean:20:8: error(lean.unknownIdentifier): Unknown identifier `projIcc_of_mem`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_277.lean:16:38: warning: This simp argument is unused:\n  Subtype.coe_mk\n\nHint: Omit it from the simp argument list.\n  simp only [projIcc_of_mem h hmem,̵ ̵S̵u̵b̵t̵y̵p̵e̵.̵c̵o̵e̵_̵m̵k̵] at this\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+        "build_ms": 2487,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderIntervalSetProjIcc\n\nvariable {α β : Type*} [LinearOrder α]\nopen Function\nnamespace Set\nvariable {a b : α} (h : a ≤ b) {x : α}\n\ntheorem p0221_plain (h : a < b) : projIcc a b h.le x = ⟨b, right_mem_Icc.2 h.le⟩ ↔ b ≤ x := by\n  constructor\n  · intro hx\n    by_contra hbx\n    have hxb : x < b := lt_of_not_ge hbx\n    have hx' : x ≤ b := le_of_lt hxb\n    have hmem : x ∈ Icc a b := ⟨le_trans h.le hx', hx'⟩\n    have := congrArg Subtype.val hx\n    simp only [projIcc_of_mem h hmem, Subtype.coe_mk] at this\n    exact (ne_of_lt hxb) this.symm\n  · intro hbx\n    have hmem : x ∈ Icc a b := ⟨le_trans h.le hbx, hbx⟩\n    rw [projIcc_of_mem h hmem]\n    exact Subtype.ext rfl\nend Set\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_277.lean:14:46: error: Application type mismatch: The argument\n  hx'\nhas type\n  x ≤ b\nbut is expected to have type\n  b ≤ x\nin the application\n  le_trans (LT.lt.le h) hx'\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_277.lean:16:15: error(lean.unknownIdentifier): Unknown identifier `projIcc_of_mem`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_277.lean:17:25: error: Application type mismatch: The argument\n  Eq.symm this\nhas type\n  b = ↑(projIcc a b ⋯ x)\nbut is expected to have type\n  x = b\nin the application\n  ne_of_lt hxb (Eq.symm this)\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_277.lean:19:51: error: Application type mismatch: The argument\n  hbx\nhas type\n  b ≤ x\nbut is expected to have type\n  x ≤ b\nin the application\n  ⟨le_trans (LT.lt.le h) hbx, hbx⟩\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_277.lean:20:8: error(lean.unknownIdentifier): Unknown identifier `projIcc_of_mem`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_277.lean:16:38: warning: This simp argument is unused:\n  Subtype.coe_mk\n\nHint: Omit it from the simp argument list.\n  simp only [projIcc_of_mem h hmem,̵ ̵S̵u̵b̵t̵y̵p̵e̵.̵c̵o̵e̵_̵m̵k̵] at this\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    },
+    {
+      "phase": "repair",
+      "call_index": 282,
+      "reply": "```lean\nconstructor\n· intro hx\n  by_contra hbx\n  have hxb : x < b := lt_of_not_ge hbx\n  have hx' : x ≤ b := le_of_lt hxb\n  have hmem : x ∈ Icc a b := ⟨le_trans h.le hx', hx'⟩\n  have hval : projIcc a b h.le x = x := projIcc_of_mem h hmem\n  have := congrArg Subtype.val hx\n  rw [hval] at this\n  exact (ne_of_lt hxb) this\n· intro hbx\n  have hmem : x ∈ Icc a b := ⟨le_trans h.le hbx, hbx⟩\n  rw [projIcc_of_mem h hmem]\n  exact Subtype.ext rfl\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "constructor\n· intro hx\n  by_contra hbx\n  have hxb : x < b := lt_of_not_ge hbx\n  have hx' : x ≤ b := le_of_lt hxb\n  have hmem : x ∈ Icc a b := ⟨le_trans h.le hx', hx'⟩\n  have hval : projIcc a b h.le x = x := projIcc_of_mem h hmem\n  have := congrArg Subtype.val hx\n  rw [hval] at this\n  exact (ne_of_lt hxb) this\n· intro hbx\n  have hmem : x ∈ Icc a b := ⟨le_trans h.le hbx, hbx⟩\n  rw [projIcc_of_mem h hmem]\n  exact Subtype.ext rfl",
+      "proof_info": {
+        "chars": 407,
+        "lines": 14,
+        "names": 13,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_284.lean:14:46: error: Application type mismatch: The argument\n  hx'\nhas type\n  x ≤ b\nbut is expected to have type\n  b ≤ x\nin the application\n  le_trans (LT.lt.le h) hx'\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_284.lean:15:42: error(lean.unknownIdentifier): Unknown identifier `projIcc_of_mem`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_284.lean:20:51: error: Application type mismatch: The argument\n  hbx\nhas type\n  b ≤ x\nbut is expected to have type\n  x ≤ b\nin the application\n  ⟨le_trans (LT.lt.le h) hbx, hbx⟩\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_284.lean:21:8: error(lean.unknownIdentifier): Unknown identifier `projIcc_of_mem`\n",
+        "build_ms": 2077,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderIntervalSetProjIcc\n\nvariable {α β : Type*} [LinearOrder α]\nopen Function\nnamespace Set\nvariable {a b : α} (h : a ≤ b) {x : α}\n\ntheorem p0221_plain (h : a < b) : projIcc a b h.le x = ⟨b, right_mem_Icc.2 h.le⟩ ↔ b ≤ x := by\n  constructor\n  · intro hx\n    by_contra hbx\n    have hxb : x < b := lt_of_not_ge hbx\n    have hx' : x ≤ b := le_of_lt hxb\n    have hmem : x ∈ Icc a b := ⟨le_trans h.le hx', hx'⟩\n    have hval : projIcc a b h.le x = x := projIcc_of_mem h hmem\n    have := congrArg Subtype.val hx\n    rw [hval] at this\n    exact (ne_of_lt hxb) this\n  · intro hbx\n    have hmem : x ∈ Icc a b := ⟨le_trans h.le hbx, hbx⟩\n    rw [projIcc_of_mem h hmem]\n    exact Subtype.ext rfl\nend Set\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_284.lean:14:46: error: Application type mismatch: The argument\n  hx'\nhas type\n  x ≤ b\nbut is expected to have type\n  b ≤ x\nin the application\n  le_trans (LT.lt.le h) hx'\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_284.lean:15:42: error(lean.unknownIdentifier): Unknown identifier `projIcc_of_mem`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_284.lean:20:51: error: Application type mismatch: The argument\n  hbx\nhas type\n  b ≤ x\nbut is expected to have type\n  x ≤ b\nin the application\n  ⟨le_trans (LT.lt.le h) hbx, hbx⟩\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_284.lean:21:8: error(lean.unknownIdentifier): Unknown identifier `projIcc_of_mem`"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 281,
+      "lemma": "p0221",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:10:07+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Interval/Set/ProjIcc.lean\nvariable {α β : Type*} [LinearOrder α]\nopen Function\nnamespace Set\nvariable {a b : α} (h : a ≤ b) {x : α}\n```\n\nTheorem statement:\n```lean\ntheorem p0221_plain (h : a < b) : projIcc a b h.le x = ⟨b, right_mem_Icc.2 h.le⟩ ↔ b ≤ x\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· intro hx\n  by_contra hbx\n  have hxb : x < b := lt_of_not_ge hbx\n  have hx' : x ≤ b := le_of_lt hxb\n  have hmem : x ∈ Icc a b := ⟨le_trans h.le hx', hx'⟩\n  have := congrArg Subtype.val hx\n  simp only [projIcc_of_mem h hmem, Subtype.coe_mk] at this\n  exact (ne_of_lt hxb) this.symm\n· intro hbx\n  have hmem : x ∈ Icc a b := ⟨le_trans h.le hbx, hbx⟩\n  rw [projIcc_of_mem h hmem]\n  exact Subtype.ext rfl\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 185,
+        "prompt_tokens": 467,
+        "total_tokens": 652,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.000100156,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.000100156,
+          "upstream_inference_prompt_cost": 4.5766e-05,
+          "upstream_inference_completions_cost": 5.439e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1049,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 282,
+      "lemma": "p0221",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:10:14+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Interval/Set/ProjIcc.lean\nvariable {α β : Type*} [LinearOrder α]\nopen Function\nnamespace Set\nvariable {a b : α} (h : a ≤ b) {x : α}\n```\n\nTheorem statement:\n```lean\ntheorem p0221_plain (h : a < b) : projIcc a b h.le x = ⟨b, right_mem_Icc.2 h.le⟩ ↔ b ≤ x\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\nconstructor\n· intro hx\n  by_contra hbx\n  have hxb : x < b := lt_of_not_ge hbx\n  have hx' : x ≤ b := le_of_lt hxb\n  have hmem : x ∈ Icc a b := ⟨le_trans h.le hx', hx'⟩\n  have := congrArg Subtype.val hx\n  simp only [projIcc_of_mem h hmem, Subtype.coe_mk] at this\n  exact (ne_of_lt hxb) this.symm\n· intro hbx\n  have hmem : x ∈ Icc a b := ⟨le_trans h.le hbx, hbx⟩\n  rw [projIcc_of_mem h hmem]\n  exact Subtype.ext rfl\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_277.lean:14:46: error: Application type mismatch: The argument\n  hx'\nhas type\n  x ≤ b\nbut is expected to have type\n  b ≤ x\nin the application\n  le_trans (LT.lt.le h) hx'\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_277.lean:16:15: error(lean.unknownIdentifier): Unknown identifier `projIcc_of_mem`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_277.lean:17:25: error: Application type mismatch: The argument\n  Eq.symm this\nhas type\n  b = ↑(projIcc a b ⋯ x)\nbut is expected to have type\n  x = b\nin the application\n  ne_of_lt hxb (Eq.symm this)\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_277.lean:19:51: error: Application type mismatch: The argument\n  hbx\nhas type\n  b ≤ x\nbut is expected to have type\n  x ≤ b\nin the application\n  ⟨le_trans (LT.lt.le h) hbx, hbx⟩\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_277.lean:20:8: error(lean.unknownIdentifier): Unknown identifier `projIcc_of_mem`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_277.lean:16:38: warning: This simp argument is unused:\n  Subtype.coe_mk\n\nHint: Omit it from the simp argument list.\n  simp only [projIcc_of_mem h hmem,̵ ̵S̵u̵b̵t̵y̵p̵e̵.̵c̵o̵e̵_̵m̵k̵] at this\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· intro hx\n  by_contra hbx\n  have hxb : x < b := lt_of_not_ge hbx\n  have hx' : x ≤ b := le_of_lt hxb\n  have hmem : x ∈ Icc a b := ⟨le_trans h.le hx', hx'⟩\n  have hval : projIcc a b h.le x = x := projIcc_of_mem h hmem\n  have := congrArg Subtype.val hx\n  rw [hval] at this\n  exact (ne_of_lt hxb) this\n· intro hbx\n  have hmem : x ∈ Icc a b := ⟨le_trans h.le hbx, hbx⟩\n  rw [projIcc_of_mem h hmem]\n  exact Subtype.ext rfl\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 196,
+        "prompt_tokens": 1275,
+        "total_tokens": 1471,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 640,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.0001217356,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.0001217356,
+          "upstream_inference_prompt_cost": 6.41116e-05,
+          "upstream_inference_completions_cost": 5.7624e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 3922,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:10:16+00:00"
+}

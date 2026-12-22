@@ -1,0 +1,203 @@
+{
+  "lemma": "p0024",
+  "group": "Tuple",
+  "file": "MaithRepr/Mid2Bench/DataFinTupleFinset_p0024.lean",
+  "statement": "theorem p0024_plain (P : (∀ i, α (succ i)) → Prop) [DecidablePred P] :\n    {r ∈ piFinset S | P (tail r)} =\n      (S 0 ×ˢ {r ∈ piFinset (tail S) | P r}).map (consEquiv α).toEmbedding",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Fin/Tuple/Finset.lean\nopen Fin Fintype\nnamespace Finset\nvariable {n : ℕ} {α : Fin (n + 1) → Type*} {p : Fin (n + 1)} (S : ∀ i, Finset (α i))\n```\n\nTheorem statement:\n```lean\ntheorem p0024_plain (P : (∀ i, α (succ i)) → Prop) [DecidablePred P] :\n    {r ∈ piFinset S | P (tail r)} =\n      (S 0 ×ˢ {r ∈ piFinset (tail S) | P r}).map (consEquiv α).toEmbedding\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "db9c763ea304a692fba534d2f13dfbcdac020f4f0cabb926f9e9cc4a7f8d49eb",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "ext r\nsimp only [mem_filter, mem_product, mem_map, Function.Embedding.coeFn_mk]\nconstructor\n· intro h\n  refine ⟨⟨r 0, ?_⟩, ?_, ?_⟩\n  · exact h.1 0\n  · exact ⟨tail r, h.1, rfl⟩\n  · rw [← h.2]\n    exact congrArg P (cons_eta r).symm\n· rintro ⟨a, ⟨t, ht, rfl⟩, hp⟩\n  refine ⟨?_, ?_⟩\n  · intro i\n    cases i using Fin.cases with\n    | zero => exact a.2\n    | succ j => exact ht.1 j\n  · simpa using hp",
+  "final_proof_chars": 365,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 34,
+      "reply": "```lean\next r\nsimp only [mem_filter, mem_product, mem_map, consEquiv_apply, Function.Embedding.coeFn_mk]\nconstructor\n· intro h\n  refine ⟨⟨r 0, ?_⟩, ?_, ?_⟩\n  · exact h.1 0\n  · exact ⟨tail r, h.1, rfl⟩\n  · rw [← h.2]\n    exact congrArg P (cons_eta r).symm\n· rintro ⟨a, ⟨t, ht, rfl⟩, hp⟩\n  refine ⟨?_, ?_⟩\n  · intro i\n    cases i using Fin.cases with\n    | zero => exact a.2\n    | succ j => exact ht.1 j\n  · simpa using hp\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "ext r\nsimp only [mem_filter, mem_product, mem_map, consEquiv_apply, Function.Embedding.coeFn_mk]\nconstructor\n· intro h\n  refine ⟨⟨r 0, ?_⟩, ?_, ?_⟩\n  · exact h.1 0\n  · exact ⟨tail r, h.1, rfl⟩\n  · rw [← h.2]\n    exact congrArg P (cons_eta r).symm\n· rintro ⟨a, ⟨t, ht, rfl⟩, hp⟩\n  refine ⟨?_, ?_⟩\n  · intro i\n    cases i using Fin.cases with\n    | zero => exact a.2\n    | succ j => exact ht.1 j\n  · simpa using hp",
+      "proof_info": {
+        "chars": 382,
+        "lines": 16,
+        "names": 17,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_35.lean:15:12: error: Function expected at\n  h.left\nbut this term has type\n  r ∈ piFinset S\n\nNote: Expected a function because this term is being applied to the argument\n  0\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_35.lean:19:23: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)\n  P a.2\n\ncase mpr\nn : ℕ\nα : Fin (n + 1) → Type u_1\nS : (i : Fin (n + 1)) → Finset (α i)\nP : ((i : Fin n) → α i.succ) → Prop\ninst✝ : DecidablePred P\nr : (i : Fin (n + 1)) → α i\na : α 0 × ((i : Fin n) → α i.succ)\nhp : (consEquiv α) a = r\nt : a.1 ∈ S 0\nht : a.2 ∈ piFinset (tail S)\nright✝ : P a.2\n⊢ r ∈ piFinset S ∧ P (tail r)\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_35.lean:11:47: warning: This simp argument is unused:\n  consEquiv_apply\n\nHint: Omit it from the simp argument list.\n  simp only [mem_filter, mem_product, mem_map, c̵o̵n̵s̵E̵q̵u̵i̵v̵_̵a̵p̵p̵l̵y̵,̵ ̵Function.Embedding.coeFn_mk]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+        "build_ms": 2316,
+        "check_file": "import MaithRepr.Mid2Shadow.DataFinTupleFinset\n\nopen Fin Fintype\nnamespace Finset\nvariable {n : ℕ} {α : Fin (n + 1) → Type*} {p : Fin (n + 1)} (S : ∀ i, Finset (α i))\n\ntheorem p0024_plain (P : (∀ i, α (succ i)) → Prop) [DecidablePred P] :\n    {r ∈ piFinset S | P (tail r)} =\n      (S 0 ×ˢ {r ∈ piFinset (tail S) | P r}).map (consEquiv α).toEmbedding := by\n  ext r\n  simp only [mem_filter, mem_product, mem_map, consEquiv_apply, Function.Embedding.coeFn_mk]\n  constructor\n  · intro h\n    refine ⟨⟨r 0, ?_⟩, ?_, ?_⟩\n    · exact h.1 0\n    · exact ⟨tail r, h.1, rfl⟩\n    · rw [← h.2]\n      exact congrArg P (cons_eta r).symm\n  · rintro ⟨a, ⟨t, ht, rfl⟩, hp⟩\n    refine ⟨?_, ?_⟩\n    · intro i\n      cases i using Fin.cases with\n      | zero => exact a.2\n      | succ j => exact ht.1 j\n    · simpa using hp\nend Finset\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_35.lean:15:12: error: Function expected at\n  h.left\nbut this term has type\n  r ∈ piFinset S\n\nNote: Expected a function because this term is being applied to the argument\n  0\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_35.lean:19:23: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)\n  P a.2\n\ncase mpr\nn : ℕ\nα : Fin (n + 1) → Type u_1\nS : (i : Fin (n + 1)) → Finset (α i)\nP : ((i : Fin n) → α i.succ) → Prop\ninst✝ : DecidablePred P\nr : (i : Fin (n + 1)) → α i\na : α 0 × ((i : Fin n) → α i.succ)\nhp : (consEquiv α) a = r\nt : a.1 ∈ S 0\nht : a.2 ∈ piFinset (tail S)\nright✝ : P a.2\n⊢ r ∈ piFinset S ∧ P (tail r)\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_35.lean:11:47: warning: This simp argument is unused:\n  consEquiv_apply\n\nHint: Omit it from the simp argument list.\n  simp only [mem_filter, mem_product, mem_map, c̵o̵n̵s̵E̵q̵u̵i̵v̵_̵a̵p̵p̵l̵y̵,̵ ̵Function.Embedding.coeFn_mk]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    },
+    {
+      "phase": "repair",
+      "call_index": 35,
+      "reply": "```lean\next r\nsimp only [mem_filter, mem_product, mem_map, Function.Embedding.coeFn_mk]\nconstructor\n· intro h\n  refine ⟨⟨r 0, ?_⟩, ?_, ?_⟩\n  · exact h.1 0\n  · exact ⟨tail r, h.1, rfl⟩\n  · rw [← h.2]\n    exact congrArg P (cons_eta r).symm\n· rintro ⟨a, ⟨t, ht, rfl⟩, hp⟩\n  refine ⟨?_, ?_⟩\n  · intro i\n    cases i using Fin.cases with\n    | zero => exact a.2\n    | succ j => exact ht.1 j\n  · simpa using hp\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "ext r\nsimp only [mem_filter, mem_product, mem_map, Function.Embedding.coeFn_mk]\nconstructor\n· intro h\n  refine ⟨⟨r 0, ?_⟩, ?_, ?_⟩\n  · exact h.1 0\n  · exact ⟨tail r, h.1, rfl⟩\n  · rw [← h.2]\n    exact congrArg P (cons_eta r).symm\n· rintro ⟨a, ⟨t, ht, rfl⟩, hp⟩\n  refine ⟨?_, ?_⟩\n  · intro i\n    cases i using Fin.cases with\n    | zero => exact a.2\n    | succ j => exact ht.1 j\n  · simpa using hp",
+      "proof_info": {
+        "chars": 365,
+        "lines": 16,
+        "names": 16,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_37.lean:15:12: error: Function expected at\n  h.left\nbut this term has type\n  r ∈ piFinset S\n\nNote: Expected a function because this term is being applied to the argument\n  0\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_37.lean:19:23: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)\n  P a.2\n\ncase mpr\nn : ℕ\nα : Fin (n + 1) → Type u_1\nS : (i : Fin (n + 1)) → Finset (α i)\nP : ((i : Fin n) → α i.succ) → Prop\ninst✝ : DecidablePred P\nr : (i : Fin (n + 1)) → α i\na : α 0 × ((i : Fin n) → α i.succ)\nhp : (consEquiv α) a = r\nt : a.1 ∈ S 0\nht : a.2 ∈ piFinset (tail S)\nright✝ : P a.2\n⊢ r ∈ piFinset S ∧ P (tail r)\n",
+        "build_ms": 2583,
+        "check_file": "import MaithRepr.Mid2Shadow.DataFinTupleFinset\n\nopen Fin Fintype\nnamespace Finset\nvariable {n : ℕ} {α : Fin (n + 1) → Type*} {p : Fin (n + 1)} (S : ∀ i, Finset (α i))\n\ntheorem p0024_plain (P : (∀ i, α (succ i)) → Prop) [DecidablePred P] :\n    {r ∈ piFinset S | P (tail r)} =\n      (S 0 ×ˢ {r ∈ piFinset (tail S) | P r}).map (consEquiv α).toEmbedding := by\n  ext r\n  simp only [mem_filter, mem_product, mem_map, Function.Embedding.coeFn_mk]\n  constructor\n  · intro h\n    refine ⟨⟨r 0, ?_⟩, ?_, ?_⟩\n    · exact h.1 0\n    · exact ⟨tail r, h.1, rfl⟩\n    · rw [← h.2]\n      exact congrArg P (cons_eta r).symm\n  · rintro ⟨a, ⟨t, ht, rfl⟩, hp⟩\n    refine ⟨?_, ?_⟩\n    · intro i\n      cases i using Fin.cases with\n      | zero => exact a.2\n      | succ j => exact ht.1 j\n    · simpa using hp\nend Finset\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_37.lean:15:12: error: Function expected at\n  h.left\nbut this term has type\n  r ∈ piFinset S\n\nNote: Expected a function because this term is being applied to the argument\n  0\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_37.lean:19:23: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)\n  P a.2\n\ncase mpr\nn : ℕ\nα : Fin (n + 1) → Type u_1\nS : (i : Fin (n + 1)) → Finset (α i)\nP : ((i : Fin n) → α i.succ) → Prop\ninst✝ : DecidablePred P\nr : (i : Fin (n + 1)) → α i\na : α 0 × ((i : Fin n) → α i.succ)\nhp : (consEquiv α) a = r\nt : a.1 ∈ S 0\nht : a.2 ∈ piFinset (tail S)\nright✝ : P a.2\n⊢ r ∈ piFinset S ∧ P (tail r)"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 34,
+      "lemma": "p0024",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:06:56+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Fin/Tuple/Finset.lean\nopen Fin Fintype\nnamespace Finset\nvariable {n : ℕ} {α : Fin (n + 1) → Type*} {p : Fin (n + 1)} (S : ∀ i, Finset (α i))\n```\n\nTheorem statement:\n```lean\ntheorem p0024_plain (P : (∀ i, α (succ i)) → Prop) [DecidablePred P] :\n    {r ∈ piFinset S | P (tail r)} =\n      (S 0 ×ˢ {r ∈ piFinset (tail S) | P r}).map (consEquiv α).toEmbedding\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\next r\nsimp only [mem_filter, mem_product, mem_map, consEquiv_apply, Function.Embedding.coeFn_mk]\nconstructor\n· intro h\n  refine ⟨⟨r 0, ?_⟩, ?_, ?_⟩\n  · exact h.1 0\n  · exact ⟨tail r, h.1, rfl⟩\n  · rw [← h.2]\n    exact congrArg P (cons_eta r).symm\n· rintro ⟨a, ⟨t, ht, rfl⟩, hp⟩\n  refine ⟨?_, ?_⟩\n  · intro i\n    cases i using Fin.cases with\n    | zero => exact a.2\n    | succ j => exact ht.1 j\n  · simpa using hp\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 177,
+        "prompt_tokens": 517,
+        "total_tokens": 694,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.000102704,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.000102704,
+          "upstream_inference_prompt_cost": 5.0666e-05,
+          "upstream_inference_completions_cost": 5.2038e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1758,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 35,
+      "lemma": "p0024",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:06:59+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Fin/Tuple/Finset.lean\nopen Fin Fintype\nnamespace Finset\nvariable {n : ℕ} {α : Fin (n + 1) → Type*} {p : Fin (n + 1)} (S : ∀ i, Finset (α i))\n```\n\nTheorem statement:\n```lean\ntheorem p0024_plain (P : (∀ i, α (succ i)) → Prop) [DecidablePred P] :\n    {r ∈ piFinset S | P (tail r)} =\n      (S 0 ×ˢ {r ∈ piFinset (tail S) | P r}).map (consEquiv α).toEmbedding\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\next r\nsimp only [mem_filter, mem_product, mem_map, consEquiv_apply, Function.Embedding.coeFn_mk]\nconstructor\n· intro h\n  refine ⟨⟨r 0, ?_⟩, ?_, ?_⟩\n  · exact h.1 0\n  · exact ⟨tail r, h.1, rfl⟩\n  · rw [← h.2]\n    exact congrArg P (cons_eta r).symm\n· rintro ⟨a, ⟨t, ht, rfl⟩, hp⟩\n  refine ⟨?_, ?_⟩\n  · intro i\n    cases i using Fin.cases with\n    | zero => exact a.2\n    | succ j => exact ht.1 j\n  · simpa using hp\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_35.lean:15:12: error: Function expected at\n  h.left\nbut this term has type\n  r ∈ piFinset S\n\nNote: Expected a function because this term is being applied to the argument\n  0\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_35.lean:19:23: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)\n  P a.2\n\ncase mpr\nn : ℕ\nα : Fin (n + 1) → Type u_1\nS : (i : Fin (n + 1)) → Finset (α i)\nP : ((i : Fin n) → α i.succ) → Prop\ninst✝ : DecidablePred P\nr : (i : Fin (n + 1)) → α i\na : α 0 × ((i : Fin n) → α i.succ)\nhp : (consEquiv α) a = r\nt : a.1 ∈ S 0\nht : a.2 ∈ piFinset (tail S)\nright✝ : P a.2\n⊢ r ∈ piFinset S ∧ P (tail r)\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_35.lean:11:47: warning: This simp argument is unused:\n  consEquiv_apply\n\nHint: Omit it from the simp argument list.\n  simp only [mem_filter, mem_product, mem_map, c̵o̵n̵s̵E̵q̵u̵i̵v̵_̵a̵p̵p̵l̵y̵,̵ ̵Function.Embedding.coeFn_mk]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\next r\nsimp only [mem_filter, mem_product, mem_map, Function.Embedding.coeFn_mk]\nconstructor\n· intro h\n  refine ⟨⟨r 0, ?_⟩, ?_, ?_⟩\n  · exact h.1 0\n  · exact ⟨tail r, h.1, rfl⟩\n  · rw [← h.2]\n    exact congrArg P (cons_eta r).symm\n· rintro ⟨a, ⟨t, ht, rfl⟩, hp⟩\n  refine ⟨?_, ?_⟩\n  · intro i\n    cases i using Fin.cases with\n    | zero => exact a.2\n    | succ j => exact ht.1 j\n  · simpa using hp\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 171,
+        "prompt_tokens": 1241,
+        "total_tokens": 1412,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 640,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.0001110536,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.0001110536,
+          "upstream_inference_prompt_cost": 6.07796e-05,
+          "upstream_inference_completions_cost": 5.0274e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 966,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:07:02+00:00"
+}

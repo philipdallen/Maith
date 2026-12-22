@@ -1,0 +1,203 @@
+{
+  "lemma": "p0504",
+  "group": "Filter",
+  "file": "MaithRepr/Mid2Bench/OrderFilterPi_p0504.lean",
+  "statement": "theorem p0504_plain :\n    NeBot (pi f ⊓ 𝓟 (Set.pi univ s)) ↔ ∀ i, NeBot (f i ⊓ 𝓟 (s i))",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Filter/Pi.lean\nopen Set Function Filter\nnamespace Filter\nvariable {ι : Type*} {α : ι → Type*} {f f₁ f₂ : (i : ι) → Filter (α i)} {s : (i : ι) → Set (α i)}\n  {p : ∀ i, α i → Prop}\n```\n\nTheorem statement:\n```lean\ntheorem p0504_plain :\n    NeBot (pi f ⊓ 𝓟 (Set.pi univ s)) ↔ ∀ i, NeBot (f i ⊓ 𝓟 (s i))\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "970ba9dc714c52e290a244d4b379cf08acc593c43567448bf73d676c541c38f6",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "rw [neBot_iff, pi_inf_principal_neBot_iff]",
+  "final_proof_chars": 42,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 699,
+      "reply": "```lean\nconstructor\n· intro h i\n  rw [neBot_iff] at h ⊢\n  intro hbot\n  apply h\n  rw [pi_inf_principal_neBot_iff]\n  intro j\n  by_cases hj : j = i\n  · subst hj\n    exact hbot\n  · rw [neBot_iff]\n    intro hc\n    exact hc.neBot (by\n      rw [inf_principal_eq_bot]\n      exact Filter.Eventually.of_forall (fun x => by simp [hj]))\n· intro h\n  rw [neBot_iff] at h ⊢\n  rw [pi_inf_principal_neBot_iff]\n  exact h\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "constructor\n· intro h i\n  rw [neBot_iff] at h ⊢\n  intro hbot\n  apply h\n  rw [pi_inf_principal_neBot_iff]\n  intro j\n  by_cases hj : j = i\n  · subst hj\n    exact hbot\n  · rw [neBot_iff]\n    intro hc\n    exact hc.neBot (by\n      rw [inf_principal_eq_bot]\n      exact Filter.Eventually.of_forall (fun x => by simp [hj]))\n· intro h\n  rw [neBot_iff] at h ⊢\n  rw [pi_inf_principal_neBot_iff]\n  exact h",
+      "proof_info": {
+        "chars": 348,
+        "lines": 19,
+        "names": 9,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_689.lean:15:8: error(lean.unknownIdentifier): Unknown identifier `pi_inf_principal_neBot_iff`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_689.lean:26:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  NeBot ?m.44\nin the target expression\n  ∀ (i : ι), (f i ⊓ 𝓟 (s i)).NeBot\n\ncase mpr\nι : Type u_1\nα : ι → Type u_2\nf : (i : ι) → Filter (α i)\ns : (i : ι) → Set (α i)\nh : ∀ (i : ι), (f i ⊓ 𝓟 (s i)).NeBot\n⊢ (pi f ⊓ 𝓟 (univ.pi s)).NeBot\n",
+        "build_ms": 2270,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderFilterPi\n\nopen Set Function Filter\nnamespace Filter\nvariable {ι : Type*} {α : ι → Type*} {f f₁ f₂ : (i : ι) → Filter (α i)} {s : (i : ι) → Set (α i)}\n  {p : ∀ i, α i → Prop}\n\ntheorem p0504_plain :\n    NeBot (pi f ⊓ 𝓟 (Set.pi univ s)) ↔ ∀ i, NeBot (f i ⊓ 𝓟 (s i)) := by\n  constructor\n  · intro h i\n    rw [neBot_iff] at h ⊢\n    intro hbot\n    apply h\n    rw [pi_inf_principal_neBot_iff]\n    intro j\n    by_cases hj : j = i\n    · subst hj\n      exact hbot\n    · rw [neBot_iff]\n      intro hc\n      exact hc.neBot (by\n        rw [inf_principal_eq_bot]\n        exact Filter.Eventually.of_forall (fun x => by simp [hj]))\n  · intro h\n    rw [neBot_iff] at h ⊢\n    rw [pi_inf_principal_neBot_iff]\n    exact h\nend Filter\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_689.lean:15:8: error(lean.unknownIdentifier): Unknown identifier `pi_inf_principal_neBot_iff`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_689.lean:26:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  NeBot ?m.44\nin the target expression\n  ∀ (i : ι), (f i ⊓ 𝓟 (s i)).NeBot\n\ncase mpr\nι : Type u_1\nα : ι → Type u_2\nf : (i : ι) → Filter (α i)\ns : (i : ι) → Set (α i)\nh : ∀ (i : ι), (f i ⊓ 𝓟 (s i)).NeBot\n⊢ (pi f ⊓ 𝓟 (univ.pi s)).NeBot"
+    },
+    {
+      "phase": "repair",
+      "call_index": 700,
+      "reply": "```lean\nrw [neBot_iff, pi_inf_principal_neBot_iff]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [neBot_iff, pi_inf_principal_neBot_iff]",
+      "proof_info": {
+        "chars": 42,
+        "lines": 1,
+        "names": 2,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_692.lean:10:17: error(lean.unknownIdentifier): Unknown identifier `pi_inf_principal_neBot_iff`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_692.lean:9:69: error: unsolved goals\nι : Type u_1\nα : ι → Type u_2\nf : (i : ι) → Filter (α i)\ns : (i : ι) → Set (α i)\n⊢ pi f ⊓ 𝓟 (univ.pi s) ≠ ⊥ ↔ ∀ (i : ι), (f i ⊓ 𝓟 (s i)).NeBot\n",
+        "build_ms": 2300,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderFilterPi\n\nopen Set Function Filter\nnamespace Filter\nvariable {ι : Type*} {α : ι → Type*} {f f₁ f₂ : (i : ι) → Filter (α i)} {s : (i : ι) → Set (α i)}\n  {p : ∀ i, α i → Prop}\n\ntheorem p0504_plain :\n    NeBot (pi f ⊓ 𝓟 (Set.pi univ s)) ↔ ∀ i, NeBot (f i ⊓ 𝓟 (s i)) := by\n  rw [neBot_iff, pi_inf_principal_neBot_iff]\nend Filter\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_692.lean:10:17: error(lean.unknownIdentifier): Unknown identifier `pi_inf_principal_neBot_iff`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_692.lean:9:69: error: unsolved goals\nι : Type u_1\nα : ι → Type u_2\nf : (i : ι) → Filter (α i)\ns : (i : ι) → Set (α i)\n⊢ pi f ⊓ 𝓟 (univ.pi s) ≠ ⊥ ↔ ∀ (i : ι), (f i ⊓ 𝓟 (s i)).NeBot"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 699,
+      "lemma": "p0504",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:15:52+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Filter/Pi.lean\nopen Set Function Filter\nnamespace Filter\nvariable {ι : Type*} {α : ι → Type*} {f f₁ f₂ : (i : ι) → Filter (α i)} {s : (i : ι) → Set (α i)}\n  {p : ∀ i, α i → Prop}\n```\n\nTheorem statement:\n```lean\ntheorem p0504_plain :\n    NeBot (pi f ⊓ 𝓟 (Set.pi univ s)) ↔ ∀ i, NeBot (f i ⊓ 𝓟 (s i))\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· intro h i\n  rw [neBot_iff] at h ⊢\n  intro hbot\n  apply h\n  rw [pi_inf_principal_neBot_iff]\n  intro j\n  by_cases hj : j = i\n  · subst hj\n    exact hbot\n  · rw [neBot_iff]\n    intro hc\n    exact hc.neBot (by\n      rw [inf_principal_eq_bot]\n      exact Filter.Eventually.of_forall (fun x => by simp [hj]))\n· intro h\n  rw [neBot_iff] at h ⊢\n  rw [pi_inf_principal_neBot_iff]\n  exact h\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 159,
+        "prompt_tokens": 489,
+        "total_tokens": 648,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 9.4668e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 9.4668e-05,
+          "upstream_inference_prompt_cost": 4.7922e-05,
+          "upstream_inference_completions_cost": 4.6746e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 972,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 700,
+      "lemma": "p0504",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:15:54+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Filter/Pi.lean\nopen Set Function Filter\nnamespace Filter\nvariable {ι : Type*} {α : ι → Type*} {f f₁ f₂ : (i : ι) → Filter (α i)} {s : (i : ι) → Set (α i)}\n  {p : ∀ i, α i → Prop}\n```\n\nTheorem statement:\n```lean\ntheorem p0504_plain :\n    NeBot (pi f ⊓ 𝓟 (Set.pi univ s)) ↔ ∀ i, NeBot (f i ⊓ 𝓟 (s i))\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\nconstructor\n· intro h i\n  rw [neBot_iff] at h ⊢\n  intro hbot\n  apply h\n  rw [pi_inf_principal_neBot_iff]\n  intro j\n  by_cases hj : j = i\n  · subst hj\n    exact hbot\n  · rw [neBot_iff]\n    intro hc\n    exact hc.neBot (by\n      rw [inf_principal_eq_bot]\n      exact Filter.Eventually.of_forall (fun x => by simp [hj]))\n· intro h\n  rw [neBot_iff] at h ⊢\n  rw [pi_inf_principal_neBot_iff]\n  exact h\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_689.lean:15:8: error(lean.unknownIdentifier): Unknown identifier `pi_inf_principal_neBot_iff`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_689.lean:26:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  NeBot ?m.44\nin the target expression\n  ∀ (i : ι), (f i ⊓ 𝓟 (s i)).NeBot\n\ncase mpr\nι : Type u_1\nα : ι → Type u_2\nf : (i : ι) → Filter (α i)\ns : (i : ι) → Set (α i)\nh : ∀ (i : ι), (f i ⊓ 𝓟 (s i)).NeBot\n⊢ (pi f ⊓ 𝓟 (univ.pi s)).NeBot\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nrw [neBot_iff, pi_inf_principal_neBot_iff]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 22,
+        "prompt_tokens": 953,
+        "total_tokens": 975,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 640,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 3.90236e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 3.90236e-05,
+          "upstream_inference_prompt_cost": 3.25556e-05,
+          "upstream_inference_completions_cost": 6.468e-06
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 392,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:15:57+00:00"
+}

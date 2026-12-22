@@ -1,0 +1,111 @@
+{
+  "lemma": "p0150",
+  "group": "Multiset",
+  "file": "MaithRepr/Mid2Bench/DataMultisetFilter_p0150.lean",
+  "statement": "theorem p0150_plain (q) [DecidablePred q] (s : Multiset α) :\n    countP p (filter q s) = countP (fun a => p a ∧ q a) s",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Multiset/Filter.lean\nuniverse v\nopen List Subtype Nat Function\nvariable {α : Type*} {β : Type v} {γ : Type*}\nnamespace Multiset\nvariable (p : α → Prop) [DecidablePred p]\nvariable {p}\nvariable (p)\n```\n\nTheorem statement:\n```lean\ntheorem p0150_plain (q) [DecidablePred q] (s : Multiset α) :\n    countP p (filter q s) = countP (fun a => p a ∧ q a) s\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "3b4c7ebe57c7a66ac32271e01f23deede18fffe2434c9be8d263b1a0bac1b6c3",
+  "one_shot_success": true,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": true,
+  "edit_count": 0,
+  "accepted_phase": "initial",
+  "accepted_proof": "induction s using Multiset.induction_on with\n| empty => simp\n| cons a s ih =>\n  rw [filter_cons]\n  by_cases h : q a\n  · simp [h, ih, countP_cons, and_assoc]\n  · simp [h, ih, countP_cons]",
+  "accepted_proof_chars": 178,
+  "final_proof": "induction s using Multiset.induction_on with\n| empty => simp\n| cons a s ih =>\n  rw [filter_cons]\n  by_cases h : q a\n  · simp [h, ih, countP_cons, and_assoc]\n  · simp [h, ih, countP_cons]",
+  "final_proof_chars": 178,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 185,
+      "reply": "```lean\n  induction s using Multiset.induction_on with\n  | empty => simp\n  | cons a s ih =>\n    rw [filter_cons]\n    by_cases h : q a\n    · simp [h, ih, countP_cons, and_assoc]\n    · simp [h, ih, countP_cons]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "induction s using Multiset.induction_on with\n| empty => simp\n| cons a s ih =>\n  rw [filter_cons]\n  by_cases h : q a\n  · simp [h, ih, countP_cons, and_assoc]\n  · simp [h, ih, countP_cons]",
+      "proof_info": {
+        "chars": 178,
+        "lines": 7,
+        "names": 6,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": true,
+        "compiler_returncode": 0,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_181.lean:18:32: warning: This simp argument is unused:\n  and_assoc\n\nHint: Omit it from the simp argument list.\n  simp [h, ih, countP_cons,̵ ̵a̵n̵d̵_̵a̵s̵s̵o̵c̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_181.lean:19:19: warning: This simp argument is unused:\n  countP_cons\n\nHint: Omit it from the simp argument list.\n  simp [h, ih,̵ ̵c̵o̵u̵n̵t̵P̵_̵c̵o̵n̵s̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+        "build_ms": 2324,
+        "check_file": "import MaithRepr.Mid2Shadow.DataMultisetFilter\n\nuniverse v\nopen List Subtype Nat Function\nvariable {α : Type*} {β : Type v} {γ : Type*}\nnamespace Multiset\nvariable (p : α → Prop) [DecidablePred p]\nvariable {p}\nvariable (p)\n\ntheorem p0150_plain (q) [DecidablePred q] (s : Multiset α) :\n    countP p (filter q s) = countP (fun a => p a ∧ q a) s := by\n  induction s using Multiset.induction_on with\n  | empty => simp\n  | cons a s ih =>\n    rw [filter_cons]\n    by_cases h : q a\n    · simp [h, ih, countP_cons, and_assoc]\n    · simp [h, ih, countP_cons]\nend Multiset\n"
+      },
+      "success": true,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_181.lean:18:32: warning: This simp argument is unused:\n  and_assoc\n\nHint: Omit it from the simp argument list.\n  simp [h, ih, countP_cons,̵ ̵a̵n̵d̵_̵a̵s̵s̵o̵c̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_181.lean:19:19: warning: This simp argument is unused:\n  countP_cons\n\nHint: Omit it from the simp argument list.\n  simp [h, ih,̵ ̵c̵o̵u̵n̵t̵P̵_̵c̵o̵n̵s̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 185,
+      "lemma": "p0150",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:08:47+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Multiset/Filter.lean\nuniverse v\nopen List Subtype Nat Function\nvariable {α : Type*} {β : Type v} {γ : Type*}\nnamespace Multiset\nvariable (p : α → Prop) [DecidablePred p]\nvariable {p}\nvariable (p)\n```\n\nTheorem statement:\n```lean\ntheorem p0150_plain (q) [DecidablePred q] (s : Multiset α) :\n    countP p (filter q s) = countP (fun a => p a ∧ q a) s\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  induction s using Multiset.induction_on with\n  | empty => simp\n  | cons a s ih =>\n    rw [filter_cons]\n    by_cases h : q a\n    · simp [h, ih, countP_cons, and_assoc]\n    · simp [h, ih, countP_cons]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 77,
+        "prompt_tokens": 483,
+        "total_tokens": 560,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 6.9972e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 6.9972e-05,
+          "upstream_inference_prompt_cost": 4.7334e-05,
+          "upstream_inference_completions_cost": 2.2638e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 593,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:08:49+00:00"
+}

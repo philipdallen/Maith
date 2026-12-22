@@ -1,0 +1,203 @@
+{
+  "lemma": "p0006",
+  "group": "Filter",
+  "file": "MaithRepr/Mid2Bench/OrderFilterCurry_p0006.lean",
+  "statement": "theorem p0006_plain [NeBot l] [NeBot m] :\n    (∀ᶠ x in l.curry m, x ∈ s ×ˢ t) ↔ s ∈ l ∧ t ∈ m",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Filter/Curry.lean\nnamespace Filter\nvariable {α β γ : Type*} {l : Filter α} {m : Filter β} {s : Set α} {t : Set β}\n```\n\nTheorem statement:\n```lean\ntheorem p0006_plain [NeBot l] [NeBot m] :\n    (∀ᶠ x in l.curry m, x ∈ s ×ˢ t) ↔ s ∈ l ∧ t ∈ m\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "12d6b1052fa3132edeb2827437b4d0c0fe03b3ef4a80ce58b235e3a86131a809",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "simp only [Filter.curry, Filter.eventually_curry_iff, Set.mem_prod]\nconstructor\n· intro h\n  constructor\n  · rcases h with ⟨u, hu, v, hv, huv⟩\n    exact hu.mono fun x hx => by\n      by_contra hxs\n      exact huv ⟨x, hx, hxs, by\n        rcases hv with ⟨y, hy⟩\n        exact hy⟩\n  · rcases h with ⟨u, hu, v, hv, huv⟩\n    exact hv.mono fun y hy => by\n      by_contra hyt\n      exact huv ⟨x, by\n        rcases hu with ⟨x, hx⟩\n        exact hx, hyt, hy⟩\n· rintro ⟨hs, ht⟩\n  exact ⟨s, hs, t, ht, fun ⟨x, hx, y, hy⟩ => ⟨hx, hy⟩⟩",
+  "final_proof_chars": 448,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 8,
+      "reply": "```lean\n  simp [Filter.curry, Filter.mem_curry, Set.mem_prod, Filter.eventually_prod_iff]\n  constructor\n  · intro h\n    constructor\n    · rcases h with ⟨u, hu, v, hv, huv⟩\n      exact hu.mono fun x hx => by\n        by_contra hxs\n        exact huv ⟨x, hx, hxs, by\n          rcases hv with ⟨y, hy⟩\n          exact hy⟩\n    · rcases h with ⟨u, hu, v, hv, huv⟩\n      exact hv.mono fun y hy => by\n        by_contra hyt\n        exact huv ⟨x, by\n          rcases hu with ⟨x, hx⟩\n          exact hx, hyt, hy⟩\n  · rintro ⟨hs, ht⟩\n    exact ⟨s, hs, t, ht, fun ⟨x, hx, y, hy⟩ => ⟨hx, hy⟩⟩\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "simp [Filter.curry, Filter.mem_curry, Set.mem_prod, Filter.eventually_prod_iff]\nconstructor\n· intro h\n  constructor\n  · rcases h with ⟨u, hu, v, hv, huv⟩\n    exact hu.mono fun x hx => by\n      by_contra hxs\n      exact huv ⟨x, hx, hxs, by\n        rcases hv with ⟨y, hy⟩\n        exact hy⟩\n  · rcases h with ⟨u, hu, v, hv, huv⟩\n    exact hv.mono fun y hy => by\n      by_contra hyt\n      exact huv ⟨x, by\n        rcases hu with ⟨x, hx⟩\n        exact hx, hyt, hy⟩\n· rintro ⟨hs, ht⟩\n  exact ⟨s, hs, t, ht, fun ⟨x, hx, y, hy⟩ => ⟨hx, hy⟩⟩",
+      "proof_info": {
+        "chars": 460,
+        "lines": 18,
+        "names": 8,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_9.lean:8:22: error(lean.unknownIdentifier): Unknown constant `Filter.mem_curry`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_9.lean:9:2: error: No goals to be solved\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_9.lean:8:54: warning: This simp argument is unused:\n  Filter.eventually_prod_iff\n\nHint: Omit it from the simp argument list.\n  simp [Filter.curry, Filter.mem_curry, Set.mem_prod,̵ ̵F̵i̵l̵t̵e̵r̵.̵e̵v̵e̵n̵t̵u̵a̵l̵l̵y̵_̵p̵r̵o̵d̵_̵i̵f̵f̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+        "build_ms": 1943,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderFilterCurry\n\nnamespace Filter\nvariable {α β γ : Type*} {l : Filter α} {m : Filter β} {s : Set α} {t : Set β}\n\ntheorem p0006_plain [NeBot l] [NeBot m] :\n    (∀ᶠ x in l.curry m, x ∈ s ×ˢ t) ↔ s ∈ l ∧ t ∈ m := by\n  simp [Filter.curry, Filter.mem_curry, Set.mem_prod, Filter.eventually_prod_iff]\n  constructor\n  · intro h\n    constructor\n    · rcases h with ⟨u, hu, v, hv, huv⟩\n      exact hu.mono fun x hx => by\n        by_contra hxs\n        exact huv ⟨x, hx, hxs, by\n          rcases hv with ⟨y, hy⟩\n          exact hy⟩\n    · rcases h with ⟨u, hu, v, hv, huv⟩\n      exact hv.mono fun y hy => by\n        by_contra hyt\n        exact huv ⟨x, by\n          rcases hu with ⟨x, hx⟩\n          exact hx, hyt, hy⟩\n  · rintro ⟨hs, ht⟩\n    exact ⟨s, hs, t, ht, fun ⟨x, hx, y, hy⟩ => ⟨hx, hy⟩⟩\nend Filter\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_9.lean:8:22: error(lean.unknownIdentifier): Unknown constant `Filter.mem_curry`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_9.lean:9:2: error: No goals to be solved\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_9.lean:8:54: warning: This simp argument is unused:\n  Filter.eventually_prod_iff\n\nHint: Omit it from the simp argument list.\n  simp [Filter.curry, Filter.mem_curry, Set.mem_prod,̵ ̵F̵i̵l̵t̵e̵r̵.̵e̵v̵e̵n̵t̵u̵a̵l̵l̵y̵_̵p̵r̵o̵d̵_̵i̵f̵f̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    },
+    {
+      "phase": "repair",
+      "call_index": 9,
+      "reply": "```lean\n  simp only [Filter.curry, Filter.eventually_curry_iff, Set.mem_prod]\n  constructor\n  · intro h\n    constructor\n    · rcases h with ⟨u, hu, v, hv, huv⟩\n      exact hu.mono fun x hx => by\n        by_contra hxs\n        exact huv ⟨x, hx, hxs, by\n          rcases hv with ⟨y, hy⟩\n          exact hy⟩\n    · rcases h with ⟨u, hu, v, hv, huv⟩\n      exact hv.mono fun y hy => by\n        by_contra hyt\n        exact huv ⟨x, by\n          rcases hu with ⟨x, hx⟩\n          exact hx, hyt, hy⟩\n  · rintro ⟨hs, ht⟩\n    exact ⟨s, hs, t, ht, fun ⟨x, hx, y, hy⟩ => ⟨hx, hy⟩⟩\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "simp only [Filter.curry, Filter.eventually_curry_iff, Set.mem_prod]\nconstructor\n· intro h\n  constructor\n  · rcases h with ⟨u, hu, v, hv, huv⟩\n    exact hu.mono fun x hx => by\n      by_contra hxs\n      exact huv ⟨x, hx, hxs, by\n        rcases hv with ⟨y, hy⟩\n        exact hy⟩\n  · rcases h with ⟨u, hu, v, hv, huv⟩\n    exact hv.mono fun y hy => by\n      by_contra hyt\n      exact huv ⟨x, by\n        rcases hu with ⟨x, hx⟩\n        exact hx, hyt, hy⟩\n· rintro ⟨hs, ht⟩\n  exact ⟨s, hs, t, ht, fun ⟨x, hx, y, hy⟩ => ⟨hx, hy⟩⟩",
+      "proof_info": {
+        "chars": 448,
+        "lines": 18,
+        "names": 7,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_15.lean:12:20: error: Tactic `rcases` failed: `h : l.1\n  ((fun a => map (fun x => (a, x)) m) ⁻¹'\n    {t_1 | {x | (fun x => x.1 ∈ s ∧ x.2 ∈ t) x} ∈ t_1})` is not an inductive datatype\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_15.lean:18:20: error: Tactic `rcases` failed: `h : l.1\n  ((fun a => map (fun x => (a, x)) m) ⁻¹'\n    {t_1 | {x | (fun x => x.1 ∈ s ∧ x.2 ∈ t) x} ∈ t_1})` is not an inductive datatype\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_15.lean:25:10: error: Invalid `⟨...⟩` notation: The expected type\n  l.1 ((fun a => map (fun x => (a, x)) m) ⁻¹' {t_1 | {x | (fun x => x.1 ∈ s ∧ x.2 ∈ t) x} ∈ t_1})\nis not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_15.lean:8:27: warning: This simp argument is unused:\n  Filter.eventually_curry_iff\n\nHint: Omit it from the simp argument list.\n  simp only [Filter.curry, F̵i̵l̵t̵e̵r̵.̵e̵v̵e̵n̵t̵u̵a̵l̵l̵y̵_̵c̵u̵r̵r̵y̵_̵i̵f̵f̵,̵ ̵Set.mem_prod]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+        "build_ms": 1807,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderFilterCurry\n\nnamespace Filter\nvariable {α β γ : Type*} {l : Filter α} {m : Filter β} {s : Set α} {t : Set β}\n\ntheorem p0006_plain [NeBot l] [NeBot m] :\n    (∀ᶠ x in l.curry m, x ∈ s ×ˢ t) ↔ s ∈ l ∧ t ∈ m := by\n  simp only [Filter.curry, Filter.eventually_curry_iff, Set.mem_prod]\n  constructor\n  · intro h\n    constructor\n    · rcases h with ⟨u, hu, v, hv, huv⟩\n      exact hu.mono fun x hx => by\n        by_contra hxs\n        exact huv ⟨x, hx, hxs, by\n          rcases hv with ⟨y, hy⟩\n          exact hy⟩\n    · rcases h with ⟨u, hu, v, hv, huv⟩\n      exact hv.mono fun y hy => by\n        by_contra hyt\n        exact huv ⟨x, by\n          rcases hu with ⟨x, hx⟩\n          exact hx, hyt, hy⟩\n  · rintro ⟨hs, ht⟩\n    exact ⟨s, hs, t, ht, fun ⟨x, hx, y, hy⟩ => ⟨hx, hy⟩⟩\nend Filter\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_15.lean:12:20: error: Tactic `rcases` failed: `h : l.1\n  ((fun a => map (fun x => (a, x)) m) ⁻¹'\n    {t_1 | {x | (fun x => x.1 ∈ s ∧ x.2 ∈ t) x} ∈ t_1})` is not an inductive datatype\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_15.lean:18:20: error: Tactic `rcases` failed: `h : l.1\n  ((fun a => map (fun x => (a, x)) m) ⁻¹'\n    {t_1 | {x | (fun x => x.1 ∈ s ∧ x.2 ∈ t) x} ∈ t_1})` is not an inductive datatype\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_15.lean:25:10: error: Invalid `⟨...⟩` notation: The expected type\n  l.1 ((fun a => map (fun x => (a, x)) m) ⁻¹' {t_1 | {x | (fun x => x.1 ∈ s ∧ x.2 ∈ t) x} ∈ t_1})\nis not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_15.lean:8:27: warning: This simp argument is unused:\n  Filter.eventually_curry_iff\n\nHint: Omit it from the simp argument list.\n  simp only [Filter.curry, F̵i̵l̵t̵e̵r̵.̵e̵v̵e̵n̵t̵u̵a̵l̵l̵y̵_̵c̵u̵r̵r̵y̵_̵i̵f̵f̵,̵ ̵Set.mem_prod]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 8,
+      "lemma": "p0006",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:06:35+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Filter/Curry.lean\nnamespace Filter\nvariable {α β γ : Type*} {l : Filter α} {m : Filter β} {s : Set α} {t : Set β}\n```\n\nTheorem statement:\n```lean\ntheorem p0006_plain [NeBot l] [NeBot m] :\n    (∀ᶠ x in l.curry m, x ∈ s ×ˢ t) ↔ s ∈ l ∧ t ∈ m\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  simp [Filter.curry, Filter.mem_curry, Set.mem_prod, Filter.eventually_prod_iff]\n  constructor\n  · intro h\n    constructor\n    · rcases h with ⟨u, hu, v, hv, huv⟩\n      exact hu.mono fun x hx => by\n        by_contra hxs\n        exact huv ⟨x, hx, hxs, by\n          rcases hv with ⟨y, hy⟩\n          exact hy⟩\n    · rcases h with ⟨u, hu, v, hv, huv⟩\n      exact hv.mono fun y hy => by\n        by_contra hyt\n        exact huv ⟨x, by\n          rcases hu with ⟨x, hx⟩\n          exact hx, hyt, hy⟩\n  · rintro ⟨hs, ht⟩\n    exact ⟨s, hs, t, ht, fun ⟨x, hx, y, hy⟩ => ⟨hx, hy⟩⟩\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 222,
+        "prompt_tokens": 465,
+        "total_tokens": 687,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.000110838,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.000110838,
+          "upstream_inference_prompt_cost": 4.557e-05,
+          "upstream_inference_completions_cost": 6.5268e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1510,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 9,
+      "lemma": "p0006",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:06:40+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Filter/Curry.lean\nnamespace Filter\nvariable {α β γ : Type*} {l : Filter α} {m : Filter β} {s : Set α} {t : Set β}\n```\n\nTheorem statement:\n```lean\ntheorem p0006_plain [NeBot l] [NeBot m] :\n    (∀ᶠ x in l.curry m, x ∈ s ×ˢ t) ↔ s ∈ l ∧ t ∈ m\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  simp [Filter.curry, Filter.mem_curry, Set.mem_prod, Filter.eventually_prod_iff]\n  constructor\n  · intro h\n    constructor\n    · rcases h with ⟨u, hu, v, hv, huv⟩\n      exact hu.mono fun x hx => by\n        by_contra hxs\n        exact huv ⟨x, hx, hxs, by\n          rcases hv with ⟨y, hy⟩\n          exact hy⟩\n    · rcases h with ⟨u, hu, v, hv, huv⟩\n      exact hv.mono fun y hy => by\n        by_contra hyt\n        exact huv ⟨x, by\n          rcases hu with ⟨x, hx⟩\n          exact hx, hyt, hy⟩\n  · rintro ⟨hs, ht⟩\n    exact ⟨s, hs, t, ht, fun ⟨x, hx, y, hy⟩ => ⟨hx, hy⟩⟩\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_9.lean:8:22: error(lean.unknownIdentifier): Unknown constant `Filter.mem_curry`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_9.lean:9:2: error: No goals to be solved\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_9.lean:8:54: warning: This simp argument is unused:\n  Filter.eventually_prod_iff\n\nHint: Omit it from the simp argument list.\n  simp [Filter.curry, Filter.mem_curry, Set.mem_prod,̵ ̵F̵i̵l̵t̵e̵r̵.̵e̵v̵e̵n̵t̵u̵a̵l̵l̵y̵_̵p̵r̵o̵d̵_̵i̵f̵f̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  simp only [Filter.curry, Filter.eventually_curry_iff, Set.mem_prod]\n  constructor\n  · intro h\n    constructor\n    · rcases h with ⟨u, hu, v, hv, huv⟩\n      exact hu.mono fun x hx => by\n        by_contra hxs\n        exact huv ⟨x, hx, hxs, by\n          rcases hv with ⟨y, hy⟩\n          exact hy⟩\n    · rcases h with ⟨u, hu, v, hv, huv⟩\n      exact hv.mono fun y hy => by\n        by_contra hyt\n        exact huv ⟨x, by\n          rcases hu with ⟨x, hx⟩\n          exact hx, hyt, hy⟩\n  · rintro ⟨hs, ht⟩\n    exact ⟨s, hs, t, ht, fun ⟨x, hx, y, hy⟩ => ⟨hx, hy⟩⟩\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 217,
+        "prompt_tokens": 1048,
+        "total_tokens": 1265,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 640,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.0001056636,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.0001056636,
+          "upstream_inference_prompt_cost": 4.18656e-05,
+          "upstream_inference_completions_cost": 6.3798e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 3481,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:06:42+00:00"
+}

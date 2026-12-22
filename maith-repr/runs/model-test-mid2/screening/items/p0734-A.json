@@ -1,0 +1,203 @@
+{
+  "lemma": "p0734",
+  "group": "Cast",
+  "file": "MaithRepr/Mid2Bench/DataIntCastBasic_p0734.lean",
+  "statement": "theorem p0734_plain (n : ℕ) : ((negOfNat n : ℤ) : R) = -n",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Int/Cast/Basic.lean\nuniverse u\nopen Nat\nnamespace Int\nvariable {R : Type u}\nvariable [AddGroupWithOne R]\n```\n\nTheorem statement:\n```lean\ntheorem p0734_plain (n : ℕ) : ((negOfNat n : ℤ) : R) = -n\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "d3c893e4e993efa95f5a1a7521b8279fdc8e3aa5b9f5005a482fb412996d13a6",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": true,
+  "final_success": true,
+  "edit_count": 1,
+  "accepted_phase": "repair",
+  "accepted_proof": "cases n with\n| zero => simp\n| succ n =>\n  rw [Int.negOfNat_eq]\n  simp [Int.negSucc]",
+  "accepted_proof_chars": 79,
+  "final_proof": "cases n with\n| zero => simp\n| succ n =>\n  rw [Int.negOfNat_eq]\n  simp [Int.negSucc]",
+  "final_proof_chars": 79,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1028,
+      "reply": "```lean\n  rw [Int.negOfNat_eq]\n  cases n with\n  | zero => simp\n  | succ n =>\n    rw [Int.negOfNat_eq, Int.ofNat_eq_coe]\n    simp [Int.negSucc]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [Int.negOfNat_eq]\ncases n with\n| zero => simp\n| succ n =>\n  rw [Int.negOfNat_eq, Int.ofNat_eq_coe]\n  simp [Int.negSucc]",
+      "proof_info": {
+        "chars": 118,
+        "lines": 6,
+        "names": 4,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1011.lean:14:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  negOfNat ?m.34\nin the target expression\n  ↑(-ofNat (n + 1)) = -↑(n + 1)\n\ncase succ\nR : Type u\ninst✝ : AddGroupWithOne R\nn : ℕ\n⊢ ↑(-ofNat (n + 1)) = -↑(n + 1)\n",
+        "build_ms": 1638,
+        "check_file": "import MaithRepr.Mid2Shadow.DataIntCastBasic\n\nuniverse u\nopen Nat\nnamespace Int\nvariable {R : Type u}\nvariable [AddGroupWithOne R]\n\ntheorem p0734_plain (n : ℕ) : ((negOfNat n : ℤ) : R) = -n := by\n  rw [Int.negOfNat_eq]\n  cases n with\n  | zero => simp\n  | succ n =>\n    rw [Int.negOfNat_eq, Int.ofNat_eq_coe]\n    simp [Int.negSucc]\nend Int\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1011.lean:14:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  negOfNat ?m.34\nin the target expression\n  ↑(-ofNat (n + 1)) = -↑(n + 1)\n\ncase succ\nR : Type u\ninst✝ : AddGroupWithOne R\nn : ℕ\n⊢ ↑(-ofNat (n + 1)) = -↑(n + 1)"
+    },
+    {
+      "phase": "repair",
+      "call_index": 1029,
+      "reply": "```lean\n  cases n with\n  | zero => simp\n  | succ n =>\n    rw [Int.negOfNat_eq]\n    simp [Int.negSucc]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "cases n with\n| zero => simp\n| succ n =>\n  rw [Int.negOfNat_eq]\n  simp [Int.negSucc]",
+      "proof_info": {
+        "chars": 79,
+        "lines": 5,
+        "names": 2,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": true,
+        "compiler_returncode": 0,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1015.lean:14:10: warning: This simp argument is unused:\n  Int.negSucc\n\nHint: Omit it from the simp argument list.\n  simp ̵[̵I̵n̵t̵.̵n̵e̵g̵S̵u̵c̵c̵]̵\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+        "build_ms": 1884,
+        "check_file": "import MaithRepr.Mid2Shadow.DataIntCastBasic\n\nuniverse u\nopen Nat\nnamespace Int\nvariable {R : Type u}\nvariable [AddGroupWithOne R]\n\ntheorem p0734_plain (n : ℕ) : ((negOfNat n : ℤ) : R) = -n := by\n  cases n with\n  | zero => simp\n  | succ n =>\n    rw [Int.negOfNat_eq]\n    simp [Int.negSucc]\nend Int\n"
+      },
+      "success": true,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1015.lean:14:10: warning: This simp argument is unused:\n  Int.negSucc\n\nHint: Omit it from the simp argument list.\n  simp ̵[̵I̵n̵t̵.̵n̵e̵g̵S̵u̵c̵c̵]̵\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1028,
+      "lemma": "p0734",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:20:15+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Int/Cast/Basic.lean\nuniverse u\nopen Nat\nnamespace Int\nvariable {R : Type u}\nvariable [AddGroupWithOne R]\n```\n\nTheorem statement:\n```lean\ntheorem p0734_plain (n : ℕ) : ((negOfNat n : ℤ) : R) = -n\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  rw [Int.negOfNat_eq]\n  cases n with\n  | zero => simp\n  | succ n =>\n    rw [Int.negOfNat_eq, Int.ofNat_eq_coe]\n    simp [Int.negSucc]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 437,
+        "total_tokens": 496,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 6.0172e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 6.0172e-05,
+          "upstream_inference_prompt_cost": 4.2826e-05,
+          "upstream_inference_completions_cost": 1.7346e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 754,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 1029,
+      "lemma": "p0734",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:20:17+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Int/Cast/Basic.lean\nuniverse u\nopen Nat\nnamespace Int\nvariable {R : Type u}\nvariable [AddGroupWithOne R]\n```\n\nTheorem statement:\n```lean\ntheorem p0734_plain (n : ℕ) : ((negOfNat n : ℤ) : R) = -n\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  rw [Int.negOfNat_eq]\n  cases n with\n  | zero => simp\n  | succ n =>\n    rw [Int.negOfNat_eq, Int.ofNat_eq_coe]\n    simp [Int.negSucc]\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1011.lean:14:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  negOfNat ?m.34\nin the target expression\n  ↑(-ofNat (n + 1)) = -↑(n + 1)\n\ncase succ\nR : Type u\ninst✝ : AddGroupWithOne R\nn : ℕ\n⊢ ↑(-ofNat (n + 1)) = -↑(n + 1)\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  cases n with\n  | zero => simp\n  | succ n =>\n    rw [Int.negOfNat_eq]\n    simp [Int.negSucc]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 697,
+        "total_tokens": 738,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 384,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 4.385696e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.385696e-05,
+          "upstream_inference_prompt_cost": 3.180296e-05,
+          "upstream_inference_completions_cost": 1.2054e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 895,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:20:19+00:00"
+}

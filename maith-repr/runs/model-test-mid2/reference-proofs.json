@@ -1,0 +1,162 @@
+[
+  {
+    "id": "m01",
+    "original_candidate_id": "p0001",
+    "origin_name": "take_concat_get'",
+    "source_file": "Mathlib/Data/List/TakeDrop.lean",
+    "source_line": 65,
+    "reference_proof": "simp"
+  },
+  {
+    "id": "m02",
+    "original_candidate_id": "p0002",
+    "origin_name": "toFinsupp_support_subset",
+    "source_file": "Mathlib/Data/List/ToFinsupp.lean",
+    "source_line": 70,
+    "reference_proof": "  simp [List.toFinsupp_support]"
+  },
+  {
+    "id": "m03",
+    "original_candidate_id": "p0122",
+    "origin_name": "cast_neg_natCast",
+    "source_file": "Mathlib/Data/Int/Cast/Field.lean",
+    "source_line": 36,
+    "reference_proof": "simp"
+  },
+  {
+    "id": "m04",
+    "original_candidate_id": "p0141",
+    "origin_name": "finAddFlip_apply_natAdd",
+    "source_file": "Mathlib/Logic/Equiv/Fin/Basic.lean",
+    "source_line": 312,
+    "reference_proof": "simp [finAddFlip]"
+  },
+  {
+    "id": "m05",
+    "original_candidate_id": "p0212",
+    "origin_name": "deleteEdges_empty",
+    "source_file": "Mathlib/Combinatorics/SimpleGraph/DeleteEdges.lean",
+    "source_line": 65,
+    "reference_proof": "simp [deleteEdges]"
+  },
+  {
+    "id": "m06",
+    "original_candidate_id": "p0263",
+    "origin_name": "single_mul_apply_of_ne",
+    "source_file": "Mathlib/Data/Matrix/Basis.lean",
+    "source_line": 321,
+    "reference_proof": "simp [mul_apply, h.symm]"
+  },
+  {
+    "id": "m07",
+    "original_candidate_id": "p0339",
+    "origin_name": "exists_mem_map",
+    "source_file": "Mathlib/Data/Option/Basic.lean",
+    "source_line": 62,
+    "reference_proof": "simp"
+  },
+  {
+    "id": "m08",
+    "original_candidate_id": "p0374",
+    "origin_name": "odd_neg_one",
+    "source_file": "Mathlib/Algebra/Ring/Parity.lean",
+    "source_line": 210,
+    "reference_proof": "simp"
+  },
+  {
+    "id": "m09",
+    "original_candidate_id": "p0476",
+    "origin_name": "card_sigma",
+    "source_file": "Mathlib/Data/Multiset/Bind.lean",
+    "source_line": 399,
+    "reference_proof": "  simp [Multiset.sigma, (· ∘ ·)]"
+  },
+  {
+    "id": "m10",
+    "original_candidate_id": "p0496",
+    "origin_name": "le_one_iff",
+    "source_file": "Mathlib/Data/PNat/Basic.lean",
+    "source_line": 211,
+    "reference_proof": "  simp"
+  },
+  {
+    "id": "m11",
+    "original_candidate_id": "p0611",
+    "origin_name": "adj_replaceVertex_iff_of_ne_right",
+    "source_file": "Mathlib/Combinatorics/SimpleGraph/Operations.lean",
+    "source_line": 62,
+    "reference_proof": "simp [replaceVertex, hw]"
+  },
+  {
+    "id": "m12",
+    "original_candidate_id": "p0598",
+    "origin_name": "isRkFinite_singleton",
+    "source_file": "Mathlib/Combinatorics/Matroid/Rank/Finite.lean",
+    "source_line": 114,
+    "reference_proof": "  simp"
+  },
+  {
+    "id": "m13",
+    "original_candidate_id": "p0715",
+    "origin_name": "empty_toList",
+    "source_file": "Mathlib/Data/Multiset/Basic.lean",
+    "source_line": 44,
+    "reference_proof": "simp"
+  },
+  {
+    "id": "m14",
+    "original_candidate_id": "p0729",
+    "origin_name": "monotone_iff_forall_le_insert",
+    "source_file": "Mathlib/Data/Finset/Interval.lean",
+    "source_line": 146,
+    "reference_proof": "  simp [monotone_iff_forall_le_cons]"
+  },
+  {
+    "id": "m15",
+    "original_candidate_id": "p0854",
+    "origin_name": "rdrop_zero",
+    "source_file": "Mathlib/Data/List/DropRight.lean",
+    "source_line": 54,
+    "reference_proof": "simp [rdrop]"
+  },
+  {
+    "id": "m16",
+    "original_candidate_id": "p0867",
+    "origin_name": "natCast_mul_natCast_mul",
+    "source_file": "Mathlib/Data/Nat/Cast/Commute.lean",
+    "source_line": 75,
+    "reference_proof": "  simp [h]"
+  },
+  {
+    "id": "m17",
+    "original_candidate_id": "p0975",
+    "origin_name": "box_zero",
+    "source_file": "Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean",
+    "source_line": 106,
+    "reference_proof": "simp [box]"
+  },
+  {
+    "id": "m18",
+    "original_candidate_id": "p0964",
+    "origin_name": "one_min",
+    "source_file": "Mathlib/Algebra/Order/IsBotOne.lean",
+    "source_line": 130,
+    "reference_proof": "simp"
+  },
+  {
+    "id": "m19",
+    "original_candidate_id": "p1080",
+    "origin_name": "isVertexCover_univ",
+    "source_file": "Mathlib/Combinatorics/SimpleGraph/VertexCover.lean",
+    "source_line": 44,
+    "reference_proof": "  simp [IsVertexCover]"
+  },
+  {
+    "id": "m20",
+    "original_candidate_id": "p1089",
+    "origin_name": "log2_two",
+    "source_file": "Mathlib/Data/Nat/Sqrt.lean",
+    "source_line": 179,
+    "reference_proof": "simp [log2_def]"
+  }
+]

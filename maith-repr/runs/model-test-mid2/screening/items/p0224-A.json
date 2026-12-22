@@ -1,0 +1,203 @@
+{
+  "lemma": "p0224",
+  "group": "Finset",
+  "file": "MaithRepr/Mid2Bench/DataFinsetSum_p0224.lean",
+  "statement": "theorem p0224_plain : s.map .inl ⊆ u ↔ s ⊆ u.toLeft",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Finset/Sum.lean\nopen Function Multiset Sum\nnamespace Finset\nvariable {α β γ : Type*} (s : Finset α) (t : Finset β)\nvariable {s t} {s₁ s₂ : Finset α} {t₁ t₂ : Finset β} {a : α} {b : β} {x : α ⊕ β}\nvariable {u v : Finset (α ⊕ β)} {a : α} {b : β}\n```\n\nTheorem statement:\n```lean\ntheorem p0224_plain : s.map .inl ⊆ u ↔ s ⊆ u.toLeft\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "831946cfb1ee8e470595887bff1ce2fe8bbe896f8b33c25584441cc74ee24310",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "constructor\n· intro h a ha\n  exact h (mem_map.mpr ⟨a, ha, rfl⟩)\n· intro h x hx\n  rw [mem_map] at hx\n  obtain ⟨a, ha, rfl⟩ := hx\n  exact h ha",
+  "final_proof_chars": 132,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 285,
+      "reply": "```lean\n  constructor\n  · intro h a ha\n    rw [mem_toLeft]\n    exact mem_map.mpr ⟨a, ha, rfl⟩ |> fun h' => h h'\n  · intro h x hx\n    rw [mem_map] at hx\n    obtain ⟨a, ha, rfl⟩ := hx\n    rw [mem_toLeft] at h\n    exact h a ha\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "constructor\n· intro h a ha\n  rw [mem_toLeft]\n  exact mem_map.mpr ⟨a, ha, rfl⟩ |> fun h' => h h'\n· intro h x hx\n  rw [mem_map] at hx\n  obtain ⟨a, ha, rfl⟩ := hx\n  rw [mem_toLeft] at h\n  exact h a ha",
+      "proof_info": {
+        "chars": 185,
+        "lines": 9,
+        "names": 4,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_279.lean:17:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?m.82 ∈ toLeft ?m.81\nin the target expression\n  s ⊆ u.toLeft\n\ncase mpr\nα : Type u_1\nβ : Type u_2\ns : Finset α\nu : Finset (α ⊕ β)\nh : s ⊆ u.toLeft\na : α\nha : a ∈ s\n⊢ Embedding.inl a ∈ u\n",
+        "build_ms": 2394,
+        "check_file": "import MaithRepr.Mid2Shadow.DataFinsetSum\n\nopen Function Multiset Sum\nnamespace Finset\nvariable {α β γ : Type*} (s : Finset α) (t : Finset β)\nvariable {s t} {s₁ s₂ : Finset α} {t₁ t₂ : Finset β} {a : α} {b : β} {x : α ⊕ β}\nvariable {u v : Finset (α ⊕ β)} {a : α} {b : β}\n\ntheorem p0224_plain : s.map .inl ⊆ u ↔ s ⊆ u.toLeft := by\n  constructor\n  · intro h a ha\n    rw [mem_toLeft]\n    exact mem_map.mpr ⟨a, ha, rfl⟩ |> fun h' => h h'\n  · intro h x hx\n    rw [mem_map] at hx\n    obtain ⟨a, ha, rfl⟩ := hx\n    rw [mem_toLeft] at h\n    exact h a ha\nend Finset\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_279.lean:17:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?m.82 ∈ toLeft ?m.81\nin the target expression\n  s ⊆ u.toLeft\n\ncase mpr\nα : Type u_1\nβ : Type u_2\ns : Finset α\nu : Finset (α ⊕ β)\nh : s ⊆ u.toLeft\na : α\nha : a ∈ s\n⊢ Embedding.inl a ∈ u"
+    },
+    {
+      "phase": "repair",
+      "call_index": 286,
+      "reply": "```lean\n  constructor\n  · intro h a ha\n    exact h (mem_map.mpr ⟨a, ha, rfl⟩)\n  · intro h x hx\n    rw [mem_map] at hx\n    obtain ⟨a, ha, rfl⟩ := hx\n    exact h ha\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "constructor\n· intro h a ha\n  exact h (mem_map.mpr ⟨a, ha, rfl⟩)\n· intro h x hx\n  rw [mem_map] at hx\n  obtain ⟨a, ha, rfl⟩ := hx\n  exact h ha",
+      "proof_info": {
+        "chars": 132,
+        "lines": 7,
+        "names": 2,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_281.lean:12:4: error: Type mismatch\n  h (mem_map.mpr (Exists.intro a ⟨ha, rfl⟩))\nhas type\n  Membership.mem.{max u_1 u_2, max u_1 u_2} u (Embedding.inl a)\nbut is expected to have type\n  Membership.mem.{u_1, u_1} u.toLeft a\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_281.lean:16:4: error: Type mismatch\n  h ha\nhas type\n  Membership.mem.{u_1, u_1} u.toLeft a\nbut is expected to have type\n  Membership.mem.{max u_1 u_2, max u_1 u_2} u (Embedding.inl a)\n",
+        "build_ms": 2092,
+        "check_file": "import MaithRepr.Mid2Shadow.DataFinsetSum\n\nopen Function Multiset Sum\nnamespace Finset\nvariable {α β γ : Type*} (s : Finset α) (t : Finset β)\nvariable {s t} {s₁ s₂ : Finset α} {t₁ t₂ : Finset β} {a : α} {b : β} {x : α ⊕ β}\nvariable {u v : Finset (α ⊕ β)} {a : α} {b : β}\n\ntheorem p0224_plain : s.map .inl ⊆ u ↔ s ⊆ u.toLeft := by\n  constructor\n  · intro h a ha\n    exact h (mem_map.mpr ⟨a, ha, rfl⟩)\n  · intro h x hx\n    rw [mem_map] at hx\n    obtain ⟨a, ha, rfl⟩ := hx\n    exact h ha\nend Finset\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_281.lean:12:4: error: Type mismatch\n  h (mem_map.mpr (Exists.intro a ⟨ha, rfl⟩))\nhas type\n  Membership.mem.{max u_1 u_2, max u_1 u_2} u (Embedding.inl a)\nbut is expected to have type\n  Membership.mem.{u_1, u_1} u.toLeft a\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_281.lean:16:4: error: Type mismatch\n  h ha\nhas type\n  Membership.mem.{u_1, u_1} u.toLeft a\nbut is expected to have type\n  Membership.mem.{max u_1 u_2, max u_1 u_2} u (Embedding.inl a)"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 285,
+      "lemma": "p0224",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:10:08+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Finset/Sum.lean\nopen Function Multiset Sum\nnamespace Finset\nvariable {α β γ : Type*} (s : Finset α) (t : Finset β)\nvariable {s t} {s₁ s₂ : Finset α} {t₁ t₂ : Finset β} {a : α} {b : β} {x : α ⊕ β}\nvariable {u v : Finset (α ⊕ β)} {a : α} {b : β}\n```\n\nTheorem statement:\n```lean\ntheorem p0224_plain : s.map .inl ⊆ u ↔ s ⊆ u.toLeft\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  constructor\n  · intro h a ha\n    rw [mem_toLeft]\n    exact mem_map.mpr ⟨a, ha, rfl⟩ |> fun h' => h h'\n  · intro h x hx\n    rw [mem_map] at hx\n    obtain ⟨a, ha, rfl⟩ := hx\n    rw [mem_toLeft] at h\n    exact h a ha\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 95,
+        "prompt_tokens": 505,
+        "total_tokens": 600,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 256,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 5.308464e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 5.308464e-05,
+          "upstream_inference_prompt_cost": 2.515464e-05,
+          "upstream_inference_completions_cost": 2.793e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 588,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 286,
+      "lemma": "p0224",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:10:10+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Finset/Sum.lean\nopen Function Multiset Sum\nnamespace Finset\nvariable {α β γ : Type*} (s : Finset α) (t : Finset β)\nvariable {s t} {s₁ s₂ : Finset α} {t₁ t₂ : Finset β} {a : α} {b : β} {x : α ⊕ β}\nvariable {u v : Finset (α ⊕ β)} {a : α} {b : β}\n```\n\nTheorem statement:\n```lean\ntheorem p0224_plain : s.map .inl ⊆ u ↔ s ⊆ u.toLeft\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  constructor\n  · intro h a ha\n    rw [mem_toLeft]\n    exact mem_map.mpr ⟨a, ha, rfl⟩ |> fun h' => h h'\n  · intro h x hx\n    rw [mem_map] at hx\n    obtain ⟨a, ha, rfl⟩ := hx\n    rw [mem_toLeft] at h\n    exact h a ha\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_279.lean:17:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?m.82 ∈ toLeft ?m.81\nin the target expression\n  s ⊆ u.toLeft\n\ncase mpr\nα : Type u_1\nβ : Type u_2\ns : Finset α\nu : Finset (α ⊕ β)\nh : s ⊆ u.toLeft\na : α\nha : a ∈ s\n⊢ Embedding.inl a ∈ u\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  constructor\n  · intro h a ha\n    exact h (mem_map.mpr ⟨a, ha, rfl⟩)\n  · intro h x hx\n    rw [mem_map] at hx\n    obtain ⟨a, ha, rfl⟩ := hx\n    exact h ha\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 810,
+        "total_tokens": 880,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 512,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 5.128928e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 5.128928e-05,
+          "upstream_inference_prompt_cost": 3.070928e-05,
+          "upstream_inference_completions_cost": 2.058e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 500,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:10:13+00:00"
+}

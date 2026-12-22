@@ -1,0 +1,203 @@
+{
+  "lemma": "p0448",
+  "group": "Order",
+  "file": "MaithRepr/Mid2Bench/OrderPartialSups_p0448.lean",
+  "statement": "theorem p0448_plain (s : ℕ → Set α) (n : ℕ) :\n    partialSups s n = ⋃ i ∈ Finset.range (n + 1), s i",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/PartialSups.lean\nopen Finset\nvariable {α β ι : Type*}\n```\n\nTheorem statement:\n```lean\ntheorem p0448_plain (s : ℕ → Set α) (n : ℕ) :\n    partialSups s n = ⋃ i ∈ Finset.range (n + 1), s i\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "51dd6a76a58f1046bf71cbb88116370608827e113634b22cf0194f5dec82e7d8",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "induction n with\n| zero => simp [partialSups]\n| succ n ih =>\n  rw [partialSups_succ, ih, Finset.range_add_one]\n  ext x\n  simp only [Set.mem_union, Set.mem_iUnion, Finset.mem_range, Finset.mem_insert,\n    Finset.mem_range_succ_iff, exists_prop]\n  constructor\n  · rintro (h | ⟨i, hi, hx⟩)\n    · exact ⟨n + 1, by omega, hx⟩\n    · exact ⟨i, by omega, hx⟩\n  · rintro ⟨i, hi, hx⟩\n    rcases Nat.lt_succ_iff_lt_or_eq.mp hi with h | h\n    · exact Or.inr ⟨i, by omega, hx⟩\n    · exact Or.inl (h ▸ hx)",
+  "final_proof_chars": 455,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 619,
+      "reply": "```lean\n  induction n with\n  | zero => simp [partialSups]\n  | succ n ih =>\n    rw [partialSups_succ, ih, Finset.range_add_one]\n    simp [Finset.mem_range, Set.union_comm, Set.union_assoc, Set.union_left_comm]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "induction n with\n| zero => simp [partialSups]\n| succ n ih =>\n  rw [partialSups_succ, ih, Finset.range_add_one]\n  simp [Finset.mem_range, Set.union_comm, Set.union_assoc, Set.union_left_comm]",
+      "proof_info": {
+        "chars": 186,
+        "lines": 5,
+        "names": 6,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_611.lean:9:9: error: unsolved goals\ncase zero\nα : Type u_1\ns : ℕ → Set α\n⊢ (Iic 0).sup' ⋯ s = s 0\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_611.lean:11:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (partialSups ?f) (Order.succ ?i)\nin the target expression\n  (partialSups s) (n + 1) = ⋃ i ∈ range (n + 1 + 1), s i\n\ncase succ\nα : Type u_1\ns : ℕ → Set α\nn : ℕ\nih : (partialSups s) n = ⋃ i ∈ range (n + 1), s i\n⊢ (partialSups s) (n + 1) = ⋃ i ∈ range (n + 1 + 1), s i\n",
+        "build_ms": 2075,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderPartialSups\n\nopen Finset\nvariable {α β ι : Type*}\n\ntheorem p0448_plain (s : ℕ → Set α) (n : ℕ) :\n    partialSups s n = ⋃ i ∈ Finset.range (n + 1), s i := by\n  induction n with\n  | zero => simp [partialSups]\n  | succ n ih =>\n    rw [partialSups_succ, ih, Finset.range_add_one]\n    simp [Finset.mem_range, Set.union_comm, Set.union_assoc, Set.union_left_comm]\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_611.lean:9:9: error: unsolved goals\ncase zero\nα : Type u_1\ns : ℕ → Set α\n⊢ (Iic 0).sup' ⋯ s = s 0\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_611.lean:11:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (partialSups ?f) (Order.succ ?i)\nin the target expression\n  (partialSups s) (n + 1) = ⋃ i ∈ range (n + 1 + 1), s i\n\ncase succ\nα : Type u_1\ns : ℕ → Set α\nn : ℕ\nih : (partialSups s) n = ⋃ i ∈ range (n + 1), s i\n⊢ (partialSups s) (n + 1) = ⋃ i ∈ range (n + 1 + 1), s i"
+    },
+    {
+      "phase": "repair",
+      "call_index": 620,
+      "reply": "```lean\n  induction n with\n  | zero => simp [partialSups]\n  | succ n ih =>\n    rw [partialSups_succ, ih, Finset.range_add_one]\n    ext x\n    simp only [Set.mem_union, Set.mem_iUnion, Finset.mem_range, Finset.mem_insert,\n      Finset.mem_range_succ_iff, exists_prop]\n    constructor\n    · rintro (h | ⟨i, hi, hx⟩)\n      · exact ⟨n + 1, by omega, hx⟩\n      · exact ⟨i, by omega, hx⟩\n    · rintro ⟨i, hi, hx⟩\n      rcases Nat.lt_succ_iff_lt_or_eq.mp hi with h | h\n      · exact Or.inr ⟨i, by omega, hx⟩\n      · exact Or.inl (h ▸ hx)\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "induction n with\n| zero => simp [partialSups]\n| succ n ih =>\n  rw [partialSups_succ, ih, Finset.range_add_one]\n  ext x\n  simp only [Set.mem_union, Set.mem_iUnion, Finset.mem_range, Finset.mem_insert,\n    Finset.mem_range_succ_iff, exists_prop]\n  constructor\n  · rintro (h | ⟨i, hi, hx⟩)\n    · exact ⟨n + 1, by omega, hx⟩\n    · exact ⟨i, by omega, hx⟩\n  · rintro ⟨i, hi, hx⟩\n    rcases Nat.lt_succ_iff_lt_or_eq.mp hi with h | h\n    · exact Or.inr ⟨i, by omega, hx⟩\n    · exact Or.inl (h ▸ hx)",
+      "proof_info": {
+        "chars": 455,
+        "lines": 15,
+        "names": 11,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_612.lean:9:9: error: unsolved goals\ncase zero\nα : Type u_1\ns : ℕ → Set α\n⊢ (Iic 0).sup' ⋯ s = s 0\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_612.lean:11:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (partialSups ?f) (Order.succ ?i)\nin the target expression\n  (partialSups s) (n + 1) = ⋃ i ∈ range (n + 1 + 1), s i\n\ncase succ\nα : Type u_1\ns : ℕ → Set α\nn : ℕ\nih : (partialSups s) n = ⋃ i ∈ range (n + 1), s i\n⊢ (partialSups s) (n + 1) = ⋃ i ∈ range (n + 1 + 1), s i\n",
+        "build_ms": 2223,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderPartialSups\n\nopen Finset\nvariable {α β ι : Type*}\n\ntheorem p0448_plain (s : ℕ → Set α) (n : ℕ) :\n    partialSups s n = ⋃ i ∈ Finset.range (n + 1), s i := by\n  induction n with\n  | zero => simp [partialSups]\n  | succ n ih =>\n    rw [partialSups_succ, ih, Finset.range_add_one]\n    ext x\n    simp only [Set.mem_union, Set.mem_iUnion, Finset.mem_range, Finset.mem_insert,\n      Finset.mem_range_succ_iff, exists_prop]\n    constructor\n    · rintro (h | ⟨i, hi, hx⟩)\n      · exact ⟨n + 1, by omega, hx⟩\n      · exact ⟨i, by omega, hx⟩\n    · rintro ⟨i, hi, hx⟩\n      rcases Nat.lt_succ_iff_lt_or_eq.mp hi with h | h\n      · exact Or.inr ⟨i, by omega, hx⟩\n      · exact Or.inl (h ▸ hx)\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_612.lean:9:9: error: unsolved goals\ncase zero\nα : Type u_1\ns : ℕ → Set α\n⊢ (Iic 0).sup' ⋯ s = s 0\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_612.lean:11:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (partialSups ?f) (Order.succ ?i)\nin the target expression\n  (partialSups s) (n + 1) = ⋃ i ∈ range (n + 1 + 1), s i\n\ncase succ\nα : Type u_1\ns : ℕ → Set α\nn : ℕ\nih : (partialSups s) n = ⋃ i ∈ range (n + 1), s i\n⊢ (partialSups s) (n + 1) = ⋃ i ∈ range (n + 1 + 1), s i"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 619,
+      "lemma": "p0448",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:14:45+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/PartialSups.lean\nopen Finset\nvariable {α β ι : Type*}\n```\n\nTheorem statement:\n```lean\ntheorem p0448_plain (s : ℕ → Set α) (n : ℕ) :\n    partialSups s n = ⋃ i ∈ Finset.range (n + 1), s i\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  induction n with\n  | zero => simp [partialSups]\n  | succ n ih =>\n    rw [partialSups_succ, ih, Finset.range_add_one]\n    simp [Finset.mem_range, Set.union_comm, Set.union_assoc, Set.union_left_comm]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 75,
+        "prompt_tokens": 441,
+        "total_tokens": 516,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 6.5268e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 6.5268e-05,
+          "upstream_inference_prompt_cost": 4.3218e-05,
+          "upstream_inference_completions_cost": 2.205e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 794,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 620,
+      "lemma": "p0448",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:14:49+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/PartialSups.lean\nopen Finset\nvariable {α β ι : Type*}\n```\n\nTheorem statement:\n```lean\ntheorem p0448_plain (s : ℕ → Set α) (n : ℕ) :\n    partialSups s n = ⋃ i ∈ Finset.range (n + 1), s i\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  induction n with\n  | zero => simp [partialSups]\n  | succ n ih =>\n    rw [partialSups_succ, ih, Finset.range_add_one]\n    simp [Finset.mem_range, Set.union_comm, Set.union_assoc, Set.union_left_comm]\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_611.lean:9:9: error: unsolved goals\ncase zero\nα : Type u_1\ns : ℕ → Set α\n⊢ (Iic 0).sup' ⋯ s = s 0\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_611.lean:11:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (partialSups ?f) (Order.succ ?i)\nin the target expression\n  (partialSups s) (n + 1) = ⋃ i ∈ range (n + 1 + 1), s i\n\ncase succ\nα : Type u_1\ns : ℕ → Set α\nn : ℕ\nih : (partialSups s) n = ⋃ i ∈ range (n + 1), s i\n⊢ (partialSups s) (n + 1) = ⋃ i ∈ range (n + 1 + 1), s i\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  induction n with\n  | zero => simp [partialSups]\n  | succ n ih =>\n    rw [partialSups_succ, ih, Finset.range_add_one]\n    ext x\n    simp only [Set.mem_union, Set.mem_iUnion, Finset.mem_range, Finset.mem_insert,\n      Finset.mem_range_succ_iff, exists_prop]\n    constructor\n    · rintro (h | ⟨i, hi, hx⟩)\n      · exact ⟨n + 1, by omega, hx⟩\n      · exact ⟨i, by omega, hx⟩\n    · rintro ⟨i, hi, hx⟩\n      rcases Nat.lt_succ_iff_lt_or_eq.mp hi with h | h\n      · exact Or.inr ⟨i, by omega, hx⟩\n      · exact Or.inl (h ▸ hx)\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 207,
+        "prompt_tokens": 850,
+        "total_tokens": 1057,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 512,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 9.548728e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 9.548728e-05,
+          "upstream_inference_prompt_cost": 3.462928e-05,
+          "upstream_inference_completions_cost": 6.0858e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1306,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:14:51+00:00"
+}

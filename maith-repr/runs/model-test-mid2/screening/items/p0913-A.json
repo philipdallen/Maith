@@ -1,0 +1,111 @@
+{
+  "lemma": "p0913",
+  "group": "Set",
+  "file": "MaithRepr/Mid2Bench/DataSetPiecewise_p0913.lean",
+  "statement": "theorem p0913_plain {ι : Type*} {α : ι → Type*} (s : Set ι) (t : ∀ i, Set (α i))\n    [∀ x, Decidable (x ∈ s)] : pi univ (s.piecewise t fun _ => univ) = pi s t",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Set/Piecewise.lean\nvariable {α β γ δ : Type*} {ι : Sort*} {π : α → Type*}\nopen Equiv Equiv.Perm Function\nnamespace Set\nvariable {δ : α → Sort*} (s : Set α) (f g : ∀ i, δ i)\nvariable [∀ j, Decidable (j ∈ s)]\n```\n\nTheorem statement:\n```lean\ntheorem p0913_plain {ι : Type*} {α : ι → Type*} (s : Set ι) (t : ∀ i, Set (α i))\n    [∀ x, Decidable (x ∈ s)] : pi univ (s.piecewise t fun _ => univ) = pi s t\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "8e4398a04ae810613253d23659562bbc4f6292e41e51fedcea006533475e7a13",
+  "one_shot_success": true,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": true,
+  "edit_count": 0,
+  "accepted_phase": "initial",
+  "accepted_proof": "ext x\nsimp only [mem_pi, mem_univ, true_implies, piecewise]\nconstructor\n· intro h i hi\n  have := h i\n  simp only [hi, if_true] at this\n  exact this\n· intro h i\n  by_cases hi : i ∈ s\n  · simp only [hi, if_true]\n    exact h i hi\n  · simp only [hi, if_false]\n    exact mem_univ _",
+  "accepted_proof_chars": 256,
+  "final_proof": "ext x\nsimp only [mem_pi, mem_univ, true_implies, piecewise]\nconstructor\n· intro h i hi\n  have := h i\n  simp only [hi, if_true] at this\n  exact this\n· intro h i\n  by_cases hi : i ∈ s\n  · simp only [hi, if_true]\n    exact h i hi\n  · simp only [hi, if_false]\n    exact mem_univ _",
+  "final_proof_chars": 256,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1274,
+      "reply": "```lean\n  ext x\n  simp only [mem_pi, mem_univ, true_implies, piecewise]\n  constructor\n  · intro h i hi\n    have := h i\n    simp only [hi, if_true] at this\n    exact this\n  · intro h i\n    by_cases hi : i ∈ s\n    · simp only [hi, if_true]\n      exact h i hi\n    · simp only [hi, if_false]\n      exact mem_univ _\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "ext x\nsimp only [mem_pi, mem_univ, true_implies, piecewise]\nconstructor\n· intro h i hi\n  have := h i\n  simp only [hi, if_true] at this\n  exact this\n· intro h i\n  by_cases hi : i ∈ s\n  · simp only [hi, if_true]\n    exact h i hi\n  · simp only [hi, if_false]\n    exact mem_univ _",
+      "proof_info": {
+        "chars": 256,
+        "lines": 13,
+        "names": 9,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": true,
+        "compiler_returncode": 0,
+        "compiler_output": "",
+        "build_ms": 1899,
+        "check_file": "import MaithRepr.Mid2Shadow.DataSetPiecewise\n\nvariable {α β γ δ : Type*} {ι : Sort*} {π : α → Type*}\nopen Equiv Equiv.Perm Function\nnamespace Set\nvariable {δ : α → Sort*} (s : Set α) (f g : ∀ i, δ i)\nvariable [∀ j, Decidable (j ∈ s)]\n\ntheorem p0913_plain {ι : Type*} {α : ι → Type*} (s : Set ι) (t : ∀ i, Set (α i))\n    [∀ x, Decidable (x ∈ s)] : pi univ (s.piecewise t fun _ => univ) = pi s t := by\n  ext x\n  simp only [mem_pi, mem_univ, true_implies, piecewise]\n  constructor\n  · intro h i hi\n    have := h i\n    simp only [hi, if_true] at this\n    exact this\n  · intro h i\n    by_cases hi : i ∈ s\n    · simp only [hi, if_true]\n      exact h i hi\n    · simp only [hi, if_false]\n      exact mem_univ _\nend Set\n"
+      },
+      "success": true,
+      "checker_error": "The proof did not compile (no compiler output)."
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1274,
+      "lemma": "p0913",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:23:29+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Set/Piecewise.lean\nvariable {α β γ δ : Type*} {ι : Sort*} {π : α → Type*}\nopen Equiv Equiv.Perm Function\nnamespace Set\nvariable {δ : α → Sort*} (s : Set α) (f g : ∀ i, δ i)\nvariable [∀ j, Decidable (j ∈ s)]\n```\n\nTheorem statement:\n```lean\ntheorem p0913_plain {ι : Type*} {α : ι → Type*} (s : Set ι) (t : ∀ i, Set (α i))\n    [∀ x, Decidable (x ∈ s)] : pi univ (s.piecewise t fun _ => univ) = pi s t\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  ext x\n  simp only [mem_pi, mem_univ, true_implies, piecewise]\n  constructor\n  · intro h i hi\n    have := h i\n    simp only [hi, if_true] at this\n    exact this\n  · intro h i\n    by_cases hi : i ∈ s\n    · simp only [hi, if_true]\n      exact h i hi\n    · simp only [hi, if_false]\n      exact mem_univ _\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 109,
+        "prompt_tokens": 519,
+        "total_tokens": 628,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 8.2908e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 8.2908e-05,
+          "upstream_inference_prompt_cost": 5.0862e-05,
+          "upstream_inference_completions_cost": 3.2046e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 703,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:23:31+00:00"
+}

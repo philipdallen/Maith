@@ -1,0 +1,203 @@
+{
+  "lemma": "p0499",
+  "group": "Filter",
+  "file": "MaithRepr/Mid2Bench/OrderFilterPi_p0499.lean",
+  "statement": "theorem p0499_plain [Finite ι] (s : (i : ι) → Set (α i)) :\n    pi (fun i ↦ 𝓟 (s i)) = 𝓟 (univ.pi s)",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Filter/Pi.lean\nopen Set Function Filter\nnamespace Filter\nvariable {ι : Type*} {α : ι → Type*} {f f₁ f₂ : (i : ι) → Filter (α i)} {s : (i : ι) → Set (α i)}\n  {p : ∀ i, α i → Prop}\n```\n\nTheorem statement:\n```lean\ntheorem p0499_plain [Finite ι] (s : (i : ι) → Set (α i)) :\n    pi (fun i ↦ 𝓟 (s i)) = 𝓟 (univ.pi s)\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "77880eeac7342b339efdc2eb92f86de22af7f5a9fc920d6aa6fe9dd3174a80c9",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "ext t\nsimp only [mem_pi, mem_principal, mem_univ_pi]\nconstructor\n· rintro ⟨h, -⟩ i hi\n  exact h i hi\n· intro h\n  exact ⟨fun i hi => h i hi, fun i hi => h i hi⟩",
+  "final_proof_chars": 155,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 689,
+      "reply": "```lean\n  ext t\n  simp only [mem_pi, mem_principal]\n  constructor\n  · rintro ⟨h, hsub⟩ i hi\n    exact h i hi\n  · intro h\n    exact ⟨fun i hi => h i hi, fun i hi => h i hi⟩\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "ext t\nsimp only [mem_pi, mem_principal]\nconstructor\n· rintro ⟨h, hsub⟩ i hi\n  exact h i hi\n· intro h\n  exact ⟨fun i hi => h i hi, fun i hi => h i hi⟩",
+      "proof_info": {
+        "chars": 145,
+        "lines": 7,
+        "names": 2,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_681.lean:14:12: error: Application type mismatch: The argument\n  i\nhas type\n  (i : ι) → α i\nof sort `Type (max u_1 u_2)` but is expected to have type\n  ι\nof sort `Type u_1` in the application\n  h i\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_681.lean:16:25: error: Application type mismatch: The argument\n  i\nhas type\n  ι\nof sort `Type u_1` but is expected to have type\n  ?m.43 ∈ univ.pi s\nof sort `Prop` in the application\n  h i\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_681.lean:16:43: error: Function expected at\n  h i\nbut this term has type\n  ?m.51 ∈ t\n\nNote: Expected a function because this term is being applied to the argument\n  hi\n",
+        "build_ms": 2402,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderFilterPi\n\nopen Set Function Filter\nnamespace Filter\nvariable {ι : Type*} {α : ι → Type*} {f f₁ f₂ : (i : ι) → Filter (α i)} {s : (i : ι) → Set (α i)}\n  {p : ∀ i, α i → Prop}\n\ntheorem p0499_plain [Finite ι] (s : (i : ι) → Set (α i)) :\n    pi (fun i ↦ 𝓟 (s i)) = 𝓟 (univ.pi s) := by\n  ext t\n  simp only [mem_pi, mem_principal]\n  constructor\n  · rintro ⟨h, hsub⟩ i hi\n    exact h i hi\n  · intro h\n    exact ⟨fun i hi => h i hi, fun i hi => h i hi⟩\nend Filter\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_681.lean:14:12: error: Application type mismatch: The argument\n  i\nhas type\n  (i : ι) → α i\nof sort `Type (max u_1 u_2)` but is expected to have type\n  ι\nof sort `Type u_1` in the application\n  h i\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_681.lean:16:25: error: Application type mismatch: The argument\n  i\nhas type\n  ι\nof sort `Type u_1` but is expected to have type\n  ?m.43 ∈ univ.pi s\nof sort `Prop` in the application\n  h i\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_681.lean:16:43: error: Function expected at\n  h i\nbut this term has type\n  ?m.51 ∈ t\n\nNote: Expected a function because this term is being applied to the argument\n  hi"
+    },
+    {
+      "phase": "repair",
+      "call_index": 690,
+      "reply": "```lean\n  ext t\n  simp only [mem_pi, mem_principal, mem_univ_pi]\n  constructor\n  · rintro ⟨h, -⟩ i hi\n    exact h i hi\n  · intro h\n    exact ⟨fun i hi => h i hi, fun i hi => h i hi⟩\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "ext t\nsimp only [mem_pi, mem_principal, mem_univ_pi]\nconstructor\n· rintro ⟨h, -⟩ i hi\n  exact h i hi\n· intro h\n  exact ⟨fun i hi => h i hi, fun i hi => h i hi⟩",
+      "proof_info": {
+        "chars": 155,
+        "lines": 7,
+        "names": 3,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_685.lean:14:12: error: Application type mismatch: The argument\n  i\nhas type\n  (i : ι) → α i\nof sort `Type (max u_1 u_2)` but is expected to have type\n  ι\nof sort `Type u_1` in the application\n  h i\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_685.lean:16:25: error: Application type mismatch: The argument\n  i\nhas type\n  ι\nof sort `Type u_1` but is expected to have type\n  ?m.44 ∈ univ.pi s\nof sort `Prop` in the application\n  h i\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_685.lean:16:43: error: Function expected at\n  h i\nbut this term has type\n  ?m.52 ∈ t\n\nNote: Expected a function because this term is being applied to the argument\n  hi\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_685.lean:11:36: warning: This simp argument is unused:\n  mem_univ_pi\n\nHint: Omit it from the simp argument list.\n  simp only [mem_pi, mem_principal,̵ ̵m̵e̵m̵_̵u̵n̵i̵v̵_̵p̵i̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+        "build_ms": 2357,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderFilterPi\n\nopen Set Function Filter\nnamespace Filter\nvariable {ι : Type*} {α : ι → Type*} {f f₁ f₂ : (i : ι) → Filter (α i)} {s : (i : ι) → Set (α i)}\n  {p : ∀ i, α i → Prop}\n\ntheorem p0499_plain [Finite ι] (s : (i : ι) → Set (α i)) :\n    pi (fun i ↦ 𝓟 (s i)) = 𝓟 (univ.pi s) := by\n  ext t\n  simp only [mem_pi, mem_principal, mem_univ_pi]\n  constructor\n  · rintro ⟨h, -⟩ i hi\n    exact h i hi\n  · intro h\n    exact ⟨fun i hi => h i hi, fun i hi => h i hi⟩\nend Filter\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_685.lean:14:12: error: Application type mismatch: The argument\n  i\nhas type\n  (i : ι) → α i\nof sort `Type (max u_1 u_2)` but is expected to have type\n  ι\nof sort `Type u_1` in the application\n  h i\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_685.lean:16:25: error: Application type mismatch: The argument\n  i\nhas type\n  ι\nof sort `Type u_1` but is expected to have type\n  ?m.44 ∈ univ.pi s\nof sort `Prop` in the application\n  h i\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_685.lean:16:43: error: Function expected at\n  h i\nbut this term has type\n  ?m.52 ∈ t\n\nNote: Expected a function because this term is being applied to the argument\n  hi\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_685.lean:11:36: warning: This simp argument is unused:\n  mem_univ_pi\n\nHint: Omit it from the simp argument list.\n  simp only [mem_pi, mem_principal,̵ ̵m̵e̵m̵_̵u̵n̵i̵v̵_̵p̵i̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 689,
+      "lemma": "p0499",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:15:45+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Filter/Pi.lean\nopen Set Function Filter\nnamespace Filter\nvariable {ι : Type*} {α : ι → Type*} {f f₁ f₂ : (i : ι) → Filter (α i)} {s : (i : ι) → Set (α i)}\n  {p : ∀ i, α i → Prop}\n```\n\nTheorem statement:\n```lean\ntheorem p0499_plain [Finite ι] (s : (i : ι) → Set (α i)) :\n    pi (fun i ↦ 𝓟 (s i)) = 𝓟 (univ.pi s)\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  ext t\n  simp only [mem_pi, mem_principal]\n  constructor\n  · rintro ⟨h, hsub⟩ i hi\n    exact h i hi\n  · intro h\n    exact ⟨fun i hi => h i hi, fun i hi => h i hi⟩\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 68,
+        "prompt_tokens": 496,
+        "total_tokens": 564,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 6.86e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 6.86e-05,
+          "upstream_inference_prompt_cost": 4.8608e-05,
+          "upstream_inference_completions_cost": 1.9992e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 587,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 690,
+      "lemma": "p0499",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:15:48+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Filter/Pi.lean\nopen Set Function Filter\nnamespace Filter\nvariable {ι : Type*} {α : ι → Type*} {f f₁ f₂ : (i : ι) → Filter (α i)} {s : (i : ι) → Set (α i)}\n  {p : ∀ i, α i → Prop}\n```\n\nTheorem statement:\n```lean\ntheorem p0499_plain [Finite ι] (s : (i : ι) → Set (α i)) :\n    pi (fun i ↦ 𝓟 (s i)) = 𝓟 (univ.pi s)\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  ext t\n  simp only [mem_pi, mem_principal]\n  constructor\n  · rintro ⟨h, hsub⟩ i hi\n    exact h i hi\n  · intro h\n    exact ⟨fun i hi => h i hi, fun i hi => h i hi⟩\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_681.lean:14:12: error: Application type mismatch: The argument\n  i\nhas type\n  (i : ι) → α i\nof sort `Type (max u_1 u_2)` but is expected to have type\n  ι\nof sort `Type u_1` in the application\n  h i\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_681.lean:16:25: error: Application type mismatch: The argument\n  i\nhas type\n  ι\nof sort `Type u_1` but is expected to have type\n  ?m.43 ∈ univ.pi s\nof sort `Prop` in the application\n  h i\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_681.lean:16:43: error: Function expected at\n  h i\nbut this term has type\n  ?m.51 ∈ t\n\nNote: Expected a function because this term is being applied to the argument\n  hi\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  ext t\n  simp only [mem_pi, mem_principal, mem_univ_pi]\n  constructor\n  · rintro ⟨h, -⟩ i hi\n    exact h i hi\n  · intro h\n    exact ⟨fun i hi => h i hi, fun i hi => h i hi⟩\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 73,
+        "prompt_tokens": 910,
+        "total_tokens": 983,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 512,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 6.197128e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 6.197128e-05,
+          "upstream_inference_prompt_cost": 4.050928e-05,
+          "upstream_inference_completions_cost": 2.1462e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 845,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:15:51+00:00"
+}

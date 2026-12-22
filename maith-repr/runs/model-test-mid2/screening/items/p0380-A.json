@@ -1,0 +1,203 @@
+{
+  "lemma": "p0380",
+  "group": "Additive",
+  "file": "MaithRepr/Mid2Bench/CombinatoricsAdditiveSubsetSum_p0380.lean",
+  "statement": "theorem p0380_plain : a ∈ A.subsetSum ↔ ∃ B ⊆ A, ∑ b ∈ B, b = a",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/Additive/SubsetSum.lean\nopen scoped Pointwise\nnamespace Finset\nvariable {M : Type*} [DecidableEq M] [AddCommMonoid M] {A : Finset M} {a : M}\n```\n\nTheorem statement:\n```lean\ntheorem p0380_plain : a ∈ A.subsetSum ↔ ∃ B ⊆ A, ∑ b ∈ B, b = a\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "187a98517465a8def490df5aa787b340064a84aa6012bfd91ecf1ea5dd2c9e71",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "rw [Finset.mem_subsetSum]",
+  "final_proof_chars": 25,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 508,
+      "reply": "```lean\n  rw [mem_subsetSum]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [mem_subsetSum]",
+      "proof_info": {
+        "chars": 18,
+        "lines": 1,
+        "names": 1,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_500.lean:8:6: error(lean.unknownIdentifier): Unknown identifier `mem_subsetSum`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_500.lean:7:67: error: unsolved goals\nM : Type u_1\ninst✝¹ : DecidableEq M\ninst✝ : AddCommMonoid M\nA : Finset M\na : M\n⊢ a ∈ A.subsetSum ↔ ∃ B ⊆ A, ∑ b ∈ B, b = a\n",
+        "build_ms": 2524,
+        "check_file": "import MaithRepr.Mid2Shadow.CombinatoricsAdditiveSubsetSum\n\nopen scoped Pointwise\nnamespace Finset\nvariable {M : Type*} [DecidableEq M] [AddCommMonoid M] {A : Finset M} {a : M}\n\ntheorem p0380_plain : a ∈ A.subsetSum ↔ ∃ B ⊆ A, ∑ b ∈ B, b = a := by\n  rw [mem_subsetSum]\nend Finset\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_500.lean:8:6: error(lean.unknownIdentifier): Unknown identifier `mem_subsetSum`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_500.lean:7:67: error: unsolved goals\nM : Type u_1\ninst✝¹ : DecidableEq M\ninst✝ : AddCommMonoid M\nA : Finset M\na : M\n⊢ a ∈ A.subsetSum ↔ ∃ B ⊆ A, ∑ b ∈ B, b = a"
+    },
+    {
+      "phase": "repair",
+      "call_index": 509,
+      "reply": "```lean\n  rw [Finset.mem_subsetSum]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [Finset.mem_subsetSum]",
+      "proof_info": {
+        "chars": 25,
+        "lines": 1,
+        "names": 1,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_504.lean:8:6: error(lean.unknownIdentifier): Unknown constant `Finset.mem_subsetSum`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_504.lean:7:67: error: unsolved goals\nM : Type u_1\ninst✝¹ : DecidableEq M\ninst✝ : AddCommMonoid M\nA : Finset M\na : M\n⊢ a ∈ A.subsetSum ↔ ∃ B ⊆ A, ∑ b ∈ B, b = a\n",
+        "build_ms": 2384,
+        "check_file": "import MaithRepr.Mid2Shadow.CombinatoricsAdditiveSubsetSum\n\nopen scoped Pointwise\nnamespace Finset\nvariable {M : Type*} [DecidableEq M] [AddCommMonoid M] {A : Finset M} {a : M}\n\ntheorem p0380_plain : a ∈ A.subsetSum ↔ ∃ B ⊆ A, ∑ b ∈ B, b = a := by\n  rw [Finset.mem_subsetSum]\nend Finset\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_504.lean:8:6: error(lean.unknownIdentifier): Unknown constant `Finset.mem_subsetSum`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_504.lean:7:67: error: unsolved goals\nM : Type u_1\ninst✝¹ : DecidableEq M\ninst✝ : AddCommMonoid M\nA : Finset M\na : M\n⊢ a ∈ A.subsetSum ↔ ∃ B ⊆ A, ∑ b ∈ B, b = a"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 508,
+      "lemma": "p0380",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:13:15+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/Additive/SubsetSum.lean\nopen scoped Pointwise\nnamespace Finset\nvariable {M : Type*} [DecidableEq M] [AddCommMonoid M] {A : Finset M} {a : M}\n```\n\nTheorem statement:\n```lean\ntheorem p0380_plain : a ∈ A.subsetSum ↔ ∃ B ⊆ A, ∑ b ∈ B, b = a\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  rw [mem_subsetSum]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 458,
+        "total_tokens": 472,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 4.9e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.9e-05,
+          "upstream_inference_prompt_cost": 4.4884e-05,
+          "upstream_inference_completions_cost": 4.116e-06
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 434,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 509,
+      "lemma": "p0380",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:13:18+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/Additive/SubsetSum.lean\nopen scoped Pointwise\nnamespace Finset\nvariable {M : Type*} [DecidableEq M] [AddCommMonoid M] {A : Finset M} {a : M}\n```\n\nTheorem statement:\n```lean\ntheorem p0380_plain : a ∈ A.subsetSum ↔ ∃ B ⊆ A, ∑ b ∈ B, b = a\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  rw [mem_subsetSum]\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_500.lean:8:6: error(lean.unknownIdentifier): Unknown identifier `mem_subsetSum`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_500.lean:7:67: error: unsolved goals\nM : Type u_1\ninst✝¹ : DecidableEq M\ninst✝ : AddCommMonoid M\nA : Finset M\na : M\n⊢ a ∈ A.subsetSum ↔ ∃ B ⊆ A, ∑ b ∈ B, b = a\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  rw [Finset.mem_subsetSum]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 697,
+        "total_tokens": 715,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 384,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 3.709496e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 3.709496e-05,
+          "upstream_inference_prompt_cost": 3.180296e-05,
+          "upstream_inference_completions_cost": 5.292e-06
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 357,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:13:20+00:00"
+}
