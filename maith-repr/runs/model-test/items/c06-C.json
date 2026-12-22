@@ -1,0 +1,111 @@
+{
+  "lemma": "c06",
+  "group": "SetFun",
+  "file": "MaithRepr/Bench/SetFun.lean",
+  "statement": "theorem c06 : A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) := by",
+  "condition": "C",
+  "condition_name": "representation layer",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\nnamespace Bench.SetFun\nvariable {α β : Type*}\nvariable (A B C : Set α)\nvariable (x : α)\n```\n\nTheorem statement:\n```lean\ntheorem c06 : A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) := by\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "479fd626b33cbf2265e833a446d1a345f1859c06c2c6ea3a34dab3f6c9cdec4d",
+  "one_shot_success": true,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": true,
+  "edit_count": 0,
+  "accepted_phase": "initial",
+  "accepted_proof": "ext x\nconstructor\n· rintro ⟨hA, hB | hC⟩\n  · exact Or.inl ⟨hA, hB⟩\n  · exact Or.inr ⟨hA, hC⟩\n· rintro (⟨hA, hB⟩ | ⟨hA, hC⟩)\n  · exact ⟨hA, Or.inl hB⟩\n  · exact ⟨hA, Or.inr hC⟩",
+  "accepted_proof_chars": 167,
+  "final_proof": "ext x\nconstructor\n· rintro ⟨hA, hB | hC⟩\n  · exact Or.inl ⟨hA, hB⟩\n  · exact Or.inr ⟨hA, hC⟩\n· rintro (⟨hA, hB⟩ | ⟨hA, hC⟩)\n  · exact ⟨hA, Or.inl hB⟩\n  · exact ⟨hA, Or.inr hC⟩",
+  "final_proof_chars": 167,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 71,
+      "reply": "```lean\n  ext x\n  constructor\n  · rintro ⟨hA, hB | hC⟩\n    · exact Or.inl ⟨hA, hB⟩\n    · exact Or.inr ⟨hA, hC⟩\n  · rintro (⟨hA, hB⟩ | ⟨hA, hC⟩)\n    · exact ⟨hA, Or.inl hB⟩\n    · exact ⟨hA, Or.inr hC⟩\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "ext x\nconstructor\n· rintro ⟨hA, hB | hC⟩\n  · exact Or.inl ⟨hA, hB⟩\n  · exact Or.inr ⟨hA, hC⟩\n· rintro (⟨hA, hB⟩ | ⟨hA, hC⟩)\n  · exact ⟨hA, Or.inl hB⟩\n  · exact ⟨hA, Or.inr hC⟩",
+      "proof_info": {
+        "chars": 167,
+        "lines": 8,
+        "names": 4,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": true,
+        "compiler_returncode": 0,
+        "compiler_output": "ℹ [8559/8559] Built MaithRepr.ModelTestCheck (4.4s)\ninfo: MaithRepr/ModelTestCheck.lean:27:2: finish: closed by `norm_num`\ninfo: MaithRepr/ModelTestCheck.lean:41:2: finish: closed by `norm_num`\nBuild completed successfully (8559 jobs).\n",
+        "build_ms": 8222,
+        "check_file": "import MaithRepr.Basic\n\n/-!\nBench group C — simple set and function facts.\n-/\n\nopen MaithRepr.R\n\nnamespace Bench.SetFun\n\nvariable {α β : Type*}\nvariable (A B C : Set α)\nvariable (x : α)\n\n/-- C01 — membership in a union. -/\ntheorem c01_plain : x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B := by\n  exact Set.mem_union x A B\n\ntheorem c01_layer : x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B := by\n  steps [Set.mem_union]\n\n/-- C02 — a set is a subset of its union. -/\ntheorem c02_plain : A ⊆ A ∪ B := by\n  exact Set.subset_union_left\n\ntheorem c02_layer : A ⊆ A ∪ B := by\n  finish\n\n/-- C03 — De Morgan for complement and intersection. -/\ntheorem c03_plain : (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ := by\n  exact Set.compl_inter A B\n\ntheorem c03_layer : (A ∩ B)ᶜ = Aᶜ ∪ Bᶜ := by\n  steps [Set.compl_inter]\n\n/-- C04 — a set minus itself is empty. -/\ntheorem c04_plain : A \\ A = ∅ := by\n  exact Set.sdiff_self\n\ntheorem c04_layer : A \\ A = ∅ := by\n  finish\n\n/-- C05 — an injective function is cancellative on arguments. -/\ntheorem c05_plain (f : α → β) (a b : α) (hf : Function.Injective f) (h : f a = f b) :\n    a = b := by\n  exact hf h\n\ntheorem c05_layer (f : α → β) (a b : α) (hf : Function.Injective f) (h : f a = f b) :\n    a = b := by\n  close_from [hf, h]\n\n/-- C06 — distribute intersection over union, pointwise. -/\ntheorem c06_plain : A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) := by\n  ext x\n  constructor\n  · rintro ⟨hA, hB | hC⟩\n    · exact Or.inl ⟨hA, hB⟩\n    · exact Or.inr ⟨hA, hC⟩\n  · rintro (⟨hA, hB⟩ | ⟨hA, hC⟩)\n    · exact ⟨hA, Or.inl hB⟩\n    · exact ⟨hA, Or.inr hC⟩\n\ntheorem c06_layer : A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) := by\n  ext x\n  unfold_norm [Set.mem_inter_iff, Set.mem_union]\n  tauto\n\nend Bench.SetFun\n"
+      },
+      "success": true,
+      "checker_error": "ℹ [8559/8559] Built MaithRepr.ModelTestCheck (4.4s)\ninfo: MaithRepr/ModelTestCheck.lean:27:2: finish: closed by `norm_num`\ninfo: MaithRepr/ModelTestCheck.lean:41:2: finish: closed by `norm_num`\nBuild completed successfully (8559 jobs)."
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 71,
+      "lemma": "c06",
+      "condition": "C",
+      "phase": "initial",
+      "started_at": "2026-12-21T14:50:18+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\nnamespace Bench.SetFun\nvariable {α β : Type*}\nvariable (A B C : Set α)\nvariable (x : α)\n```\n\nTheorem statement:\n```lean\ntheorem c06 : A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) := by\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  ext x\n  constructor\n  · rintro ⟨hA, hB | hC⟩\n    · exact Or.inl ⟨hA, hB⟩\n    · exact Or.inr ⟨hA, hC⟩\n  · rintro (⟨hA, hB⟩ | ⟨hA, hC⟩)\n    · exact ⟨hA, Or.inl hB⟩\n    · exact ⟨hA, Or.inr hC⟩\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 104,
+        "prompt_tokens": 721,
+        "total_tokens": 825,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.000101234,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.000101234,
+          "upstream_inference_prompt_cost": 7.0658e-05,
+          "upstream_inference_completions_cost": 3.0576e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1142,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-21T14:50:26+00:00"
+}

@@ -1,0 +1,162 @@
+[
+ {
+  "id": "m04",
+  "origin_name": "eval₂_mul_monomial",
+  "source_file": "Mathlib/Algebra/MvPolynomial/Eval.lean",
+  "source_line": 117,
+  "reference_proof": "classical\napply MvPolynomial.induction_on p\n· intro a' s a\n  simp [C_mul_monomial, eval₂_monomial, f.map_mul]\n· intro p q ih_p ih_q\n  simp [add_mul, eval₂_add, ih_p, ih_q]\n· intro p n ih s a\n  exact\n    calc (p * X n * monomial s a).eval₂ f g\n      _ = (p * monomial (Finsupp.single n 1 + s) a).eval₂ f g := by\n        rw [monomial_single_add, pow_one, mul_assoc]\n      _ = (p * monomial (Finsupp.single n 1) 1).eval₂ f g * f a * s.prod fun n e => g n ^ e := by\n        simp [ih, prod_single_index, prod_add_index, pow_one, pow_add, mul_assoc, mul_left_comm,\n          f.map_one]",
+  "proof_lines": 14
+ },
+ {
+  "id": "m01",
+  "origin_name": "gcd_mul_left'",
+  "source_file": "Mathlib/Algebra/GCDMonoid/Basic.lean",
+  "source_line": 426,
+  "reference_proof": "obtain rfl | ha := eq_or_ne a 0\n· simp only [zero_mul, gcd_zero_left']\nobtain ⟨d, eq⟩ := dvd_gcd (dvd_mul_right a b) (dvd_mul_right a c)\napply associated_of_dvd_dvd\n· rw [eq]\n  gcongr\n  exact\n    dvd_gcd ((mul_dvd_mul_iff_left ha).1 <| eq ▸ gcd_dvd_left _ _)\n      ((mul_dvd_mul_iff_left ha).1 <| eq ▸ gcd_dvd_right _ _)\n· exact dvd_gcd (mul_dvd_mul_left a <| gcd_dvd_left _ _) (mul_dvd_mul_left a <| gcd_dvd_right _ _)",
+  "proof_lines": 10
+ },
+ {
+  "id": "m02",
+  "origin_name": "oreEqv_eq_r",
+  "source_file": "Mathlib/Algebra/Module/LocalizedModule/Basic.lean",
+  "source_line": 59,
+  "reference_proof": "ext a b\nconstructor\n· rintro ⟨u, v, h₁, h₂⟩\n  use u\n  simp only [Submonoid.smul_def, smul_smul, h₂]\n  rw [mul_comm, mul_smul, ← h₁, mul_comm, mul_smul, Submonoid.smul_def]\n· rintro ⟨u, hu⟩\n  use u * a.2, u * b.2\n  rw [mul_smul, ← hu, mul_smul, Submonoid.coe_mul, mul_assoc, mul_assoc, mul_comm (a.2 : R)]\n  simp [Submonoid.smul_def]",
+  "proof_lines": 10
+ },
+ {
+  "id": "m03",
+  "origin_name": "spanRank_toENat_eq_iInf_encard",
+  "source_file": "Mathlib/Algebra/Module/SpanRank.lean",
+  "source_line": 72,
+  "reference_proof": "rw [spanRank]\napply le_antisymm\n· refine le_iInf₂ (fun s hs ↦ ?_)\n  rw [Set.encard, ENat.card]\n  exact toENat.monotone' (ciInf_le' _ (⟨s, hs⟩ : {s : Set M // span R s = p}))\n· have := congrFun toENat_comp_ofENat.{u}.symm (⨅ (s : Set M) (_ : span R s = p), s.encard)\n  rw [id_eq] at this; rw [this]\n  refine toENat.monotone' (le_ciInf fun s ↦ ?_)\n  have : ofENat.{u} (⨅ (s' : Set M), ⨅ (_ : span R s' = p), s'.encard) ≤ ofENat s.1.encard :=\n    ofENatHom.monotone' (le_trans (ciInf_le' _ s.1) (ciInf_le' _ s.2))\n  apply le_trans this\n  rw [Set.encard, ENat.card]\n  exact Cardinal.ofENat_toENat_le _",
+  "proof_lines": 13
+ },
+ {
+  "id": "m05",
+  "origin_name": "star_left_conjugate_nonneg",
+  "source_file": "Mathlib/Algebra/Order/Star/Basic.lean",
+  "source_line": 214,
+  "reference_proof": "rw [StarOrderedRing.nonneg_iff] at ha\nrefine AddSubmonoid.closure_induction (fun x hx => ?_)\n  (by rw [mul_zero, zero_mul]) (fun x y _ _ hx hy => ?_) ha\n· obtain ⟨x, rfl⟩ := hx\n  convert! star_mul_self_nonneg (x * c) using 1\n  rw [star_mul, ← mul_assoc, mul_assoc _ _ c]\n· calc\n    0 ≤ star c * x * c + 0 := by rw [add_zero]; exact hx\n    _ ≤ star c * x * c + star c * y * c := by gcongr\n    _ ≤ _ := by rw [mul_add, add_mul]",
+  "proof_lines": 10
+ },
+ {
+  "id": "m06",
+  "origin_name": "leadingCoeff_multiset_prod'",
+  "source_file": "Mathlib/Algebra/Polynomial/BigOperators.lean",
+  "source_line": 154,
+  "reference_proof": "induction t using Multiset.induction_on with | empty => simp | cons a t ih => ?_\nsimp only [Multiset.map_cons, Multiset.prod_cons] at h ⊢\nrw [Polynomial.leadingCoeff_mul']\n· rw [ih]\n  simp only [ne_eq]\n  apply right_ne_zero_of_mul h\n· rw [ih]\n  · exact h\n  simp only [ne_eq]\n  apply right_ne_zero_of_mul h",
+  "proof_lines": 10
+ },
+ {
+  "id": "m07",
+  "origin_name": "map_mod_divByMonic",
+  "source_file": "Mathlib/Algebra/Polynomial/Div.lean",
+  "source_line": 375,
+  "reference_proof": "nontriviality S\nhaveI : Nontrivial R := f.domain_nontrivial\nhave : map f p /ₘ map f q = map f (p /ₘ q) ∧ map f p %ₘ map f q = map f (p %ₘ q) :=\n  div_modByMonic_unique ((p /ₘ q).map f) _ (hq.map f)\n    ⟨Eq.symm <| by rw [← Polynomial.map_mul, ← Polynomial.map_add, modByMonic_add_div],\n      calc\n        _ ≤ degree (p %ₘ q) := degree_map_le\n        _ < degree q := degree_modByMonic_lt _ hq\n        _ = _ :=\n          Eq.symm <|\n            degree_map_eq_of_leadingCoeff_ne_zero _\n              (by rw [Monic.def.1 hq, f.map_one]; exact one_ne_zero)⟩\nexact ⟨this.1.symm, this.2.symm⟩",
+  "proof_lines": 13
+ },
+ {
+  "id": "m08",
+  "origin_name": "IsMulFreimanIso.mulRothNumber_congr",
+  "source_file": "Mathlib/Combinatorics/Additive/AP/Three/Defs.lean",
+  "source_line": 352,
+  "reference_proof": "refine le_antisymm ?_ (hf.isMulFreimanHom.mulRothNumber_mono hf.bijOn)\nobtain ⟨s, hsA, hcard, hs⟩ := mulRothNumber_spec A\nrw [← coe_subset] at hsA\nhave hfs : Set.InjOn f s := hf.bijOn.injOn.mono hsA\nhave := (hf.subset hsA hfs.bijOn_image).threeGPFree_congr.1 hs\nrw [← coe_image] at this\nrw [← hcard, ← Finset.card_image_of_injOn hfs]\nrefine this.le_mulRothNumber ?_\nrw [← coe_subset, coe_image]\nexact (hf.bijOn.mapsTo.mono hsA Subset.rfl).image_subset",
+  "proof_lines": 10
+ },
+ {
+  "id": "m09",
+  "origin_name": "card_mul_pow_le",
+  "source_file": "Mathlib/Combinatorics/Additive/PluenneckeRuzsa.lean",
+  "source_line": 217,
+  "reference_proof": "obtain rfl | hA := A.eq_empty_or_nonempty\n· simp\ninduction n with\n| zero => simp\n| succ n ih =>\n  refine le_of_mul_le_mul_right ?_ (by positivity : (0 : ℚ≥0) < #A)\n  calc\n    ((#(A * B ^ (n + 1))) * #A : ℚ≥0)\n      = #(B ^ n * A * B) * #A := by rw [pow_succ, mul_left_comm, mul_assoc]\n    _ ≤ #(A * B) * #(B ^ n * A) := mod_cast pluennecke_petridis_inequality_mul _ hAB\n    _ ≤ #(A * B) * ((#(A * B) / #A) ^ n * #A) := by rw [mul_comm _ A]; gcongr\n    _ = (#(A * B) / #A) ^ (n + 1) * #A * #A := by simp [field, pow_add]",
+  "proof_lines": 12
+ },
+ {
+  "id": "m10",
+  "origin_name": "fundCircuit_restrict",
+  "source_file": "Mathlib/Combinatorics/Matroid/Circuit.lean",
+  "source_line": 292,
+  "reference_proof": "simp_rw [fundCircuit, M.restrict_closure_eq (R := R) (X := {e}) (by simpa)]\napply subset_antisymm\n· gcongr 5 with J hJI; intro heJ\n  simp only [restrict_closure_eq']\n  refine (inter_subset_inter_left _ ?_).trans subset_union_left\n  rwa [inter_eq_self_of_subset_left (hJI.trans hIR)]\ngcongr 5 with J hJI; intro heJ\nrefine closure_subset_closure_of_subset_closure ?_\nrw [restrict_closure_eq _ (hJI.trans hIR) hR] at heJ\nsimp only [subset_inter_iff, inter_subset_right, and_true] at heJ\nexact subset_trans (by simpa [M.mem_closure_of_mem' (mem_singleton e) (hR heR)]) heJ",
+  "proof_lines": 11
+ },
+ {
+  "id": "m11",
+  "origin_name": "isLoop_tfae",
+  "source_file": "Mathlib/Combinatorics/Matroid/Loop.lean",
+  "source_line": 83,
+  "reference_proof": "tfae_have 1 ↔ 2 := Iff.rfl\ntfae_have 2 ↔ 3 := by simp [M.empty_indep.mem_closure_iff_of_notMem (notMem_empty e),\n  isCircuit_def, minimal_iff_forall_ssubset, ssubset_singleton_iff]\ntfae_have 2 ↔ 4 := by simp [M.empty_indep.mem_closure_iff_of_notMem (notMem_empty e)]\ntfae_have 4 ↔ 5 := by\n  simp only [dep_iff, singleton_subset_iff, mem_sdiff, forall_and]\n  refine ⟨fun h ↦ ⟨fun _ _ ↦ h.2, fun B hB heB ↦ h.1 (hB.indep.subset (by simpa))⟩,\n    fun h ↦ ⟨fun hi ↦ ?_, h.1 _ M.exists_isBase.choose_spec⟩⟩\n  obtain ⟨B, hB, heB⟩ := hi.exists_isBase_superset\n  exact h.2 _ hB (by simpa using heB)\ntfae_finish",
+  "proof_lines": 11
+ },
+ {
+  "id": "m12",
+  "origin_name": "nonempty_iso_turanGraph",
+  "source_file": "Mathlib/Combinatorics/SimpleGraph/Extremal/Turan.lean",
+  "source_line": 253,
+  "reference_proof": "classical\nobtain ⟨zm, zp⟩ := h.isEquipartition.exists_partPreservingEquiv\nuse (Equiv.subtypeUnivEquiv mem_univ).symm.trans zm\nintro a b\nsimp_rw [turanGraph_adj, Equiv.trans_apply, Equiv.subtypeUnivEquiv_symm_apply]\nhave := zp ⟨a, mem_univ a⟩ ⟨b, mem_univ b⟩\nrw [← h.not_adj_iff_part_eq] at this\nrw [← not_iff_not, not_ne_iff, this, card_parts]\nrcases le_or_gt r (card V) with c | c\n· rw [min_eq_right c]; rfl\n· have lc : ∀ x, zm ⟨x, _⟩ < card V := fun x ↦ (zm ⟨x, mem_univ x⟩).2\n  rw [min_eq_left c.le, Nat.mod_eq_of_lt (lc a), Nat.mod_eq_of_lt (lc b),\n    ← Nat.mod_eq_of_lt ((lc a).trans c), ← Nat.mod_eq_of_lt ((lc b).trans c)]; rfl",
+  "proof_lines": 13
+ },
+ {
+  "id": "m13",
+  "origin_name": "zpow_le_of_le",
+  "source_file": "Mathlib/Data/ENNReal/Inv.lean",
+  "source_line": 739,
+  "reference_proof": "obtain a | a := a <;> obtain b | b := b\n· simp only [Int.ofNat_eq_natCast, zpow_natCast]\n  exact pow_right_mono₀ hx (Int.le_of_ofNat_le_ofNat h)\n· apply absurd h (not_le_of_gt _)\n  exact lt_of_lt_of_le (Int.negSucc_lt_zero _) (Int.natCast_nonneg _)\n· simp only [zpow_negSucc, Int.ofNat_eq_natCast, zpow_natCast]\n  refine (ENNReal.inv_le_one.2 ?_).trans ?_ <;> exact one_le_pow_of_one_le' hx _\n· simp only [zpow_negSucc, ENNReal.inv_le_inv]\n  apply pow_right_mono₀ hx\n  simpa only [← Int.ofNat_le, neg_le_neg_iff, Int.natCast_add, Int.ofNat_one] using! h",
+  "proof_lines": 10
+ },
+ {
+  "id": "m14",
+  "origin_name": "modNat_rev",
+  "source_file": "Mathlib/Data/Fin/Basic.lean",
+  "source_line": 426,
+  "reference_proof": "ext\nhave H₁ : i % n + 1 ≤ n := i.modNat.is_lt\nhave H₂ : i / n < m := i.divNat.is_lt\nsimp only [val_rev]\ncalc\n  (m * n - (i + 1)) % n = (m * n - ((i / n) * n + i % n + 1)) % n := by rw [Nat.div_add_mod']\n  _ = ((m - i / n - 1) * n + (n - (i % n + 1))) % n := by\n    rw [Nat.mul_sub_right_distrib, Nat.one_mul, Nat.sub_add_sub_cancel _ H₁,\n      Nat.mul_sub_right_distrib, Nat.sub_sub, Nat.add_assoc]\n    exact Nat.le_mul_of_pos_left _ <| Nat.le_sub_of_add_le' H₂\n  _ = n - (i % n + 1) := by\n    rw [Nat.mul_comm, Nat.mul_add_mod, Nat.mod_eq_of_lt]; exact i.modNat.rev.is_lt",
+  "proof_lines": 12
+ },
+ {
+  "id": "m15",
+  "origin_name": "insertNth_apply_succAbove",
+  "source_file": "Mathlib/Data/Fin/Tuple/Basic.lean",
+  "source_line": 849,
+  "reference_proof": "simp only [insertNth, succAboveCases, dif_neg (succAbove_ne _ _), succAbove_lt_iff_castSucc_lt]\nsplit_ifs with hlt\n· generalize_proofs H₁ H₂; revert H₂\n  generalize hk : castPred ((succAbove i) j) H₁ = k\n  rw [castPred_succAbove _ _ hlt] at hk; cases hk\n  intro; rfl\n· generalize_proofs H₀ H₁ H₂; revert H₂\n  generalize hk : pred (succAbove i j) H₁ = k\n  rw [pred_succAbove _ _ (Fin.not_lt.1 hlt)] at hk; cases hk\n  intro; rfl",
+  "proof_lines": 10
+ },
+ {
+  "id": "m16",
+  "origin_name": "ordCompl_dvd_ordCompl_of_dvd",
+  "source_file": "Mathlib/Data/Nat/Factorization/Basic.lean",
+  "source_line": 307,
+  "reference_proof": "rcases em' p.Prime with (pp | pp)\n· simp [pp, hab]\nrcases eq_or_ne b 0 with (rfl | hb0)\n· simp\nrcases eq_or_ne a 0 with (rfl | ha0)\n· cases hb0 (zero_dvd_iff.1 hab)\nhave ha := (Nat.div_pos (ordProj_le p ha0) (ordProj_pos a p)).ne'\nhave hb := (Nat.div_pos (ordProj_le p hb0) (ordProj_pos b p)).ne'\nrw [← factorization_le_iff_dvd ha hb, factorization_ordCompl a p, factorization_ordCompl b p]\nintro q\nrcases eq_or_ne q p with (rfl | hqp)\n· simp\nsimp_rw [erase_ne hqp]\nexact (factorization_le_iff_dvd ha0 hb0).2 hab q",
+  "proof_lines": 14
+ },
+ {
+  "id": "m17",
+  "origin_name": "finish_v",
+  "source_file": "Mathlib/Data/PNat/Xgcd.lean",
+  "source_line": 254,
+  "reference_proof": "let ha : u.r + u.b * u.q = u.a := u.rq_eq\nrw [hr, zero_add] at ha\next\n· change (u.wp + 1) * u.b + ((u.wp + 1) * u.qp + u.x) * u.b = u.w * u.a + u.x * u.b\n  have : u.wp + 1 = u.w := rfl\n  rw [this, ← ha, u.qp_eq hr]\n  ring\n· change u.y * u.b + (u.y * u.qp + u.z) * u.b = u.y * u.a + u.z * u.b\n  rw [← ha, u.qp_eq hr]\n  ring",
+  "proof_lines": 10
+ },
+ {
+  "id": "m18",
+  "origin_name": "Fix.rec_eq",
+  "source_file": "Mathlib/Data/QPF/Univariate/Basic.lean",
+  "source_line": 245,
+  "reference_proof": "have : recF g ∘ fixToW = Fix.rec g := by\n  ext ⟨x⟩\n  apply recF_eq_of_Wequiv\n  rw [fixToW]\n  apply Wrepr_equiv\nconv =>\n  lhs\n  rw [Fix.rec, Fix.mk]\n  dsimp\nrcases h : repr x with ⟨a, f⟩\nrw [PFunctor.map_eq, recF_eq, ← PFunctor.map_eq, PFunctor.W.dest_mk, PFunctor.map_map, abs_map,\n  ← h, abs_repr, this]",
+  "proof_lines": 12
+ },
+ {
+  "id": "m19",
+  "origin_name": "sUnion_memPartition",
+  "source_file": "Mathlib/Data/Set/MemPartition.lean",
+  "source_line": 78,
+  "reference_proof": "induction n with\n| zero => simp\n| succ n ih =>\n  rw [memPartition_succ]\n  ext x\n  have : x ∈ ⋃₀ memPartition f n := by simp [ih]\n  simp only [mem_sUnion, mem_univ,\n    iff_true] at this ⊢\n  obtain ⟨t, ht, hxt⟩ := this\n  by_cases hxf : x ∈ f n\n  · exact ⟨t ∩ f n, ⟨t, ht, Or.inl rfl⟩, hxt, hxf⟩\n  · exact ⟨t \\ f n, ⟨t, ht, Or.inr rfl⟩, hxt, hxf⟩",
+  "proof_lines": 12
+ },
+ {
+  "id": "m20",
+  "origin_name": "flatten_replicate",
+  "source_file": "Mathlib/GroupTheory/FreeGroup/CyclicallyReduced.lean",
+  "source_line": 70,
+  "reference_proof": "match n, L with\n  | 0, _ => simp\n  | n + 1, [] => simp\n  | n + 1, (head :: tail) =>\n    rw [isCyclicallyReduced_iff, IsReduced, List.isChain_flatten (by simp)]\n    refine ⟨⟨by simpa [IsReduced] using h.isReduced, List.isChain_replicate_of_rel _ h.2⟩,\n      fun _ ha _ hb ↦ ?_⟩\n    rw [Option.mem_def, List.getLast?_flatten_replicate (h := by simp +arith)] at ha\n    rw [Option.mem_def, List.head?_flatten_replicate (h := by simp +arith)] at hb\n    exact h.2 _ ha _ hb",
+  "proof_lines": 10
+ }
+]

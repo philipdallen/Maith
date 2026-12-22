@@ -1,0 +1,512 @@
+{
+ "a01": {
+  "statement": "(a * b)⁻¹ = b⁻¹ * a⁻¹",
+  "ok": [
+   {
+    "proof": "simp",
+    "chars": 4,
+    "lines": 1
+   },
+   {
+    "proof": "aesop",
+    "chars": 5,
+    "lines": 1
+   },
+   {
+    "proof": "rw [mul_inv_rev]",
+    "chars": 16,
+    "lines": 1
+   },
+   {
+    "proof": "exact mul_inv_rev a b",
+    "chars": 21,
+    "lines": 1
+   }
+  ],
+  "best": {
+   "proof": "simp",
+   "chars": 4,
+   "lines": 1
+  },
+  "guesses": 1
+ },
+ "a02": {
+  "statement": "(x * y) ^ 3 = x ^ 3 * y ^ 3",
+  "ok": [
+   {
+    "proof": "rw [mul_pow]",
+    "chars": 12,
+    "lines": 1
+   },
+   {
+    "proof": "exact mul_pow x y 3",
+    "chars": 19,
+    "lines": 1
+   }
+  ],
+  "best": {
+   "proof": "rw [mul_pow]",
+   "chars": 12,
+   "lines": 1
+  },
+  "guesses": 4
+ },
+ "a03": {
+  "statement": "a / b / c = a / (b * c)",
+  "ok": [
+   {
+    "proof": "rw [div_div]",
+    "chars": 12,
+    "lines": 1
+   },
+   {
+    "proof": "exact div_div a b c",
+    "chars": 19,
+    "lines": 1
+   }
+  ],
+  "best": {
+   "proof": "rw [div_div]",
+   "chars": 12,
+   "lines": 1
+  },
+  "guesses": 4
+ },
+ "a04": {
+  "statement": "x * y * z = z * (y * x)",
+  "ok": [
+   {
+    "proof": "ac_rfl",
+    "chars": 6,
+    "lines": 1
+   }
+  ],
+  "best": {
+   "proof": "ac_rfl",
+   "chars": 6,
+   "lines": 1
+  },
+  "guesses": 3
+ },
+ "a05": {
+  "statement": "a * b / b = a",
+  "ok": [
+   {
+    "proof": "simp",
+    "chars": 4,
+    "lines": 1
+   },
+   {
+    "proof": "aesop",
+    "chars": 5,
+    "lines": 1
+   },
+   {
+    "proof": "rw [mul_div_cancel_right]",
+    "chars": 25,
+    "lines": 1
+   },
+   {
+    "proof": "exact mul_div_cancel_right a b",
+    "chars": 30,
+    "lines": 1
+   }
+  ],
+  "best": {
+   "proof": "simp",
+   "chars": 4,
+   "lines": 1
+  },
+  "guesses": 1
+ },
+ "a06": {
+  "statement": "x * y = y * x",
+  "ok": [
+   {
+    "proof": "ac_rfl",
+    "chars": 6,
+    "lines": 1
+   },
+   {
+    "proof": "rw [mul_comm]",
+    "chars": 13,
+    "lines": 1
+   },
+   {
+    "proof": "simp [mul_comm]",
+    "chars": 15,
+    "lines": 1
+   },
+   {
+    "proof": "exact mul_comm x y",
+    "chars": 18,
+    "lines": 1
+   }
+  ],
+  "best": {
+   "proof": "ac_rfl",
+   "chars": 6,
+   "lines": 1
+  },
+  "guesses": 1
+ },
+ "a07": {
+  "statement": "x ^ (m + n) = x ^ m * x ^ n",
+  "ok": [
+   {
+    "proof": "rw [pow_add]",
+    "chars": 12,
+    "lines": 1
+   },
+   {
+    "proof": "exact pow_add x m n",
+    "chars": 19,
+    "lines": 1
+   }
+  ],
+  "best": {
+   "proof": "rw [pow_add]",
+   "chars": 12,
+   "lines": 1
+  },
+  "guesses": 3
+ },
+ "b01": {
+  "statement": "n + 0 = n",
+  "ok": [
+   {
+    "proof": "rfl",
+    "chars": 3,
+    "lines": 1
+   },
+   {
+    "proof": "simp",
+    "chars": 4,
+    "lines": 1
+   },
+   {
+    "proof": "omega",
+    "chars": 5,
+    "lines": 1
+   },
+   {
+    "proof": "norm_num",
+    "chars": 8,
+    "lines": 1
+   },
+   {
+    "proof": "exact Nat.add_zero n",
+    "chars": 20,
+    "lines": 1
+   }
+  ],
+  "best": {
+   "proof": "rfl",
+   "chars": 3,
+   "lines": 1
+  },
+  "guesses": 0
+ },
+ "b02": {
+  "statement": "n * 1 = n",
+  "ok": [
+   {
+    "proof": "simp",
+    "chars": 4,
+    "lines": 1
+   },
+   {
+    "proof": "omega",
+    "chars": 5,
+    "lines": 1
+   },
+   {
+    "proof": "norm_num",
+    "chars": 8,
+    "lines": 1
+   },
+   {
+    "proof": "exact Nat.mul_one n",
+    "chars": 19,
+    "lines": 1
+   }
+  ],
+  "best": {
+   "proof": "simp",
+   "chars": 4,
+   "lines": 1
+  },
+  "guesses": 1
+ },
+ "b03": {
+  "statement": "n + m = m + n",
+  "ok": [
+   {
+    "proof": "omega",
+    "chars": 5,
+    "lines": 1
+   },
+   {
+    "proof": "ac_rfl",
+    "chars": 6,
+    "lines": 1
+   },
+   {
+    "proof": "exact Nat.add_comm n m",
+    "chars": 22,
+    "lines": 1
+   }
+  ],
+  "best": {
+   "proof": "omega",
+   "chars": 5,
+   "lines": 1
+  },
+  "guesses": 2
+ },
+ "b04": {
+  "statement": "2 * n = n + n",
+  "ok": [
+   {
+    "proof": "ring",
+    "chars": 4,
+    "lines": 1
+   },
+   {
+    "proof": "omega",
+    "chars": 5,
+    "lines": 1
+   },
+   {
+    "proof": "exact two_mul n",
+    "chars": 15,
+    "lines": 1
+   }
+  ],
+  "best": {
+   "proof": "ring",
+   "chars": 4,
+   "lines": 1
+  },
+  "guesses": 2
+ },
+ "b05": {
+  "statement": "n + m + 0 = m + n",
+  "ok": [
+   {
+    "proof": "omega",
+    "chars": 5,
+    "lines": 1
+   },
+   {
+    "proof": "ac_rfl",
+    "chars": 6,
+    "lines": 1
+   }
+  ],
+  "best": {
+   "proof": "omega",
+   "chars": 5,
+   "lines": 1
+  },
+  "guesses": 2
+ },
+ "b06": {
+  "statement": "n + m - m = n",
+  "ok": [
+   {
+    "proof": "simp",
+    "chars": 4,
+    "lines": 1
+   },
+   {
+    "proof": "omega",
+    "chars": 5,
+    "lines": 1
+   },
+   {
+    "proof": "exact Nat.add_sub_cancel n m",
+    "chars": 28,
+    "lines": 1
+   }
+  ],
+  "best": {
+   "proof": "simp",
+   "chars": 4,
+   "lines": 1
+  },
+  "guesses": 1
+ },
+ "b07": {
+  "statement": "-(-k) = k",
+  "ok": [
+   {
+    "proof": "simp",
+    "chars": 4,
+    "lines": 1
+   },
+   {
+    "proof": "ring",
+    "chars": 4,
+    "lines": 1
+   },
+   {
+    "proof": "omega",
+    "chars": 5,
+    "lines": 1
+   },
+   {
+    "proof": "exact Int.neg_neg k",
+    "chars": 19,
+    "lines": 1
+   }
+  ],
+  "best": {
+   "proof": "simp",
+   "chars": 4,
+   "lines": 1
+  },
+  "guesses": 1
+ },
+ "c01": {
+  "statement": "x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B",
+  "ok": [
+   {
+    "proof": "rfl",
+    "chars": 3,
+    "lines": 1
+   },
+   {
+    "proof": "simp",
+    "chars": 4,
+    "lines": 1
+   },
+   {
+    "proof": "aesop",
+    "chars": 5,
+    "lines": 1
+   },
+   {
+    "proof": "exact Set.mem_union x A B",
+    "chars": 25,
+    "lines": 1
+   }
+  ],
+  "best": {
+   "proof": "rfl",
+   "chars": 3,
+   "lines": 1
+  },
+  "guesses": 0
+ },
+ "c02": {
+  "statement": "A ⊆ A ∪ B",
+  "ok": [
+   {
+    "proof": "simp",
+    "chars": 4,
+    "lines": 1
+   },
+   {
+    "proof": "aesop",
+    "chars": 5,
+    "lines": 1
+   },
+   {
+    "proof": "exact Set.subset_union_left",
+    "chars": 27,
+    "lines": 1
+   }
+  ],
+  "best": {
+   "proof": "simp",
+   "chars": 4,
+   "lines": 1
+  },
+  "guesses": 1
+ },
+ "c03": {
+  "statement": "(A ∩ B)ᶜ = Aᶜ ∪ Bᶜ",
+  "ok": [
+   {
+    "proof": "exact Set.compl_inter A B",
+    "chars": 25,
+    "lines": 1
+   }
+  ],
+  "best": {
+   "proof": "exact Set.compl_inter A B",
+   "chars": 25,
+   "lines": 1
+  },
+  "guesses": 3
+ },
+ "c04": {
+  "statement": "A \\ A = ∅",
+  "ok": [
+   {
+    "proof": "simp",
+    "chars": 4,
+    "lines": 1
+   },
+   {
+    "proof": "aesop",
+    "chars": 5,
+    "lines": 1
+   },
+   {
+    "proof": "exact Set.sdiff_self",
+    "chars": 20,
+    "lines": 1
+   }
+  ],
+  "best": {
+   "proof": "simp",
+   "chars": 4,
+   "lines": 1
+  },
+  "guesses": 1
+ },
+ "c05": {
+  "statement": "a = b",
+  "ok": [
+   {
+    "proof": "aesop",
+    "chars": 5,
+    "lines": 1
+   },
+   {
+    "proof": "exact hf h",
+    "chars": 10,
+    "lines": 1
+   }
+  ],
+  "best": {
+   "proof": "aesop",
+   "chars": 5,
+   "lines": 1
+  },
+  "guesses": 2
+ },
+ "c06": {
+  "statement": "A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)",
+  "ok": [
+   {
+    "proof": "aesop",
+    "chars": 5,
+    "lines": 1
+   },
+   {
+    "proof": "ext x; simp only [Set.mem_inter_iff, Set.mem_union]; tauto",
+    "chars": 58,
+    "lines": 3
+   }
+  ],
+  "best": {
+   "proof": "aesop",
+   "chars": 5,
+   "lines": 1
+  },
+  "guesses": 2
+ }
+}

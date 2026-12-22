@@ -1,0 +1,203 @@
+{
+  "lemma": "h14",
+  "group": "Group",
+  "file": "MaithRepr/HardBench/Group.lean",
+  "statement": "theorem h14_plain {A' A : Subgroup G} (B : Subgroup G)\n    [hN : (A'.subgroupOf A).Normal] : ((A' ⊓ B).subgroupOf (A ⊓ B)).Normal := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Algebra/Group/Subgroup/Basic.lean\nopen Subgroup\nopen Group\nopen Function\nopen MonoidHom\nvariable {G : Type*} [Group G]\n```\n\nTheorem statement:\n```lean\ntheorem h14_plain {A' A : Subgroup G} (B : Subgroup G)\n    [hN : (A'.subgroupOf A).Normal] : ((A' ⊓ B).subgroupOf (A ⊓ B)).Normal := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "66bddaa5b6865278aecedc447fa44d051c18199f4fc8bc5d480308e95f8a025f",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "rw [Subgroup.normal_def]\nintro x hx\nconstructor\n· intro h\n  rcases h with ⟨h1, h2⟩\n  refine ⟨?_, ?_⟩\n  · rw [Subgroup.mem_subgroupOf] at h1 ⊢\n    exact A.mul_mem (A.mul_mem h1.1 hx.1) (A.inv_mem h1.1)\n  · exact B.mul_mem (B.mul_mem h2.1 hx.2) (B.inv_mem h2.1)\n· intro h\n  rcases h with ⟨h1, h2⟩\n  refine ⟨?_, ?_⟩\n  · rw [Subgroup.mem_subgroupOf] at h1 ⊢\n    exact ⟨h1, by\n      have hg : x * (x⁻¹ * (x * h1 * x⁻¹) * x) ∈ A :=\n        A.mul_mem hx.1 (A.mul_mem (A.inv_mem hx.1) (A.mul_mem (A.mul_mem hx.1 h1) (A.inv_mem hx.1)))\n      simpa using hg⟩\n  · exact ⟨h2, by\n      have hg : x * (x⁻¹ * (x * h2 * x⁻¹) * x) ∈ B :=\n        B.mul_mem hx.2 (B.mul_mem (B.inv_mem hx.2) (B.mul_mem (B.mul_mem hx.2 h2) (B.inv_mem hx.2)))\n      simpa using hg⟩",
+  "final_proof_chars": 679,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 79,
+      "reply": "```lean\n  intro x hx\n  rw [Subgroup.normal_def]\n  intro g\n  constructor\n  · intro h\n    rcases h with ⟨h1, h2⟩\n    refine ⟨?_, ?_⟩\n    · have hmem : g * x * g⁻¹ ∈ A := by\n        have : g ∈ A := h1.1\n        exact A.mul_mem (A.mul_mem this h1.2) (A.inv_mem this)\n      exact (Subgroup.mem_subgroupOf).2 hmem\n    · exact B.mul_mem (B.mul_mem h2.1 hx.2) (B.inv_mem h2.1)\n  · intro h\n    rcases h with ⟨h1, h2⟩\n    refine ⟨?_, ?_⟩\n    · have hmem : g * x * g⁻¹ ∈ A := (Subgroup.mem_subgroupOf).1 h1\n      have hg : g ∈ A := by\n        have := A.mul_mem (A.mul_mem hmem (A.inv_mem hx.1)) hx.1\n        simpa using this\n      exact ⟨hg, by\n        have := (Subgroup.mem_subgroupOf).1 h1\n        simpa using this⟩\n    · exact ⟨B.mul_mem (B.mul_mem h2.1 hx.2) (B.inv_mem h2.1), by\n        simpa using h2⟩\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "have := A.mul_mem (A.mul_mem hmem (A.inv_mem hx.1)) hx.1\n    simpa using this\n  exact ⟨hg, by\n    have := (Subgroup.mem_subgroupOf).1 h1\n    simpa using this⟩\n· exact ⟨B.mul_mem (B.mul_mem h2.1 hx.2) (B.inv_mem h2.1), by\n    simpa using h2⟩",
+      "proof_info": {
+        "chars": 222,
+        "lines": 7,
+        "names": 12,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [612/612] Building MaithRepr.ModelTestCheck (1.4s)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nwarning: MaithRepr/ModelTestCheck.lean:13:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:17:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:22:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:26:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:31:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:35:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:40:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:44:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:49:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:53:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:59:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:64:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:69:8: declaration uses `sorry`\nerror: MaithRepr/ModelTestCheck.lean:76:31: Unknown identifier `hmem`\nerror: MaithRepr/ModelTestCheck.lean:76:47: Unknown identifier `hx`\nerror: MaithRepr/ModelTestCheck.lean:76:54: Unknown identifier `hx`\nerror: MaithRepr/ModelTestCheck.lean:75:78: unsolved goals\nG : Type u_20\ninst✝ : Group G\nA' A B : Subgroup G\nhN : (A'.subgroupOf A).Normal\n⊢ ((A' ⊓ B).subgroupOf (A ⊓ B)).Normal\nerror: MaithRepr/ModelTestCheck.lean:77:12: unexpected token 'using'; expected command\nwarning: MaithRepr/ModelTestCheck.lean:85:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:90:8: declaration uses `sorry`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 2353,
+        "check_file": "import MaithRepr.HardSrc.SubgroupBasic\n\nnamespace HardBench.GroupBench\n\nopen Subgroup\nopen Group\nopen Function\nopen MonoidHom\n\n-- Statements only. Proof bodies are replaced by the checker during runs.\n\nvariable {G : Type*} [Group G]\ntheorem h01_plain (s : Set G) : normalizer s ≤ normalizer (closure s) := by\n  sorry\n\nvariable {G : Type*} [Group G] {H : Subgroup G} {s : Set G}\ntheorem h02_plain {s : Set G} :\n    H ≤ normalizer s ↔ ∀ h ∈ H, ∀ g ∈ s, h * g * h⁻¹ ∈ s := by\n  sorry\n\nvariable {G : Type*} [Group G] {H K : Subgroup G}\ntheorem h03_plain : H ≤ normalizer K ↔ ∀ h ∈ H, ∀ k ∈ K, h * k * h⁻¹ ∈ K := by\n  sorry\n\nvariable {G : Type*} [Group G] {H : Subgroup G}\ntheorem h04_plain {s : Set G} :\n    H ≤ normalizer (closure s) ↔ ∀ h ∈ H, ∀ g ∈ s, h * g * h⁻¹ ∈ closure s := by\n  sorry\n\nvariable {G N : Type*} [Group G] [Group N] {H : Subgroup G}\ntheorem h05_plain (f : G →* N) : (normalizer H).map f ≤ normalizer (H.map f) := by\n  sorry\n\nvariable {G N : Type*} [Group G] [Group N] {H : Subgroup G}\ntheorem h06_plain {f : N →* G} (h : H ≤ f.range) :\n    (normalizer H).comap f = normalizer (H.comap f) := by\n  sorry\n\nvariable {G : Type*} [Group G] {s : Set G}\ntheorem h07_plain {x : G} : x ∈ conjugatesOfSet s ↔ ∃ a ∈ s, IsConj a x := by\n  sorry\n\nvariable {G : Type*} [Group G]\ntheorem h08_plain {N : Subgroup G} [tn : N.Normal] {a : G} (h : a ∈ N) :\n    conjugatesOf a ⊆ N := by\n  sorry\n\nvariable {G : Type*} [Group G] {s : Set G}\ntheorem h09_plain {N : Subgroup G} [N.Normal] (h : s ⊆ N) : normalClosure s ≤ N := by\n  sorry\n\nvariable {G N : Type*} [Group G] [Group N]\ntheorem h10_plain (H : Subgroup G) (f : G ≃* N) :\n    (normalizer H).map f.toMonoidHom = normalizer (H.map f.toMonoidHom) := by\n  sorry\n\nvariable {G₁ G₂ G₃ : Type*} [Group G₁] [Group G₂] [Group G₃]\nvariable (f : G₁ →* G₂) (f_inv : G₂ → G₁)\ntheorem h11_plain (hf : Function.RightInverse f_inv f) (g : G₁ →* G₃)\n    (hg : f.ker ≤ g.ker) (x : G₁) : (f.liftOfRightInverseAux f_inv hf g hg) (f x) = g x := by\n  sorry\n\nvariable {G N : Type*} [Group G] [Group N]\ntheorem h12_plain (s : Set G) (f : G →* N) (hf : Surjective f) :\n    (normalClosure s).map f = normalClosure (f '' s) := by\n  sorry\n\nvariable {G : Type*} [Group G]\ntheorem h13_plain (A B' B : Subgroup G)\n    [hN : (B'.subgroupOf B).Normal] : ((A ⊓ B').subgroupOf (A ⊓ B)).Normal := by\n  sorry\n\nvariable {G : Type*} [Group G]\ntheorem h14_plain {A' A : Subgroup G} (B : Subgroup G)\n    [hN : (A'.subgroupOf A).Normal] : ((A' ⊓ B).subgroupOf (A ⊓ B)).Normal := by\n  have := A.mul_mem (A.mul_mem hmem (A.inv_mem hx.1)) hx.1\n      simpa using this\n    exact ⟨hg, by\n      have := (Subgroup.mem_subgroupOf).1 h1\n      simpa using this⟩\n  · exact ⟨B.mul_mem (B.mul_mem h2.1 hx.2) (B.inv_mem h2.1), by\n      simpa using h2⟩\n\nvariable {G : Type*} [Group G]\ntheorem h15_plain {ι : Sort*} {a : ι → Subgroup G}\n    (norm : ∀ i : ι, (a i).Normal) : (iInf a).Normal := by\n  sorry\n\nvariable {G : Type*} [Group G]\ntheorem h16_plain (H₁ H₂ : Subgroup G) (hH₁ : H₁.Normal) (hH₂ : H₂.Normal)\n    (hdis : Disjoint H₁ H₂) (x y : G) (hx : x ∈ H₁) (hy : y ∈ H₂) : Commute x y := by\n  sorry\n\nend HardBench.GroupBench\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:76:31: Unknown identifier `hmem`\n\nerror: MaithRepr/ModelTestCheck.lean:76:47: Unknown identifier `hx`\n\nerror: MaithRepr/ModelTestCheck.lean:76:54: Unknown identifier `hx`\n\nerror: MaithRepr/ModelTestCheck.lean:75:78: unsolved goals\nG : Type u_20\ninst✝ : Group G\nA' A B : Subgroup G\nhN : (A'.subgroupOf A).Normal\n⊢ ((A' ⊓ B).subgroupOf (A ⊓ B)).Normal\n\nerror: MaithRepr/ModelTestCheck.lean:77:12: unexpected token 'using'; expected command\n\nerror: build failed"
+    },
+    {
+      "phase": "repair",
+      "call_index": 80,
+      "reply": "```lean\n  rw [Subgroup.normal_def]\n  intro x hx\n  constructor\n  · intro h\n    rcases h with ⟨h1, h2⟩\n    refine ⟨?_, ?_⟩\n    · rw [Subgroup.mem_subgroupOf] at h1 ⊢\n      exact A.mul_mem (A.mul_mem h1.1 hx.1) (A.inv_mem h1.1)\n    · exact B.mul_mem (B.mul_mem h2.1 hx.2) (B.inv_mem h2.1)\n  · intro h\n    rcases h with ⟨h1, h2⟩\n    refine ⟨?_, ?_⟩\n    · rw [Subgroup.mem_subgroupOf] at h1 ⊢\n      exact ⟨h1, by\n        have hg : x * (x⁻¹ * (x * h1 * x⁻¹) * x) ∈ A :=\n          A.mul_mem hx.1 (A.mul_mem (A.inv_mem hx.1) (A.mul_mem (A.mul_mem hx.1 h1) (A.inv_mem hx.1)))\n        simpa using hg⟩\n    · exact ⟨h2, by\n        have hg : x * (x⁻¹ * (x * h2 * x⁻¹) * x) ∈ B :=\n          B.mul_mem hx.2 (B.mul_mem (B.inv_mem hx.2) (B.mul_mem (B.mul_mem hx.2 h2) (B.inv_mem hx.2)))\n        simpa using hg⟩\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [Subgroup.normal_def]\nintro x hx\nconstructor\n· intro h\n  rcases h with ⟨h1, h2⟩\n  refine ⟨?_, ?_⟩\n  · rw [Subgroup.mem_subgroupOf] at h1 ⊢\n    exact A.mul_mem (A.mul_mem h1.1 hx.1) (A.inv_mem h1.1)\n  · exact B.mul_mem (B.mul_mem h2.1 hx.2) (B.inv_mem h2.1)\n· intro h\n  rcases h with ⟨h1, h2⟩\n  refine ⟨?_, ?_⟩\n  · rw [Subgroup.mem_subgroupOf] at h1 ⊢\n    exact ⟨h1, by\n      have hg : x * (x⁻¹ * (x * h1 * x⁻¹) * x) ∈ A :=\n        A.mul_mem hx.1 (A.mul_mem (A.inv_mem hx.1) (A.mul_mem (A.mul_mem hx.1 h1) (A.inv_mem hx.1)))\n      simpa using hg⟩\n  · exact ⟨h2, by\n      have hg : x * (x⁻¹ * (x * h2 * x⁻¹) * x) ∈ B :=\n        B.mul_mem hx.2 (B.mul_mem (B.inv_mem hx.2) (B.mul_mem (B.mul_mem hx.2 h2) (B.inv_mem hx.2)))\n      simpa using hg⟩",
+      "proof_info": {
+        "chars": 679,
+        "lines": 21,
+        "names": 39,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [612/612] Building MaithRepr.ModelTestCheck (1.3s)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nwarning: MaithRepr/ModelTestCheck.lean:13:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:17:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:22:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:26:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:31:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:35:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:40:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:44:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:49:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:53:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:59:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:64:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:69:8: declaration uses `sorry`\nerror: MaithRepr/ModelTestCheck.lean:76:6: Unknown constant `Subgroup.normal_def`\nerror: MaithRepr/ModelTestCheck.lean:75:78: unsolved goals\nG : Type u_20\ninst✝ : Group G\nA' A B : Subgroup G\nhN : (A'.subgroupOf A).Normal\n⊢ ((A' ⊓ B).subgroupOf (A ⊓ B)).Normal\nwarning: MaithRepr/ModelTestCheck.lean:99:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:104:8: declaration uses `sorry`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 2358,
+        "check_file": "import MaithRepr.HardSrc.SubgroupBasic\n\nnamespace HardBench.GroupBench\n\nopen Subgroup\nopen Group\nopen Function\nopen MonoidHom\n\n-- Statements only. Proof bodies are replaced by the checker during runs.\n\nvariable {G : Type*} [Group G]\ntheorem h01_plain (s : Set G) : normalizer s ≤ normalizer (closure s) := by\n  sorry\n\nvariable {G : Type*} [Group G] {H : Subgroup G} {s : Set G}\ntheorem h02_plain {s : Set G} :\n    H ≤ normalizer s ↔ ∀ h ∈ H, ∀ g ∈ s, h * g * h⁻¹ ∈ s := by\n  sorry\n\nvariable {G : Type*} [Group G] {H K : Subgroup G}\ntheorem h03_plain : H ≤ normalizer K ↔ ∀ h ∈ H, ∀ k ∈ K, h * k * h⁻¹ ∈ K := by\n  sorry\n\nvariable {G : Type*} [Group G] {H : Subgroup G}\ntheorem h04_plain {s : Set G} :\n    H ≤ normalizer (closure s) ↔ ∀ h ∈ H, ∀ g ∈ s, h * g * h⁻¹ ∈ closure s := by\n  sorry\n\nvariable {G N : Type*} [Group G] [Group N] {H : Subgroup G}\ntheorem h05_plain (f : G →* N) : (normalizer H).map f ≤ normalizer (H.map f) := by\n  sorry\n\nvariable {G N : Type*} [Group G] [Group N] {H : Subgroup G}\ntheorem h06_plain {f : N →* G} (h : H ≤ f.range) :\n    (normalizer H).comap f = normalizer (H.comap f) := by\n  sorry\n\nvariable {G : Type*} [Group G] {s : Set G}\ntheorem h07_plain {x : G} : x ∈ conjugatesOfSet s ↔ ∃ a ∈ s, IsConj a x := by\n  sorry\n\nvariable {G : Type*} [Group G]\ntheorem h08_plain {N : Subgroup G} [tn : N.Normal] {a : G} (h : a ∈ N) :\n    conjugatesOf a ⊆ N := by\n  sorry\n\nvariable {G : Type*} [Group G] {s : Set G}\ntheorem h09_plain {N : Subgroup G} [N.Normal] (h : s ⊆ N) : normalClosure s ≤ N := by\n  sorry\n\nvariable {G N : Type*} [Group G] [Group N]\ntheorem h10_plain (H : Subgroup G) (f : G ≃* N) :\n    (normalizer H).map f.toMonoidHom = normalizer (H.map f.toMonoidHom) := by\n  sorry\n\nvariable {G₁ G₂ G₃ : Type*} [Group G₁] [Group G₂] [Group G₃]\nvariable (f : G₁ →* G₂) (f_inv : G₂ → G₁)\ntheorem h11_plain (hf : Function.RightInverse f_inv f) (g : G₁ →* G₃)\n    (hg : f.ker ≤ g.ker) (x : G₁) : (f.liftOfRightInverseAux f_inv hf g hg) (f x) = g x := by\n  sorry\n\nvariable {G N : Type*} [Group G] [Group N]\ntheorem h12_plain (s : Set G) (f : G →* N) (hf : Surjective f) :\n    (normalClosure s).map f = normalClosure (f '' s) := by\n  sorry\n\nvariable {G : Type*} [Group G]\ntheorem h13_plain (A B' B : Subgroup G)\n    [hN : (B'.subgroupOf B).Normal] : ((A ⊓ B').subgroupOf (A ⊓ B)).Normal := by\n  sorry\n\nvariable {G : Type*} [Group G]\ntheorem h14_plain {A' A : Subgroup G} (B : Subgroup G)\n    [hN : (A'.subgroupOf A).Normal] : ((A' ⊓ B).subgroupOf (A ⊓ B)).Normal := by\n  rw [Subgroup.normal_def]\n  intro x hx\n  constructor\n  · intro h\n    rcases h with ⟨h1, h2⟩\n    refine ⟨?_, ?_⟩\n    · rw [Subgroup.mem_subgroupOf] at h1 ⊢\n      exact A.mul_mem (A.mul_mem h1.1 hx.1) (A.inv_mem h1.1)\n    · exact B.mul_mem (B.mul_mem h2.1 hx.2) (B.inv_mem h2.1)\n  · intro h\n    rcases h with ⟨h1, h2⟩\n    refine ⟨?_, ?_⟩\n    · rw [Subgroup.mem_subgroupOf] at h1 ⊢\n      exact ⟨h1, by\n        have hg : x * (x⁻¹ * (x * h1 * x⁻¹) * x) ∈ A :=\n          A.mul_mem hx.1 (A.mul_mem (A.inv_mem hx.1) (A.mul_mem (A.mul_mem hx.1 h1) (A.inv_mem hx.1)))\n        simpa using hg⟩\n    · exact ⟨h2, by\n        have hg : x * (x⁻¹ * (x * h2 * x⁻¹) * x) ∈ B :=\n          B.mul_mem hx.2 (B.mul_mem (B.inv_mem hx.2) (B.mul_mem (B.mul_mem hx.2 h2) (B.inv_mem hx.2)))\n        simpa using hg⟩\n\nvariable {G : Type*} [Group G]\ntheorem h15_plain {ι : Sort*} {a : ι → Subgroup G}\n    (norm : ∀ i : ι, (a i).Normal) : (iInf a).Normal := by\n  sorry\n\nvariable {G : Type*} [Group G]\ntheorem h16_plain (H₁ H₂ : Subgroup G) (hH₁ : H₁.Normal) (hH₂ : H₂.Normal)\n    (hdis : Disjoint H₁ H₂) (x y : G) (hx : x ∈ H₁) (hy : y ∈ H₂) : Commute x y := by\n  sorry\n\nend HardBench.GroupBench\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:76:6: Unknown constant `Subgroup.normal_def`\n\nerror: MaithRepr/ModelTestCheck.lean:75:78: unsolved goals\nG : Type u_20\ninst✝ : Group G\nA' A B : Subgroup G\nhN : (A'.subgroupOf A).Normal\n⊢ ((A' ⊓ B).subgroupOf (A ⊓ B)).Normal\n\nerror: build failed"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 79,
+      "lemma": "h14",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-21T15:26:51+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Algebra/Group/Subgroup/Basic.lean\nopen Subgroup\nopen Group\nopen Function\nopen MonoidHom\nvariable {G : Type*} [Group G]\n```\n\nTheorem statement:\n```lean\ntheorem h14_plain {A' A : Subgroup G} (B : Subgroup G)\n    [hN : (A'.subgroupOf A).Normal] : ((A' ⊓ B).subgroupOf (A ⊓ B)).Normal := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  intro x hx\n  rw [Subgroup.normal_def]\n  intro g\n  constructor\n  · intro h\n    rcases h with ⟨h1, h2⟩\n    refine ⟨?_, ?_⟩\n    · have hmem : g * x * g⁻¹ ∈ A := by\n        have : g ∈ A := h1.1\n        exact A.mul_mem (A.mul_mem this h1.2) (A.inv_mem this)\n      exact (Subgroup.mem_subgroupOf).2 hmem\n    · exact B.mul_mem (B.mul_mem h2.1 hx.2) (B.inv_mem h2.1)\n  · intro h\n    rcases h with ⟨h1, h2⟩\n    refine ⟨?_, ?_⟩\n    · have hmem : g * x * g⁻¹ ∈ A := (Subgroup.mem_subgroupOf).1 h1\n      have hg : g ∈ A := by\n        have := A.mul_mem (A.mul_mem hmem (A.inv_mem hx.1)) hx.1\n        simpa using this\n      exact ⟨hg, by\n        have := (Subgroup.mem_subgroupOf).1 h1\n        simpa using this⟩\n    · exact ⟨B.mul_mem (B.mul_mem h2.1 hx.2) (B.inv_mem h2.1), by\n        simpa using h2⟩\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 341,
+        "prompt_tokens": 466,
+        "total_tokens": 807,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 384,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.00010941896,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00010941896,
+          "upstream_inference_prompt_cost": 9.16496e-06,
+          "upstream_inference_completions_cost": 0.000100254
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 2107,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 80,
+      "lemma": "h14",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-21T15:26:55+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Algebra/Group/Subgroup/Basic.lean\nopen Subgroup\nopen Group\nopen Function\nopen MonoidHom\nvariable {G : Type*} [Group G]\n```\n\nTheorem statement:\n```lean\ntheorem h14_plain {A' A : Subgroup G} (B : Subgroup G)\n    [hN : (A'.subgroupOf A).Normal] : ((A' ⊓ B).subgroupOf (A ⊓ B)).Normal := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  intro x hx\n  rw [Subgroup.normal_def]\n  intro g\n  constructor\n  · intro h\n    rcases h with ⟨h1, h2⟩\n    refine ⟨?_, ?_⟩\n    · have hmem : g * x * g⁻¹ ∈ A := by\n        have : g ∈ A := h1.1\n        exact A.mul_mem (A.mul_mem this h1.2) (A.inv_mem this)\n      exact (Subgroup.mem_subgroupOf).2 hmem\n    · exact B.mul_mem (B.mul_mem h2.1 hx.2) (B.inv_mem h2.1)\n  · intro h\n    rcases h with ⟨h1, h2⟩\n    refine ⟨?_, ?_⟩\n    · have hmem : g * x * g⁻¹ ∈ A := (Subgroup.mem_subgroupOf).1 h1\n      have hg : g ∈ A := by\n        have := A.mul_mem (A.mul_mem hmem (A.inv_mem hx.1)) hx.1\n        simpa using this\n      exact ⟨hg, by\n        have := (Subgroup.mem_subgroupOf).1 h1\n        simpa using this⟩\n    · exact ⟨B.mul_mem (B.mul_mem h2.1 hx.2) (B.inv_mem h2.1), by\n        simpa using h2⟩\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\nerror: MaithRepr/ModelTestCheck.lean:76:31: Unknown identifier `hmem`\n\nerror: MaithRepr/ModelTestCheck.lean:76:47: Unknown identifier `hx`\n\nerror: MaithRepr/ModelTestCheck.lean:76:54: Unknown identifier `hx`\n\nerror: MaithRepr/ModelTestCheck.lean:75:78: unsolved goals\nG : Type u_20\ninst✝ : Group G\nA' A B : Subgroup G\nhN : (A'.subgroupOf A).Normal\n⊢ ((A' ⊓ B).subgroupOf (A ⊓ B)).Normal\n\nerror: MaithRepr/ModelTestCheck.lean:77:12: unexpected token 'using'; expected command\n\nerror: build failed\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  rw [Subgroup.normal_def]\n  intro x hx\n  constructor\n  · intro h\n    rcases h with ⟨h1, h2⟩\n    refine ⟨?_, ?_⟩\n    · rw [Subgroup.mem_subgroupOf] at h1 ⊢\n      exact A.mul_mem (A.mul_mem h1.1 hx.1) (A.inv_mem h1.1)\n    · exact B.mul_mem (B.mul_mem h2.1 hx.2) (B.inv_mem h2.1)\n  · intro h\n    rcases h with ⟨h1, h2⟩\n    refine ⟨?_, ?_⟩\n    · rw [Subgroup.mem_subgroupOf] at h1 ⊢\n      exact ⟨h1, by\n        have hg : x * (x⁻¹ * (x * h1 * x⁻¹) * x) ∈ A :=\n          A.mul_mem hx.1 (A.mul_mem (A.inv_mem hx.1) (A.mul_mem (A.mul_mem hx.1 h1) (A.inv_mem hx.1)))\n        simpa using hg⟩\n    · exact ⟨h2, by\n        have hg : x * (x⁻¹ * (x * h2 * x⁻¹) * x) ∈ B :=\n          B.mul_mem hx.2 (B.mul_mem (B.inv_mem hx.2) (B.mul_mem (B.mul_mem hx.2 h2) (B.inv_mem hx.2)))\n        simpa using hg⟩\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 386,
+        "prompt_tokens": 1046,
+        "total_tokens": 1432,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 768,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.00014298592,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00014298592,
+          "upstream_inference_prompt_cost": 2.950192e-05,
+          "upstream_inference_completions_cost": 0.000113484
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1998,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-21T15:26:57+00:00"
+}

@@ -1,0 +1,111 @@
+{
+  "lemma": "a07",
+  "group": "Algebra",
+  "file": "MaithRepr/Bench/Algebra.lean",
+  "statement": "theorem a07 {m n : Nat} : x ^ (m + n) = x ^ m * x ^ n := by",
+  "condition": "C",
+  "condition_name": "representation layer",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\nsection CommMonoid\nvariable {M : Type*} [CommMonoid M] (x y z : M)\n```\n\nTheorem statement:\n```lean\ntheorem a07 {m n : Nat} : x ^ (m + n) = x ^ m * x ^ n := by\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "5e2f8aff94eee56a103d131673081393fca08ef712fa5e16e594643aa719092e",
+  "one_shot_success": true,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": true,
+  "edit_count": 0,
+  "accepted_phase": "initial",
+  "accepted_proof": "rw [pow_add]",
+  "accepted_proof_chars": 12,
+  "final_proof": "rw [pow_add]",
+  "final_proof_chars": 12,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 30,
+      "reply": "```lean\n  rw [pow_add]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [pow_add]",
+      "proof_info": {
+        "chars": 12,
+        "lines": 1,
+        "names": 1,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": true,
+        "compiler_returncode": 0,
+        "compiler_output": "ℹ [8559/8559] Built MaithRepr.ModelTestCheck (4.5s)\ninfo: MaithRepr/ModelTestCheck.lean:42:2: finish: closed by `norm_num`\ninfo: MaithRepr/ModelTestCheck.lean:62:2: calc_block: 2 step(s), starting at x * y * z\n  → z * (x * y)   (mul_comm (x * y) z)\n  → z * (y * x)   (mul_comm x y)\n  last link closed by rfl/assumption\nBuild completed successfully (8559 jobs).\n",
+        "build_ms": 8413,
+        "check_file": "import MaithRepr.Basic\n\n/-!\nBench group A — basic algebra.\n\nEvery lemma appears twice: `aNN_plain` is written in plain Lean, `aNN_layer` is\nwritten through the representation layer. The statements are identical, so the\ntwo proofs are directly comparable.\n-/\n\nopen MaithRepr.R\n\nnamespace Bench.Algebra\n\nsection Group\nvariable {G : Type*} [Group G] (a b c : G)\n\n/-- A01 — inverse of a product. -/\ntheorem a01_plain : (a * b)⁻¹ = b⁻¹ * a⁻¹ := by\n  rw [mul_inv_rev]\n\ntheorem a01_layer : (a * b)⁻¹ = b⁻¹ * a⁻¹ := by\n  steps [mul_inv_rev]\n\nend Group\n\nsection CommGroup\nvariable {G : Type*} [CommGroup G] (a b c : G)\n\n/-- A03 — division is multiplication by the product. -/\ntheorem a03_plain : a / b / c = a / (b * c) := by\n  exact div_div a b c\n\ntheorem a03_layer : a / b / c = a / (b * c) := by\n  steps [div_div]\n\n/-- A05 — cancel a right factor. -/\ntheorem a05_plain : a * b / b = a := by\n  exact mul_div_cancel_right a b\n\ntheorem a05_layer : a * b / b = a := by\n  finish\n\nend CommGroup\n\nsection CommMonoid\nvariable {M : Type*} [CommMonoid M] (x y z : M)\n\n/-- A02 — power of a product. -/\ntheorem a02_plain : (x * y) ^ 3 = x ^ 3 * y ^ 3 := by\n  exact mul_pow x y 3\n\ntheorem a02_layer : (x * y) ^ 3 = x ^ 3 * y ^ 3 := by\n  steps [mul_pow]\n\n/-- A04 — reorder a product, two rewrites. -/\ntheorem a04_plain : x * y * z = z * (y * x) := by\n  calc x * y * z = z * (x * y) := by rw [mul_comm (x * y) z]\n    _ = z * (y * x) := by rw [mul_comm x y]\n\ntheorem a04_layer : x * y * z = z * (y * x) := by\n  calc_block\n    | mul_comm (x * y) z\n    | mul_comm x y\n\n/-- A06 — commutativity. -/\ntheorem a06_plain : x * y = y * x := by\n  exact mul_comm x y\n\ntheorem a06_layer : x * y = y * x := by\n  steps [mul_comm]\n\n/-- A07 — add the exponents. -/\ntheorem a07_plain {m n : Nat} : x ^ (m + n) = x ^ m * x ^ n := by\n  rw [pow_add]\n\ntheorem a07_layer {m n : Nat} : x ^ (m + n) = x ^ m * x ^ n := by\n  steps [pow_add]\n\nend CommMonoid\n\nend Bench.Algebra\n"
+      },
+      "success": true,
+      "checker_error": "ℹ [8559/8559] Built MaithRepr.ModelTestCheck (4.5s)\ninfo: MaithRepr/ModelTestCheck.lean:42:2: finish: closed by `norm_num`\ninfo: MaithRepr/ModelTestCheck.lean:62:2: calc_block: 2 step(s), starting at x * y * z\n  → z * (x * y)   (mul_comm (x * y) z)\n  → z * (y * x)   (mul_comm x y)\n  last link closed by rfl/assumption\nBuild completed successfully (8559 jobs)."
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 30,
+      "lemma": "a07",
+      "condition": "C",
+      "phase": "initial",
+      "started_at": "2026-12-21T14:45:25+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\nsection CommMonoid\nvariable {M : Type*} [CommMonoid M] (x y z : M)\n```\n\nTheorem statement:\n```lean\ntheorem a07 {m n : Nat} : x ^ (m + n) = x ^ m * x ^ n := by\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  rw [pow_add]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 12,
+        "prompt_tokens": 720,
+        "total_tokens": 732,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 640,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 1.32496e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 1.32496e-05,
+          "upstream_inference_prompt_cost": 9.7216e-06,
+          "upstream_inference_completions_cost": 3.528e-06
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 402,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-21T14:45:33+00:00"
+}

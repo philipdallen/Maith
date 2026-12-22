@@ -1,0 +1,238 @@
+[
+ [
+  "a01",
+  "{G : Type*} [Group G] (a b : G)",
+  "(a * b)⁻¹ = b⁻¹ * a⁻¹",
+  [
+   "rfl",
+   "simp",
+   "aesop",
+   "rw [mul_inv_rev]",
+   "exact mul_inv_rev a b"
+  ]
+ ],
+ [
+  "a02",
+  "{M : Type*} [CommMonoid M] (x y : M)",
+  "(x * y) ^ 3 = x ^ 3 * y ^ 3",
+  [
+   "rfl",
+   "simp",
+   "ring",
+   "ac_rfl",
+   "rw [mul_pow]",
+   "exact mul_pow x y 3"
+  ]
+ ],
+ [
+  "a03",
+  "{G : Type*} [CommGroup G] (a b c : G)",
+  "a / b / c = a / (b * c)",
+  [
+   "rfl",
+   "simp",
+   "group",
+   "aesop",
+   "rw [div_div]",
+   "exact div_div a b c"
+  ]
+ ],
+ [
+  "a04",
+  "{M : Type*} [CommMonoid M] (x y z : M)",
+  "x * y * z = z * (y * x)",
+  [
+   "rfl",
+   "simp",
+   "ring",
+   "ac_rfl",
+   "aesop"
+  ]
+ ],
+ [
+  "a05",
+  "{G : Type*} [CommGroup G] (a b : G)",
+  "a * b / b = a",
+  [
+   "rfl",
+   "simp",
+   "group",
+   "aesop",
+   "rw [mul_div_cancel_right]",
+   "exact mul_div_cancel_right a b"
+  ]
+ ],
+ [
+  "a06",
+  "{M : Type*} [CommMonoid M] (x y : M)",
+  "x * y = y * x",
+  [
+   "rfl",
+   "simp [mul_comm]",
+   "ac_rfl",
+   "rw [mul_comm]",
+   "exact mul_comm x y"
+  ]
+ ],
+ [
+  "a07",
+  "{M : Type*} [CommMonoid M] (x : M) (m n : Nat)",
+  "x ^ (m + n) = x ^ m * x ^ n",
+  [
+   "rfl",
+   "simp",
+   "ring",
+   "rw [pow_add]",
+   "exact pow_add x m n"
+  ]
+ ],
+ [
+  "b01",
+  "(n : Nat)",
+  "n + 0 = n",
+  [
+   "rfl",
+   "simp",
+   "omega",
+   "norm_num",
+   "exact Nat.add_zero n"
+  ]
+ ],
+ [
+  "b02",
+  "(n : Nat)",
+  "n * 1 = n",
+  [
+   "rfl",
+   "simp",
+   "omega",
+   "norm_num",
+   "exact Nat.mul_one n"
+  ]
+ ],
+ [
+  "b03",
+  "(n m : Nat)",
+  "n + m = m + n",
+  [
+   "rfl",
+   "simp",
+   "omega",
+   "ac_rfl",
+   "exact Nat.add_comm n m"
+  ]
+ ],
+ [
+  "b04",
+  "(n : Nat)",
+  "2 * n = n + n",
+  [
+   "rfl",
+   "simp",
+   "omega",
+   "ring",
+   "exact two_mul n"
+  ]
+ ],
+ [
+  "b05",
+  "(n m : Nat)",
+  "n + m + 0 = m + n",
+  [
+   "rfl",
+   "simp",
+   "omega",
+   "ac_rfl"
+  ]
+ ],
+ [
+  "b06",
+  "(n m : Nat)",
+  "n + m - m = n",
+  [
+   "rfl",
+   "simp",
+   "omega",
+   "exact Nat.add_sub_cancel n m"
+  ]
+ ],
+ [
+  "b07",
+  "(k : Int)",
+  "-(-k) = k",
+  [
+   "rfl",
+   "simp",
+   "omega",
+   "ring",
+   "exact Int.neg_neg k"
+  ]
+ ],
+ [
+  "c01",
+  "{α : Type*} (A B : Set α) (x : α)",
+  "x ∈ A ∪ B ↔ x ∈ A ∨ x ∈ B",
+  [
+   "rfl",
+   "simp",
+   "aesop",
+   "exact Set.mem_union x A B"
+  ]
+ ],
+ [
+  "c02",
+  "{α : Type*} (A B : Set α)",
+  "A ⊆ A ∪ B",
+  [
+   "rfl",
+   "simp",
+   "aesop",
+   "exact Set.subset_union_left"
+  ]
+ ],
+ [
+  "c03",
+  "{α : Type*} (A B : Set α)",
+  "(A ∩ B)ᶜ = Aᶜ ∪ Bᶜ",
+  [
+   "rfl",
+   "simp",
+   "aesop",
+   "exact Set.compl_inter A B"
+  ]
+ ],
+ [
+  "c04",
+  "{α : Type*} (A : Set α)",
+  "A \\ A = ∅",
+  [
+   "rfl",
+   "simp",
+   "aesop",
+   "exact Set.sdiff_self"
+  ]
+ ],
+ [
+  "c05",
+  "{α β : Type*} (f : α → β) (a b : α) (hf : Function.Injective f) (h : f a = f b)",
+  "a = b",
+  [
+   "rfl",
+   "simp",
+   "aesop",
+   "exact hf h",
+   "assumption"
+  ]
+ ],
+ [
+  "c06",
+  "{α : Type*} (A B C : Set α)",
+  "A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)",
+  [
+   "rfl",
+   "simp",
+   "aesop",
+   "ext x; simp only [Set.mem_inter_iff, Set.mem_union]; tauto"
+  ]
+ ]
+]

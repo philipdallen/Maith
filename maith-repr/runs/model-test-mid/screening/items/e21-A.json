@@ -1,0 +1,203 @@
+{
+  "lemma": "e21",
+  "group": "Sigma",
+  "file": "MaithRepr/ExtraBench/DataListSigma.lean",
+  "statement": "theorem e21_plain {a a'} {l : List (Sigma β)} :\n    (kerase a' l).kerase a = (kerase a l).kerase a' := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/List/Sigma.lean\nnamespace List\nuniverse u u' v v'\nvariable {α : Type u} {α' : Type u'} {β : α → Type v} {β' : α' → Type v'} {l l₁ l₂ : List (Sigma β)}\nvariable [DecidableEq α] [DecidableEq α']\n```\n\nTheorem statement:\n```lean\ntheorem e21_plain {a a'} {l : List (Sigma β)} :\n    (kerase a' l).kerase a = (kerase a l).kerase a' := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "d97a469e05b4f703a697e1d40e7bbdcbc03c94833430d448afed3771a666ed91",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "induction l with\n| nil => rfl\n| cons x xs ih =>\n  simp only [kerase, eraseP_cons]\n  by_cases h : a = x.fst <;> by_cases h' : a' = x.fst <;>\n    simp_all [eq_comm]",
+  "final_proof_chars": 154,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 41,
+      "reply": "```lean\n  induction l with\n  | nil => rfl\n  | cons x xs ih =>\n    simp only [kerase]\n    split <;> split <;> simp_all\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "induction l with\n| nil => rfl\n| cons x xs ih =>\n  simp only [kerase]\n  split <;> split <;> simp_all",
+      "proof_info": {
+        "chars": 95,
+        "lines": 5,
+        "names": 0,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [477/477] Building MaithRepr.ModelTestCheck (1.1s)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nerror: MaithRepr/ModelTestCheck.lean:15:4: Tactic `split` failed: Could not split an `if` or `match` expression in the goal\n\nHint: Use `set_option trace.split.failure true` to display additional diagnostic information\n\ncase cons\nα : Type u\nβ : α → Type v\ninst✝ : DecidableEq α\na a' : α\nx : Sigma β\nxs : List (Sigma β)\nih : kerase a (kerase a' xs) = kerase a' (kerase a xs)\n⊢ eraseP (fun s => decide (a = s.fst)) (eraseP (fun s => decide (a' = s.fst)) (x :: xs)) =\n    eraseP (fun s => decide (a' = s.fst)) (eraseP (fun s => decide (a = s.fst)) (x :: xs))\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 1839,
+        "check_file": "import MaithRepr.ExtraSrc.DataListSigma\n\nuniverse u u' v v'\n\nnamespace List\nsection\nvariable {α : Type u} {α' : Type u'} {β : α → Type v} {β' : α' → Type v'} {l l₁ l₂ : List (Sigma β)}\nvariable [DecidableEq α] [DecidableEq α']\ntheorem e21_plain {a a'} {l : List (Sigma β)} :\n    (kerase a' l).kerase a = (kerase a l).kerase a' := by\n  induction l with\n  | nil => rfl\n  | cons x xs ih =>\n    simp only [kerase]\n    split <;> split <;> simp_all\n\nend\nend List\n\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:15:4: Tactic `split` failed: Could not split an `if` or `match` expression in the goal\n\nHint: Use `set_option trace.split.failure true` to display additional diagnostic information\n\ncase cons\nα : Type u\nβ : α → Type v\ninst✝ : DecidableEq α\na a' : α\nx : Sigma β\nxs : List (Sigma β)\nih : kerase a (kerase a' xs) = kerase a' (kerase a xs)\n⊢ eraseP (fun s => decide (a = s.fst)) (eraseP (fun s => decide (a' = s.fst)) (x :: xs)) =\n    eraseP (fun s => decide (a' = s.fst)) (eraseP (fun s => decide (a = s.fst)) (x :: xs))\n\nerror: build failed"
+    },
+    {
+      "phase": "repair",
+      "call_index": 42,
+      "reply": "```lean\n  induction l with\n  | nil => rfl\n  | cons x xs ih =>\n    simp only [kerase, eraseP_cons]\n    by_cases h : a = x.fst <;> by_cases h' : a' = x.fst <;>\n      simp_all [eq_comm]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "induction l with\n| nil => rfl\n| cons x xs ih =>\n  simp only [kerase, eraseP_cons]\n  by_cases h : a = x.fst <;> by_cases h' : a' = x.fst <;>\n    simp_all [eq_comm]",
+      "proof_info": {
+        "chars": 154,
+        "lines": 6,
+        "names": 6,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [477/477] Building MaithRepr.ModelTestCheck (1.2s)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nerror: MaithRepr/ModelTestCheck.lean:13:17: unsolved goals\ncase neg\nα : Type u\nβ : α → Type v\ninst✝ : DecidableEq α\na a' : α\nx : Sigma β\nxs : List (Sigma β)\nih : kerase a (kerase a' xs) = kerase a' (kerase a xs)\nh : ¬a = x.fst\nh' : ¬a' = x.fst\n⊢ eraseP (fun s => decide (a = s.fst)) (eraseP (fun s => decide (a' = s.fst)) xs) =\n    eraseP (fun s => decide (a' = s.fst)) (eraseP (fun s => decide (a = s.fst)) xs)\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 1943,
+        "check_file": "import MaithRepr.ExtraSrc.DataListSigma\n\nuniverse u u' v v'\n\nnamespace List\nsection\nvariable {α : Type u} {α' : Type u'} {β : α → Type v} {β' : α' → Type v'} {l l₁ l₂ : List (Sigma β)}\nvariable [DecidableEq α] [DecidableEq α']\ntheorem e21_plain {a a'} {l : List (Sigma β)} :\n    (kerase a' l).kerase a = (kerase a l).kerase a' := by\n  induction l with\n  | nil => rfl\n  | cons x xs ih =>\n    simp only [kerase, eraseP_cons]\n    by_cases h : a = x.fst <;> by_cases h' : a' = x.fst <;>\n      simp_all [eq_comm]\n\nend\nend List\n\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:13:17: unsolved goals\ncase neg\nα : Type u\nβ : α → Type v\ninst✝ : DecidableEq α\na a' : α\nx : Sigma β\nxs : List (Sigma β)\nih : kerase a (kerase a' xs) = kerase a' (kerase a xs)\nh : ¬a = x.fst\nh' : ¬a' = x.fst\n⊢ eraseP (fun s => decide (a = s.fst)) (eraseP (fun s => decide (a' = s.fst)) xs) =\n    eraseP (fun s => decide (a' = s.fst)) (eraseP (fun s => decide (a = s.fst)) xs)\n\nerror: build failed"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 41,
+      "lemma": "e21",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T02:26:00+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/List/Sigma.lean\nnamespace List\nuniverse u u' v v'\nvariable {α : Type u} {α' : Type u'} {β : α → Type v} {β' : α' → Type v'} {l l₁ l₂ : List (Sigma β)}\nvariable [DecidableEq α] [DecidableEq α']\n```\n\nTheorem statement:\n```lean\ntheorem e21_plain {a a'} {l : List (Sigma β)} :\n    (kerase a' l).kerase a = (kerase a l).kerase a' := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  induction l with\n  | nil => rfl\n  | cons x xs ih =>\n    simp only [kerase]\n    split <;> split <;> simp_all\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 492,
+        "total_tokens": 535,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 6.0858e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 6.0858e-05,
+          "upstream_inference_prompt_cost": 4.8216e-05,
+          "upstream_inference_completions_cost": 1.2642e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 495,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 42,
+      "lemma": "e21",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T02:26:02+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/List/Sigma.lean\nnamespace List\nuniverse u u' v v'\nvariable {α : Type u} {α' : Type u'} {β : α → Type v} {β' : α' → Type v'} {l l₁ l₂ : List (Sigma β)}\nvariable [DecidableEq α] [DecidableEq α']\n```\n\nTheorem statement:\n```lean\ntheorem e21_plain {a a'} {l : List (Sigma β)} :\n    (kerase a' l).kerase a = (kerase a l).kerase a' := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  induction l with\n  | nil => rfl\n  | cons x xs ih =>\n    simp only [kerase]\n    split <;> split <;> simp_all\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\nerror: MaithRepr/ModelTestCheck.lean:15:4: Tactic `split` failed: Could not split an `if` or `match` expression in the goal\n\nHint: Use `set_option trace.split.failure true` to display additional diagnostic information\n\ncase cons\nα : Type u\nβ : α → Type v\ninst✝ : DecidableEq α\na a' : α\nx : Sigma β\nxs : List (Sigma β)\nih : kerase a (kerase a' xs) = kerase a' (kerase a xs)\n⊢ eraseP (fun s => decide (a = s.fst)) (eraseP (fun s => decide (a' = s.fst)) (x :: xs)) =\n    eraseP (fun s => decide (a' = s.fst)) (eraseP (fun s => decide (a = s.fst)) (x :: xs))\n\nerror: build failed\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  induction l with\n  | nil => rfl\n  | cons x xs ih =>\n    simp only [kerase, eraseP_cons]\n    by_cases h : a = x.fst <;> by_cases h' : a' = x.fst <;>\n      simp_all [eq_comm]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 73,
+        "prompt_tokens": 800,
+        "total_tokens": 873,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 512,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 5.119128e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 5.119128e-05,
+          "upstream_inference_prompt_cost": 2.972928e-05,
+          "upstream_inference_completions_cost": 2.1462e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 751,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T02:26:04+00:00"
+}

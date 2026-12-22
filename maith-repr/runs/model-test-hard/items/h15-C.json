@@ -1,0 +1,203 @@
+{
+  "lemma": "h15",
+  "group": "Group",
+  "file": "MaithRepr/HardBench/Group.lean",
+  "statement": "theorem h15_plain {ι : Sort*} {a : ι → Subgroup G}\n    (norm : ∀ i : ι, (a i).Normal) : (iInf a).Normal := by",
+  "condition": "C",
+  "condition_name": "representation layer",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Algebra/Group/Subgroup/Basic.lean\nopen Subgroup\nopen Group\nopen Function\nopen MonoidHom\nvariable {G : Type*} [Group G]\n```\n\nTheorem statement:\n```lean\ntheorem h15_plain {ι : Sort*} {a : ι → Subgroup G}\n    (norm : ∀ i : ι, (a i).Normal) : (iInf a).Normal := by\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "c4cbccb66d58ab7e8afe881e7f4501035b1064a9b29a8310ebb3fed76b95ea1a",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "rw [Subgroup.normal_def]\nintro x hx\nsimp only [Subgroup.mem_iInf] at hx ⊢\nintro i\nexact (norm i).conj_mem x (hx i)",
+  "final_proof_chars": 114,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 89,
+      "reply": "```lean\nrw [Subgroup.normal_def] at *\nintro x hx\nsimp only [Subgroup.mem_iInf] at hx ⊢\nintro i\nexact (norm i).conj_mem x (hx i)\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [Subgroup.normal_def] at *\nintro x hx\nsimp only [Subgroup.mem_iInf] at hx ⊢\nintro i\nexact (norm i).conj_mem x (hx i)",
+      "proof_info": {
+        "chars": 119,
+        "lines": 5,
+        "names": 3,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [612/612] Building MaithRepr.ModelTestCheck (1.4s)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nwarning: MaithRepr/ModelTestCheck.lean:13:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:17:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:22:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:26:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:31:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:35:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:40:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:44:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:49:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:53:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:59:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:64:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:69:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:74:8: declaration uses `sorry`\nerror: MaithRepr/ModelTestCheck.lean:81:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern in the current goal\n\nG : Type u_21\ninst✝ : Group G\nι : Sort u_22\na : ι → Subgroup G\nnorm : ∀ (i : ι), (a i).Normal\n⊢ (iInf a).Normal\nwarning: MaithRepr/ModelTestCheck.lean:88:8: declaration uses `sorry`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 2368,
+        "check_file": "import MaithRepr.HardSrc.SubgroupBasic\n\nnamespace HardBench.GroupBench\n\nopen Subgroup\nopen Group\nopen Function\nopen MonoidHom\n\n-- Statements only. Proof bodies are replaced by the checker during runs.\n\nvariable {G : Type*} [Group G]\ntheorem h01_plain (s : Set G) : normalizer s ≤ normalizer (closure s) := by\n  sorry\n\nvariable {G : Type*} [Group G] {H : Subgroup G} {s : Set G}\ntheorem h02_plain {s : Set G} :\n    H ≤ normalizer s ↔ ∀ h ∈ H, ∀ g ∈ s, h * g * h⁻¹ ∈ s := by\n  sorry\n\nvariable {G : Type*} [Group G] {H K : Subgroup G}\ntheorem h03_plain : H ≤ normalizer K ↔ ∀ h ∈ H, ∀ k ∈ K, h * k * h⁻¹ ∈ K := by\n  sorry\n\nvariable {G : Type*} [Group G] {H : Subgroup G}\ntheorem h04_plain {s : Set G} :\n    H ≤ normalizer (closure s) ↔ ∀ h ∈ H, ∀ g ∈ s, h * g * h⁻¹ ∈ closure s := by\n  sorry\n\nvariable {G N : Type*} [Group G] [Group N] {H : Subgroup G}\ntheorem h05_plain (f : G →* N) : (normalizer H).map f ≤ normalizer (H.map f) := by\n  sorry\n\nvariable {G N : Type*} [Group G] [Group N] {H : Subgroup G}\ntheorem h06_plain {f : N →* G} (h : H ≤ f.range) :\n    (normalizer H).comap f = normalizer (H.comap f) := by\n  sorry\n\nvariable {G : Type*} [Group G] {s : Set G}\ntheorem h07_plain {x : G} : x ∈ conjugatesOfSet s ↔ ∃ a ∈ s, IsConj a x := by\n  sorry\n\nvariable {G : Type*} [Group G]\ntheorem h08_plain {N : Subgroup G} [tn : N.Normal] {a : G} (h : a ∈ N) :\n    conjugatesOf a ⊆ N := by\n  sorry\n\nvariable {G : Type*} [Group G] {s : Set G}\ntheorem h09_plain {N : Subgroup G} [N.Normal] (h : s ⊆ N) : normalClosure s ≤ N := by\n  sorry\n\nvariable {G N : Type*} [Group G] [Group N]\ntheorem h10_plain (H : Subgroup G) (f : G ≃* N) :\n    (normalizer H).map f.toMonoidHom = normalizer (H.map f.toMonoidHom) := by\n  sorry\n\nvariable {G₁ G₂ G₃ : Type*} [Group G₁] [Group G₂] [Group G₃]\nvariable (f : G₁ →* G₂) (f_inv : G₂ → G₁)\ntheorem h11_plain (hf : Function.RightInverse f_inv f) (g : G₁ →* G₃)\n    (hg : f.ker ≤ g.ker) (x : G₁) : (f.liftOfRightInverseAux f_inv hf g hg) (f x) = g x := by\n  sorry\n\nvariable {G N : Type*} [Group G] [Group N]\ntheorem h12_plain (s : Set G) (f : G →* N) (hf : Surjective f) :\n    (normalClosure s).map f = normalClosure (f '' s) := by\n  sorry\n\nvariable {G : Type*} [Group G]\ntheorem h13_plain (A B' B : Subgroup G)\n    [hN : (B'.subgroupOf B).Normal] : ((A ⊓ B').subgroupOf (A ⊓ B)).Normal := by\n  sorry\n\nvariable {G : Type*} [Group G]\ntheorem h14_plain {A' A : Subgroup G} (B : Subgroup G)\n    [hN : (A'.subgroupOf A).Normal] : ((A' ⊓ B).subgroupOf (A ⊓ B)).Normal := by\n  sorry\n\nvariable {G : Type*} [Group G]\ntheorem h15_plain {ι : Sort*} {a : ι → Subgroup G}\n    (norm : ∀ i : ι, (a i).Normal) : (iInf a).Normal := by\n  rw [Subgroup.normal_def] at *\n  intro x hx\n  simp only [Subgroup.mem_iInf] at hx ⊢\n  intro i\n  exact (norm i).conj_mem x (hx i)\n\nvariable {G : Type*} [Group G]\ntheorem h16_plain (H₁ H₂ : Subgroup G) (hH₁ : H₁.Normal) (hH₂ : H₂.Normal)\n    (hdis : Disjoint H₁ H₂) (x y : G) (hx : x ∈ H₁) (hy : y ∈ H₂) : Commute x y := by\n  sorry\n\nend HardBench.GroupBench\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:81:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern in the current goal\n\nG : Type u_21\ninst✝ : Group G\nι : Sort u_22\na : ι → Subgroup G\nnorm : ∀ (i : ι), (a i).Normal\n⊢ (iInf a).Normal\n\nerror: build failed"
+    },
+    {
+      "phase": "repair",
+      "call_index": 90,
+      "reply": "```lean\nrw [Subgroup.normal_def]\nintro x hx\nsimp only [Subgroup.mem_iInf] at hx ⊢\nintro i\nexact (norm i).conj_mem x (hx i)\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [Subgroup.normal_def]\nintro x hx\nsimp only [Subgroup.mem_iInf] at hx ⊢\nintro i\nexact (norm i).conj_mem x (hx i)",
+      "proof_info": {
+        "chars": 114,
+        "lines": 5,
+        "names": 3,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [612/612] Building MaithRepr.ModelTestCheck (1.4s)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nwarning: MaithRepr/ModelTestCheck.lean:13:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:17:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:22:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:26:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:31:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:35:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:40:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:44:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:49:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:53:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:59:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:64:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:69:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:74:8: declaration uses `sorry`\nerror: MaithRepr/ModelTestCheck.lean:81:6: Unknown constant `Subgroup.normal_def`\nerror: MaithRepr/ModelTestCheck.lean:80:56: unsolved goals\nG : Type u_21\ninst✝ : Group G\nι : Sort u_22\na : ι → Subgroup G\nnorm : ∀ (i : ι), (a i).Normal\n⊢ (iInf a).Normal\nwarning: MaithRepr/ModelTestCheck.lean:88:8: declaration uses `sorry`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 2361,
+        "check_file": "import MaithRepr.HardSrc.SubgroupBasic\n\nnamespace HardBench.GroupBench\n\nopen Subgroup\nopen Group\nopen Function\nopen MonoidHom\n\n-- Statements only. Proof bodies are replaced by the checker during runs.\n\nvariable {G : Type*} [Group G]\ntheorem h01_plain (s : Set G) : normalizer s ≤ normalizer (closure s) := by\n  sorry\n\nvariable {G : Type*} [Group G] {H : Subgroup G} {s : Set G}\ntheorem h02_plain {s : Set G} :\n    H ≤ normalizer s ↔ ∀ h ∈ H, ∀ g ∈ s, h * g * h⁻¹ ∈ s := by\n  sorry\n\nvariable {G : Type*} [Group G] {H K : Subgroup G}\ntheorem h03_plain : H ≤ normalizer K ↔ ∀ h ∈ H, ∀ k ∈ K, h * k * h⁻¹ ∈ K := by\n  sorry\n\nvariable {G : Type*} [Group G] {H : Subgroup G}\ntheorem h04_plain {s : Set G} :\n    H ≤ normalizer (closure s) ↔ ∀ h ∈ H, ∀ g ∈ s, h * g * h⁻¹ ∈ closure s := by\n  sorry\n\nvariable {G N : Type*} [Group G] [Group N] {H : Subgroup G}\ntheorem h05_plain (f : G →* N) : (normalizer H).map f ≤ normalizer (H.map f) := by\n  sorry\n\nvariable {G N : Type*} [Group G] [Group N] {H : Subgroup G}\ntheorem h06_plain {f : N →* G} (h : H ≤ f.range) :\n    (normalizer H).comap f = normalizer (H.comap f) := by\n  sorry\n\nvariable {G : Type*} [Group G] {s : Set G}\ntheorem h07_plain {x : G} : x ∈ conjugatesOfSet s ↔ ∃ a ∈ s, IsConj a x := by\n  sorry\n\nvariable {G : Type*} [Group G]\ntheorem h08_plain {N : Subgroup G} [tn : N.Normal] {a : G} (h : a ∈ N) :\n    conjugatesOf a ⊆ N := by\n  sorry\n\nvariable {G : Type*} [Group G] {s : Set G}\ntheorem h09_plain {N : Subgroup G} [N.Normal] (h : s ⊆ N) : normalClosure s ≤ N := by\n  sorry\n\nvariable {G N : Type*} [Group G] [Group N]\ntheorem h10_plain (H : Subgroup G) (f : G ≃* N) :\n    (normalizer H).map f.toMonoidHom = normalizer (H.map f.toMonoidHom) := by\n  sorry\n\nvariable {G₁ G₂ G₃ : Type*} [Group G₁] [Group G₂] [Group G₃]\nvariable (f : G₁ →* G₂) (f_inv : G₂ → G₁)\ntheorem h11_plain (hf : Function.RightInverse f_inv f) (g : G₁ →* G₃)\n    (hg : f.ker ≤ g.ker) (x : G₁) : (f.liftOfRightInverseAux f_inv hf g hg) (f x) = g x := by\n  sorry\n\nvariable {G N : Type*} [Group G] [Group N]\ntheorem h12_plain (s : Set G) (f : G →* N) (hf : Surjective f) :\n    (normalClosure s).map f = normalClosure (f '' s) := by\n  sorry\n\nvariable {G : Type*} [Group G]\ntheorem h13_plain (A B' B : Subgroup G)\n    [hN : (B'.subgroupOf B).Normal] : ((A ⊓ B').subgroupOf (A ⊓ B)).Normal := by\n  sorry\n\nvariable {G : Type*} [Group G]\ntheorem h14_plain {A' A : Subgroup G} (B : Subgroup G)\n    [hN : (A'.subgroupOf A).Normal] : ((A' ⊓ B).subgroupOf (A ⊓ B)).Normal := by\n  sorry\n\nvariable {G : Type*} [Group G]\ntheorem h15_plain {ι : Sort*} {a : ι → Subgroup G}\n    (norm : ∀ i : ι, (a i).Normal) : (iInf a).Normal := by\n  rw [Subgroup.normal_def]\n  intro x hx\n  simp only [Subgroup.mem_iInf] at hx ⊢\n  intro i\n  exact (norm i).conj_mem x (hx i)\n\nvariable {G : Type*} [Group G]\ntheorem h16_plain (H₁ H₂ : Subgroup G) (hH₁ : H₁.Normal) (hH₂ : H₂.Normal)\n    (hdis : Disjoint H₁ H₂) (x y : G) (hx : x ∈ H₁) (hy : y ∈ H₂) : Commute x y := by\n  sorry\n\nend HardBench.GroupBench\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:81:6: Unknown constant `Subgroup.normal_def`\n\nerror: MaithRepr/ModelTestCheck.lean:80:56: unsolved goals\nG : Type u_21\ninst✝ : Group G\nι : Sort u_22\na : ι → Subgroup G\nnorm : ∀ (i : ι), (a i).Normal\n⊢ (iInf a).Normal\n\nerror: build failed"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 89,
+      "lemma": "h15",
+      "condition": "C",
+      "phase": "initial",
+      "started_at": "2026-12-21T15:27:28+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Algebra/Group/Subgroup/Basic.lean\nopen Subgroup\nopen Group\nopen Function\nopen MonoidHom\nvariable {G : Type*} [Group G]\n```\n\nTheorem statement:\n```lean\ntheorem h15_plain {ι : Sort*} {a : ι → Subgroup G}\n    (norm : ∀ i : ι, (a i).Normal) : (iInf a).Normal := by\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nrw [Subgroup.normal_def] at *\nintro x hx\nsimp only [Subgroup.mem_iInf] at hx ⊢\nintro i\nexact (norm i).conj_mem x (hx i)\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 754,
+        "total_tokens": 808,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 8.9768e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 8.9768e-05,
+          "upstream_inference_prompt_cost": 7.3892e-05,
+          "upstream_inference_completions_cost": 1.5876e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 719,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 90,
+      "lemma": "h15",
+      "condition": "C",
+      "phase": "repair",
+      "started_at": "2026-12-21T15:27:30+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Algebra/Group/Subgroup/Basic.lean\nopen Subgroup\nopen Group\nopen Function\nopen MonoidHom\nvariable {G : Type*} [Group G]\n```\n\nTheorem statement:\n```lean\ntheorem h15_plain {ι : Sort*} {a : ι → Subgroup G}\n    (norm : ∀ i : ι, (a i).Normal) : (iInf a).Normal := by\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\nrw [Subgroup.normal_def] at *\nintro x hx\nsimp only [Subgroup.mem_iInf] at hx ⊢\nintro i\nexact (norm i).conj_mem x (hx i)\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\nerror: MaithRepr/ModelTestCheck.lean:81:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern in the current goal\n\nG : Type u_21\ninst✝ : Group G\nι : Sort u_22\na : ι → Subgroup G\nnorm : ∀ (i : ι), (a i).Normal\n⊢ (iInf a).Normal\n\nerror: build failed\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nrw [Subgroup.normal_def]\nintro x hx\nsimp only [Subgroup.mem_iInf] at hx ⊢\nintro i\nexact (norm i).conj_mem x (hx i)\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 966,
+        "total_tokens": 1018,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 768,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 3.694992e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 3.694992e-05,
+          "upstream_inference_prompt_cost": 2.166192e-05,
+          "upstream_inference_completions_cost": 1.5288e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 588,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-21T15:27:33+00:00"
+}

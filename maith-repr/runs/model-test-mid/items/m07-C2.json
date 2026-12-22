@@ -1,0 +1,203 @@
+{
+  "lemma": "m07",
+  "group": "Div",
+  "file": "MaithRepr/MidFinalBench/AlgebraPolynomialDiv.lean",
+  "statement": "theorem m07_plain [Ring S] (f : R →+* S) (hq : Monic q) :\n    (p /ₘ q).map f = p.map f /ₘ q.map f ∧ (p %ₘ q).map f = p.map f %ₘ q.map f := by",
+  "condition": "C2",
+  "condition_name": "representation layer + one-line cheat sheet",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\nnamespace Polynomial\nopen Polynomial\nopen Finset\nuniverse u v w z\nvariable {R : Type u} {S : Type v} {T : Type w} {A : Type z} {a b : R} {n : ℕ}\nvariable [Ring R] {p q : R[X]}\n```\n\nTheorem statement:\n```lean\ntheorem m07_plain [Ring S] (f : R →+* S) (hq : Monic q) :\n    (p /ₘ q).map f = p.map f /ₘ q.map f ∧ (p %ₘ q).map f = p.map f %ₘ q.map f := by\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nOne-line cheat sheet (five MaithRepr constructs): `steps [h1, ← h2, h3]` (rewrite chain), `calc_block | h1 | h2` (vertical rewrite chain), `close_from [h1, h2, lemma]` (close from named facts), `unfold_norm [d1, d2]` (unfold and simplify), `finish [h1, h2]` (try a fixed battery of closers).\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "2066313df88ce9c83445e998cabce365c344d803218501b9f67c3bc607c9958e",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "constructor\n· rw [div_eq_iff_mul_eq hq.ne_zero, div_eq_iff_mul_eq (hq.map f).ne_zero, mul_assoc, map_mul, map_mul, mul_assoc]\n  congr 1\n  rw [mul_comm, ← map_mul, mul_comm, mod_add_div]\n· rw [mod_eq_iff hq, mod_eq_iff (hq.map f), map_sub, map_mul, map_mul, mul_assoc, mul_comm (q.map f), ← mul_assoc, ← map_mul, mul_comm, mod_add_div, map_add, map_mul, mul_comm]",
+  "final_proof_chars": 358,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 7,
+      "reply": "```lean\nconstructor\n· rw [div_eq_iff_mul_eq hq, div_eq_iff_mul_eq (hq.map f), mul_assoc, map_mul, map_mul, mul_assoc]\n  congr 1\n  rw [mul_comm, ← map_mul, mul_comm, mod_add_div]\n· rw [mod_eq_iff hq, mod_eq_iff (hq.map f), map_sub, map_mul, map_mul, mul_assoc, mul_comm (q.map f), ← mul_assoc, ← map_mul, mul_comm, mod_add_div, map_add, map_mul, mul_comm]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "constructor\n· rw [div_eq_iff_mul_eq hq, div_eq_iff_mul_eq (hq.map f), mul_assoc, map_mul, map_mul, mul_assoc]\n  congr 1\n  rw [mul_comm, ← map_mul, mul_comm, mod_add_div]\n· rw [mod_eq_iff hq, mod_eq_iff (hq.map f), map_sub, map_mul, map_mul, mul_assoc, mul_comm (q.map f), ← mul_assoc, ← map_mul, mul_comm, mod_add_div, map_add, map_mul, mul_comm]",
+      "proof_info": {
+        "chars": 342,
+        "lines": 5,
+        "names": 27,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:14:26: error: Application type mismatch: The argument\n  hq\nhas type\n  q.Monic\nbut is expected to have type\n  ?m.49 ≠ 0\nin the application\n  div_eq_iff_mul_eq hq\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:17:8: error(lean.unknownIdentifier): Unknown identifier `mod_eq_iff`\n",
+        "build_ms": 4534,
+        "check_file": "import MaithRepr.MidFinalSrc.AlgebraPolynomialDiv\n\nuniverse u v w z\n\nnamespace Polynomial\nsection\nopen Polynomial\nopen Finset\nvariable {R : Type u} {S : Type v} {T : Type w} {A : Type z} {a b : R} {n : ℕ}\nvariable [Ring R] {p q : R[X]}\ntheorem m07_plain [Ring S] (f : R →+* S) (hq : Monic q) :\n    (p /ₘ q).map f = p.map f /ₘ q.map f ∧ (p %ₘ q).map f = p.map f %ₘ q.map f := by\n  constructor\n  · rw [div_eq_iff_mul_eq hq, div_eq_iff_mul_eq (hq.map f), mul_assoc, map_mul, map_mul, mul_assoc]\n    congr 1\n    rw [mul_comm, ← map_mul, mul_comm, mod_add_div]\n  · rw [mod_eq_iff hq, mod_eq_iff (hq.map f), map_sub, map_mul, map_mul, mul_assoc, mul_comm (q.map f), ← mul_assoc, ← map_mul, mul_comm, mod_add_div, map_add, map_mul, mul_comm]\n\nend\nend Polynomial\n\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:14:26: error: Application type mismatch: The argument\n  hq\nhas type\n  q.Monic\nbut is expected to have type\n  ?m.49 ≠ 0\nin the application\n  div_eq_iff_mul_eq hq\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:17:8: error(lean.unknownIdentifier): Unknown identifier `mod_eq_iff`"
+    },
+    {
+      "phase": "repair",
+      "call_index": 8,
+      "reply": "```lean\nconstructor\n· rw [div_eq_iff_mul_eq hq.ne_zero, div_eq_iff_mul_eq (hq.map f).ne_zero, mul_assoc, map_mul, map_mul, mul_assoc]\n  congr 1\n  rw [mul_comm, ← map_mul, mul_comm, mod_add_div]\n· rw [mod_eq_iff hq, mod_eq_iff (hq.map f), map_sub, map_mul, map_mul, mul_assoc, mul_comm (q.map f), ← mul_assoc, ← map_mul, mul_comm, mod_add_div, map_add, map_mul, mul_comm]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "constructor\n· rw [div_eq_iff_mul_eq hq.ne_zero, div_eq_iff_mul_eq (hq.map f).ne_zero, mul_assoc, map_mul, map_mul, mul_assoc]\n  congr 1\n  rw [mul_comm, ← map_mul, mul_comm, mod_add_div]\n· rw [mod_eq_iff hq, mod_eq_iff (hq.map f), map_sub, map_mul, map_mul, mul_assoc, mul_comm (q.map f), ← mul_assoc, ← map_mul, mul_comm, mod_add_div, map_add, map_mul, mul_comm]",
+      "proof_info": {
+        "chars": 358,
+        "lines": 5,
+        "names": 29,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:14:26: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Nontrivial R\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:17:8: error(lean.unknownIdentifier): Unknown identifier `mod_eq_iff`\n",
+        "build_ms": 5168,
+        "check_file": "import MaithRepr.MidFinalSrc.AlgebraPolynomialDiv\n\nuniverse u v w z\n\nnamespace Polynomial\nsection\nopen Polynomial\nopen Finset\nvariable {R : Type u} {S : Type v} {T : Type w} {A : Type z} {a b : R} {n : ℕ}\nvariable [Ring R] {p q : R[X]}\ntheorem m07_plain [Ring S] (f : R →+* S) (hq : Monic q) :\n    (p /ₘ q).map f = p.map f /ₘ q.map f ∧ (p %ₘ q).map f = p.map f %ₘ q.map f := by\n  constructor\n  · rw [div_eq_iff_mul_eq hq.ne_zero, div_eq_iff_mul_eq (hq.map f).ne_zero, mul_assoc, map_mul, map_mul, mul_assoc]\n    congr 1\n    rw [mul_comm, ← map_mul, mul_comm, mod_add_div]\n  · rw [mod_eq_iff hq, mod_eq_iff (hq.map f), map_sub, map_mul, map_mul, mul_assoc, mul_comm (q.map f), ← mul_assoc, ← map_mul, mul_comm, mod_add_div, map_add, map_mul, mul_comm]\n\nend\nend Polynomial\n\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:14:26: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Nontrivial R\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:17:8: error(lean.unknownIdentifier): Unknown identifier `mod_eq_iff`"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 7,
+      "lemma": "m07",
+      "condition": "C2",
+      "phase": "initial",
+      "started_at": "2026-12-22T03:18:42+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\nnamespace Polynomial\nopen Polynomial\nopen Finset\nuniverse u v w z\nvariable {R : Type u} {S : Type v} {T : Type w} {A : Type z} {a b : R} {n : ℕ}\nvariable [Ring R] {p q : R[X]}\n```\n\nTheorem statement:\n```lean\ntheorem m07_plain [Ring S] (f : R →+* S) (hq : Monic q) :\n    (p /ₘ q).map f = p.map f /ₘ q.map f ∧ (p %ₘ q).map f = p.map f %ₘ q.map f := by\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nOne-line cheat sheet (five MaithRepr constructs): `steps [h1, ← h2, h3]` (rewrite chain), `calc_block | h1 | h2` (vertical rewrite chain), `close_from [h1, h2, lemma]` (close from named facts), `unfold_norm [d1, d2]` (unfold and simplify), `finish [h1, h2]` (try a fixed battery of closers).\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· rw [div_eq_iff_mul_eq hq, div_eq_iff_mul_eq (hq.map f), mul_assoc, map_mul, map_mul, mul_assoc]\n  congr 1\n  rw [mul_comm, ← map_mul, mul_comm, mod_add_div]\n· rw [mod_eq_iff hq, mod_eq_iff (hq.map f), map_sub, map_mul, map_mul, mul_assoc, mul_comm (q.map f), ← mul_assoc, ← map_mul, mul_comm, mod_add_div, map_add, map_mul, mul_comm]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 150,
+        "prompt_tokens": 909,
+        "total_tokens": 1059,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 384,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 9.667896e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 9.667896e-05,
+          "upstream_inference_prompt_cost": 5.257896e-05,
+          "upstream_inference_completions_cost": 4.41e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1326,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 8,
+      "lemma": "m07",
+      "condition": "C2",
+      "phase": "repair",
+      "started_at": "2026-12-22T03:18:48+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\nnamespace Polynomial\nopen Polynomial\nopen Finset\nuniverse u v w z\nvariable {R : Type u} {S : Type v} {T : Type w} {A : Type z} {a b : R} {n : ℕ}\nvariable [Ring R] {p q : R[X]}\n```\n\nTheorem statement:\n```lean\ntheorem m07_plain [Ring S] (f : R →+* S) (hq : Monic q) :\n    (p /ₘ q).map f = p.map f /ₘ q.map f ∧ (p %ₘ q).map f = p.map f %ₘ q.map f := by\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nOne-line cheat sheet (five MaithRepr constructs): `steps [h1, ← h2, h3]` (rewrite chain), `calc_block | h1 | h2` (vertical rewrite chain), `close_from [h1, h2, lemma]` (close from named facts), `unfold_norm [d1, d2]` (unfold and simplify), `finish [h1, h2]` (try a fixed battery of closers).\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\nconstructor\n· rw [div_eq_iff_mul_eq hq, div_eq_iff_mul_eq (hq.map f), mul_assoc, map_mul, map_mul, mul_assoc]\n  congr 1\n  rw [mul_comm, ← map_mul, mul_comm, mod_add_div]\n· rw [mod_eq_iff hq, mod_eq_iff (hq.map f), map_sub, map_mul, map_mul, mul_assoc, mul_comm (q.map f), ← mul_assoc, ← map_mul, mul_comm, mod_add_div, map_add, map_mul, mul_comm]\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:14:26: error: Application type mismatch: The argument\n  hq\nhas type\n  q.Monic\nbut is expected to have type\n  ?m.49 ≠ 0\nin the application\n  div_eq_iff_mul_eq hq\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:17:8: error(lean.unknownIdentifier): Unknown identifier `mod_eq_iff`\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· rw [div_eq_iff_mul_eq hq.ne_zero, div_eq_iff_mul_eq (hq.map f).ne_zero, mul_assoc, map_mul, map_mul, mul_assoc]\n  congr 1\n  rw [mul_comm, ← map_mul, mul_comm, mod_add_div]\n· rw [mod_eq_iff hq, mod_eq_iff (hq.map f), map_sub, map_mul, map_mul, mul_assoc, mul_comm (q.map f), ← mul_assoc, ← map_mul, mul_comm, mod_add_div, map_add, map_mul, mul_comm]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 155,
+        "prompt_tokens": 1245,
+        "total_tokens": 1400,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 1024,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 7.023856e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.023856e-05,
+          "upstream_inference_prompt_cost": 2.466856e-05,
+          "upstream_inference_completions_cost": 4.557e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 879,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T03:18:53+00:00"
+}

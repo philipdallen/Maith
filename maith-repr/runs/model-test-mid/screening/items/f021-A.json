@@ -1,0 +1,203 @@
+{
+  "lemma": "f021",
+  "group": "Divisibility",
+  "file": "MaithRepr/FastBench/AlgebraGroupWithZeroDivisibility.lean",
+  "statement": "theorem f021_plain (ha₀ : a ≠ 0) (ha : ¬IsUnit a) : a ^ n ∣ a ^ m ↔ n ≤ m := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Algebra/GroupWithZero/Divisibility.lean\nvariable {α : Type*}\nvariable [CommMonoidWithZero α] [IsCancelMulZero α] {a b : α} {m n : ℕ}\n```\n\nTheorem statement:\n```lean\ntheorem f021_plain (ha₀ : a ≠ 0) (ha : ¬IsUnit a) : a ^ n ∣ a ^ m ↔ n ≤ m := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "c982511c6c9eeaf9fb3486abd951d2b9b0b18ebd26fb009439125c6ce636394a",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "rw [← pow_add, ← hn]\n        _ = a ^ m := hc\n    exact mul_left_cancel₀ ha0 h'\n  have hunit : IsUnit (a ^ (n - m)) := IsUnit.of_mul_eq_one c hcancel\n  exact ha (isUnit_of_pow hunit hpos)\n· intro hnm\n  exact pow_dvd_pow a hnm",
+  "final_proof_chars": 206,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1,
+      "reply": "```lean\nconstructor\n· intro h\n  by_contra hnm\n  have hmn : m < n := Nat.lt_of_not_le hnm\n  have hdvd : a ^ n ∣ a ^ m := h\n  obtain ⟨c, hc⟩ := hdvd\n  have hpos : 0 < n - m := Nat.sub_pos_of_lt hmn\n  have hn : n = m + (n - m) := (Nat.add_sub_of_le (le_of_lt hmn)).symm\n  rw [hn, pow_add] at hc\n  have ha0 : a ^ m ≠ 0 := pow_ne_zero m ha₀\n  have hcancel : a ^ (n - m) * c = 1 := by\n    have := hc\n    rw [mul_comm (a ^ m) (a ^ (n - m))] at this\n    exact mul_left_cancel₀ ha0 (by simpa [mul_assoc, mul_comm, mul_left_comm] using this)\n  have hunit : IsUnit (a ^ (n - m)) := IsUnit.of_mul_eq_one c hcancel\n  exact ha (isUnit_of_pow hunit hpos)\n· intro hnm\n  exact pow_dvd_pow a hnm\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "have := hc\n    rw [mul_comm (a ^ m) (a ^ (n - m))] at this\n    exact mul_left_cancel₀ ha0 (by simpa [mul_assoc, mul_comm, mul_left_comm] using this)\n  have hunit : IsUnit (a ^ (n - m)) := IsUnit.of_mul_eq_one c hcancel\n  exact ha (isUnit_of_pow hunit hpos)\n· intro hnm\n  exact pow_dvd_pow a hnm",
+      "proof_info": {
+        "chars": 280,
+        "lines": 7,
+        "names": 8,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "BatchScreen.lean:613:77: error: unsolved goals\nBatchScreen.lean:615:42: error: unexpected token 'at'; expected command",
+        "build_ms": 0,
+        "check_file": null
+      },
+      "success": false,
+      "checker_error": "BatchScreen.lean:613:77: error: unsolved goals\nBatchScreen.lean:615:42: error: unexpected token 'at'; expected command"
+    },
+    {
+      "phase": "repair",
+      "call_index": 2,
+      "reply": "```lean\nconstructor\n· intro h\n  by_contra hnm\n  have hmn : m < n := Nat.lt_of_not_le hnm\n  obtain ⟨c, hc⟩ := h\n  have hpos : 0 < n - m := Nat.sub_pos_of_lt hmn\n  have hn : n = m + (n - m) := (Nat.add_sub_of_le (le_of_lt hmn)).symm\n  rw [hn, pow_add] at hc\n  have ha0 : a ^ m ≠ 0 := pow_ne_zero m ha₀\n  have hcancel : a ^ (n - m) * c = 1 := by\n    have h' : a ^ m * (a ^ (n - m) * c) = a ^ m * 1 := by\n      rw [mul_one]\n      calc a ^ m * (a ^ (n - m) * c) = a ^ m * a ^ (n - m) * c := by rw [mul_assoc]\n        _ = a ^ n * c := by rw [← pow_add, ← hn]\n        _ = a ^ m := hc\n    exact mul_left_cancel₀ ha0 h'\n  have hunit : IsUnit (a ^ (n - m)) := IsUnit.of_mul_eq_one c hcancel\n  exact ha (isUnit_of_pow hunit hpos)\n· intro hnm\n  exact pow_dvd_pow a hnm\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [← pow_add, ← hn]\n        _ = a ^ m := hc\n    exact mul_left_cancel₀ ha0 h'\n  have hunit : IsUnit (a ^ (n - m)) := IsUnit.of_mul_eq_one c hcancel\n  exact ha (isUnit_of_pow hunit hpos)\n· intro hnm\n  exact pow_dvd_pow a hnm",
+      "proof_info": {
+        "chars": 206,
+        "lines": 7,
+        "names": 6,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "BatchScreen.lean:671:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\nBatchScreen.lean:672:10: error: unexpected token '_'; expected command",
+        "build_ms": 0,
+        "check_file": null
+      },
+      "success": false,
+      "checker_error": "BatchScreen.lean:671:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\nBatchScreen.lean:672:10: error: unexpected token '_'; expected command"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1,
+      "lemma": "f021",
+      "condition": "A",
+      "phase": "initial",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Algebra/GroupWithZero/Divisibility.lean\nvariable {α : Type*}\nvariable [CommMonoidWithZero α] [IsCancelMulZero α] {a b : α} {m n : ℕ}\n```\n\nTheorem statement:\n```lean\ntheorem f021_plain (ha₀ : a ≠ 0) (ha : ¬IsUnit a) : a ^ n ∣ a ^ m ↔ n ≤ m := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· intro h\n  by_contra hnm\n  have hmn : m < n := Nat.lt_of_not_le hnm\n  have hdvd : a ^ n ∣ a ^ m := h\n  obtain ⟨c, hc⟩ := hdvd\n  have hpos : 0 < n - m := Nat.sub_pos_of_lt hmn\n  have hn : n = m + (n - m) := (Nat.add_sub_of_le (le_of_lt hmn)).symm\n  rw [hn, pow_add] at hc\n  have ha0 : a ^ m ≠ 0 := pow_ne_zero m ha₀\n  have hcancel : a ^ (n - m) * c = 1 := by\n    have := hc\n    rw [mul_comm (a ^ m) (a ^ (n - m))] at this\n    exact mul_left_cancel₀ ha0 (by simpa [mul_assoc, mul_comm, mul_left_comm] using this)\n  have hunit : IsUnit (a ^ (n - m)) := IsUnit.of_mul_eq_one c hcancel\n  exact ha (isUnit_of_pow hunit hpos)\n· intro hnm\n  exact pow_dvd_pow a hnm\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 289,
+        "prompt_tokens": 458,
+        "total_tokens": 747,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 384,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 9.334696e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 9.334696e-05,
+          "upstream_inference_prompt_cost": 8.38096e-06,
+          "upstream_inference_completions_cost": 8.4966e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1724,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 2,
+      "lemma": "f021",
+      "condition": "A",
+      "phase": "repair",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Algebra/GroupWithZero/Divisibility.lean\nvariable {α : Type*}\nvariable [CommMonoidWithZero α] [IsCancelMulZero α] {a b : α} {m n : ℕ}\n```\n\nTheorem statement:\n```lean\ntheorem f021_plain (ha₀ : a ≠ 0) (ha : ¬IsUnit a) : a ^ n ∣ a ^ m ↔ n ≤ m := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\nconstructor\n· intro h\n  by_contra hnm\n  have hmn : m < n := Nat.lt_of_not_le hnm\n  have hdvd : a ^ n ∣ a ^ m := h\n  obtain ⟨c, hc⟩ := hdvd\n  have hpos : 0 < n - m := Nat.sub_pos_of_lt hmn\n  have hn : n = m + (n - m) := (Nat.add_sub_of_le (le_of_lt hmn)).symm\n  rw [hn, pow_add] at hc\n  have ha0 : a ^ m ≠ 0 := pow_ne_zero m ha₀\n  have hcancel : a ^ (n - m) * c = 1 := by\n    have := hc\n    rw [mul_comm (a ^ m) (a ^ (n - m))] at this\n    exact mul_left_cancel₀ ha0 (by simpa [mul_assoc, mul_comm, mul_left_comm] using this)\n  have hunit : IsUnit (a ^ (n - m)) := IsUnit.of_mul_eq_one c hcancel\n  exact ha (isUnit_of_pow hunit hpos)\n· intro hnm\n  exact pow_dvd_pow a hnm\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\nBatchScreen.lean:613:77: error: unsolved goals\nBatchScreen.lean:615:42: error: unexpected token 'at'; expected command\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· intro h\n  by_contra hnm\n  have hmn : m < n := Nat.lt_of_not_le hnm\n  obtain ⟨c, hc⟩ := h\n  have hpos : 0 < n - m := Nat.sub_pos_of_lt hmn\n  have hn : n = m + (n - m) := (Nat.add_sub_of_le (le_of_lt hmn)).symm\n  rw [hn, pow_add] at hc\n  have ha0 : a ^ m ≠ 0 := pow_ne_zero m ha₀\n  have hcancel : a ^ (n - m) * c = 1 := by\n    have h' : a ^ m * (a ^ (n - m) * c) = a ^ m * 1 := by\n      rw [mul_one]\n      calc a ^ m * (a ^ (n - m) * c) = a ^ m * a ^ (n - m) * c := by rw [mul_assoc]\n        _ = a ^ n * c := by rw [← pow_add, ← hn]\n        _ = a ^ m := hc\n    exact mul_left_cancel₀ ha0 h'\n  have hunit : IsUnit (a ^ (n - m)) := IsUnit.of_mul_eq_one c hcancel\n  exact ha (isUnit_of_pow hunit hpos)\n· intro hnm\n  exact pow_dvd_pow a hnm\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 329,
+        "prompt_tokens": 844,
+        "total_tokens": 1173,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 640,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.0001185996,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.0001185996,
+          "upstream_inference_prompt_cost": 2.18736e-05,
+          "upstream_inference_completions_cost": 9.6726e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 2427,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T02:52:49+00:00",
+  "_batch_compiled": true,
+  "_screening_note": "Batch pre-check not accepted; shadow validation failed."
+}

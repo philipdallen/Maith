@@ -1,0 +1,112 @@
+{
+  "lemma": "f136",
+  "group": "Roots",
+  "file": "MaithRepr/FastBench/AlgebraPolynomialRoots.lean",
+  "statement": "theorem f136_plain (p_monic : Monic p) (p_1 : p ≠ 1) :\n    Irreducible p ↔ ∀ q, degree q ≤ ↑(p.natDegree / 2) → q ∣ p → IsUnit q := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Algebra/Polynomial/Roots.lean\nnamespace Polynomial\nopen Multiset Finset\nopen scoped Ring in\nopen Cardinal in\nopen Cardinal in\nuniverse u v w z\nvariable {R : Type u} {S : Type v} {T : Type w} {a b : R} {n : ℕ}\nvariable [CommRing R] [IsDomain R] {p q : R[X]}\n```\n\nTheorem statement:\n```lean\ntheorem f136_plain (p_monic : Monic p) (p_1 : p ≠ 1) :\n    Irreducible p ↔ ∀ q, degree q ≤ ↑(p.natDegree / 2) → q ∣ p → IsUnit q := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "10a6337d303c7c3d1597338d3ae14b3f3198e1716eba89f3eec377b42ea9c532",
+  "one_shot_success": false,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 0,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "rw [hdeg]\nrw [← WithBot.coe_le_coe, ← Nat.cast_le (α := WithBot ℕ)]\nrw [degree_eq_natDegree hb0, degree_eq_natDegree p_monic.ne_zero]\nhave hbpos : 0",
+  "final_proof_chars": 148,
+  "used_layer": [],
+  "cap_hit": true,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1,
+      "reply": "```lean\n  constructor\n  · intro hp q hq hqp\n    by_contra hqnu\n    have hq0 : q ≠ 0 := by\n      rintro rfl\n      rw [zero_dvd_iff] at hqp\n      exact p_1 hqp.symm\n    have hdegq : q.degree < p.degree := by\n      rw [degree_eq_natDegree hq0, degree_eq_natDegree p_monic.ne_zero]\n      have hqle : q.natDegree ≤ p.natDegree / 2 := by\n        rw [← WithBot.coe_le_coe, ← Nat.cast_le (α := WithBot ℕ)] at hq\n        exact_mod_cast hq\n      have hp2 : 0 < p.natDegree := by\n        rw [natDegree_pos_iff_degree_pos]\n        exact lt_of_le_of_ne (zero_le _) (Ne.symm (by\n          intro h\n          rw [degree_eq_bot] at h\n          exact p_monic.ne_zero h))\n      have : p.natDegree / 2 < p.natDegree := by omega\n      exact_mod_cast lt_of_le_of_lt hqle this\n    obtain ⟨r, hr⟩ := hqp\n    have hr0 : r ≠ 0 := by\n      rintro rfl\n      rw [mul_zero] at hr\n      exact p_monic.ne_zero hr.symm\n    have hdeg : p.degree = q.degree + r.degree := by\n      rw [hr, degree_mul]\n    have hqpos : 0 < q.degree := by\n      rcases eq_or_lt_of_le (zero_le q.degree) with h | h\n      · exfalso\n        apply hqnu\n        rw [← degree_eq_zero_iff_isUnit] at h\n        rw [h] at hdeg\n        rw [← hdeg] at hq0\n        exact hq0 rfl\n      · exact h\n    have hrpos : 0 < r.degree := by\n      rcases eq_or_lt_of_le (zero_le r.degree) with h | h\n      · exfalso\n        apply hqnu\n        rw [← degree_eq_zero_iff_isUnit] at h\n        rw [h, add_zero] at hdeg\n        rw [← hdeg] at hr0\n        exact hr0 rfl\n      · exact h\n    have : p.degree < p.degree := by\n      rw [hdeg]\n      calc q.degree + r.degree < p.degree + r.degree := by\n            exact add_lt_add_right hdegq _\n        _ ≤ p.degree + p.degree := by\n            exact add_le_add_left (le_of_lt (by\n              rw [degree_eq_natDegree p_monic.ne_zero]\n              have : p.natDegree / 2 < p.natDegree := by omega\n              exact_mod_cast this)) _\n        _ = p.degree + p.degree := rfl\n      _ = p.degree + p.degree := rfl\n    exact lt_irrefl _ this\n  · intro h\n    rw [irreducible_iff]\n    refine ⟨p_monic, ?_, ?_⟩\n    · intro hu\n      have := h 1 (by simp) (one_dvd p)\n      rw [isUnit_iff] at this\n      obtain ⟨u, hu⟩ := this\n      rw [hu] at p_1\n      exact p_1 (by simp)\n    · intro a b hab\n      by_cases ha : IsUnit a\n      · exact Or.inl ha\n      · right\n        have hb : b ∣ p := ⟨a, by rw [← hab, mul_comm]⟩\n        have ha0 : a ≠ 0 := by\n          rintro rfl\n          rw [zero_mul] at hab\n          exact p_monic.ne_zero hab.symm\n        have hb0 : b ≠ 0 := by\n          rintro rfl\n          rw [mul_zero] at hab\n          exact p_monic.ne_zero hab.symm\n        have hdeg : p.degree = a.degree + b.degree := by\n          rw [hab, degree_mul]\n        have hble : b.degree ≤ p.degree / 2 := by\n          rw [hdeg]\n          rw [← WithBot.coe_le_coe, ← Nat.cast_le (α := WithBot ℕ)]\n          rw [degree_eq_natDegree hb0, degree_eq_natDegree p_monic.ne_zero]\n          have hbpos : 0",
+      "api_error": null,
+      "finish_reason": "length",
+      "cap_hit": true,
+      "proof": "rw [hdeg]\nrw [← WithBot.coe_le_coe, ← Nat.cast_le (α := WithBot ℕ)]\nrw [degree_eq_natDegree hb0, degree_eq_natDegree p_monic.ne_zero]\nhave hbpos : 0",
+      "proof_info": {
+        "chars": 148,
+        "lines": 4,
+        "names": 5,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 0,
+        "compiler_output": "",
+        "build_ms": 0,
+        "check_file": null
+      },
+      "success": false,
+      "checker_error": ""
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1,
+      "lemma": "f136",
+      "condition": "A",
+      "phase": "initial",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Algebra/Polynomial/Roots.lean\nnamespace Polynomial\nopen Multiset Finset\nopen scoped Ring in\nopen Cardinal in\nopen Cardinal in\nuniverse u v w z\nvariable {R : Type u} {S : Type v} {T : Type w} {a b : R} {n : ℕ}\nvariable [CommRing R] [IsDomain R] {p q : R[X]}\n```\n\nTheorem statement:\n```lean\ntheorem f136_plain (p_monic : Monic p) (p_1 : p ≠ 1) :\n    Irreducible p ↔ ∀ q, degree q ≤ ↑(p.natDegree / 2) → q ∣ p → IsUnit q := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  constructor\n  · intro hp q hq hqp\n    by_contra hqnu\n    have hq0 : q ≠ 0 := by\n      rintro rfl\n      rw [zero_dvd_iff] at hqp\n      exact p_1 hqp.symm\n    have hdegq : q.degree < p.degree := by\n      rw [degree_eq_natDegree hq0, degree_eq_natDegree p_monic.ne_zero]\n      have hqle : q.natDegree ≤ p.natDegree / 2 := by\n        rw [← WithBot.coe_le_coe, ← Nat.cast_le (α := WithBot ℕ)] at hq\n        exact_mod_cast hq\n      have hp2 : 0 < p.natDegree := by\n        rw [natDegree_pos_iff_degree_pos]\n        exact lt_of_le_of_ne (zero_le _) (Ne.symm (by\n          intro h\n          rw [degree_eq_bot] at h\n          exact p_monic.ne_zero h))\n      have : p.natDegree / 2 < p.natDegree := by omega\n      exact_mod_cast lt_of_le_of_lt hqle this\n    obtain ⟨r, hr⟩ := hqp\n    have hr0 : r ≠ 0 := by\n      rintro rfl\n      rw [mul_zero] at hr\n      exact p_monic.ne_zero hr.symm\n    have hdeg : p.degree = q.degree + r.degree := by\n      rw [hr, degree_mul]\n    have hqpos : 0 < q.degree := by\n      rcases eq_or_lt_of_le (zero_le q.degree) with h | h\n      · exfalso\n        apply hqnu\n        rw [← degree_eq_zero_iff_isUnit] at h\n        rw [h] at hdeg\n        rw [← hdeg] at hq0\n        exact hq0 rfl\n      · exact h\n    have hrpos : 0 < r.degree := by\n      rcases eq_or_lt_of_le (zero_le r.degree) with h | h\n      · exfalso\n        apply hqnu\n        rw [← degree_eq_zero_iff_isUnit] at h\n        rw [h, add_zero] at hdeg\n        rw [← hdeg] at hr0\n        exact hr0 rfl\n      · exact h\n    have : p.degree < p.degree := by\n      rw [hdeg]\n      calc q.degree + r.degree < p.degree + r.degree := by\n            exact add_lt_add_right hdegq _\n        _ ≤ p.degree + p.degree := by\n            exact add_le_add_left (le_of_lt (by\n              rw [degree_eq_natDegree p_monic.ne_zero]\n              have : p.natDegree / 2 < p.natDegree := by omega\n              exact_mod_cast this)) _\n        _ = p.degree + p.degree := rfl\n      _ = p.degree + p.degree := rfl\n    exact lt_irrefl _ this\n  · intro h\n    rw [irreducible_iff]\n    refine ⟨p_monic, ?_, ?_⟩\n    · intro hu\n      have := h 1 (by simp) (one_dvd p)\n      rw [isUnit_iff] at this\n      obtain ⟨u, hu⟩ := this\n      rw [hu] at p_1\n      exact p_1 (by simp)\n    · intro a b hab\n      by_cases ha : IsUnit a\n      · exact Or.inl ha\n      · right\n        have hb : b ∣ p := ⟨a, by rw [← hab, mul_comm]⟩\n        have ha0 : a ≠ 0 := by\n          rintro rfl\n          rw [zero_mul] at hab\n          exact p_monic.ne_zero hab.symm\n        have hb0 : b ≠ 0 := by\n          rintro rfl\n          rw [mul_zero] at hab\n          exact p_monic.ne_zero hab.symm\n        have hdeg : p.degree = a.degree + b.degree := by\n          rw [hab, degree_mul]\n        have hble : b.degree ≤ p.degree / 2 := by\n          rw [hdeg]\n          rw [← WithBot.coe_le_coe, ← Nat.cast_le (α := WithBot ℕ)]\n          rw [degree_eq_natDegree hb0, degree_eq_natDegree p_monic.ne_zero]\n          have hbpos : 0",
+      "finish_reason": "length",
+      "usage": {
+        "completion_tokens": 1024,
+        "prompt_tokens": 520,
+        "total_tokens": 1544,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.000352016,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.000352016,
+          "upstream_inference_prompt_cost": 5.096e-05,
+          "upstream_inference_completions_cost": 0.000301056
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 4366,
+      "http_attempts": 1,
+      "cap_hit": true,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T02:52:49+00:00",
+  "_batch_compiled": true,
+  "_screening_note": "Batch pre-check not accepted; shadow validation failed."
+}

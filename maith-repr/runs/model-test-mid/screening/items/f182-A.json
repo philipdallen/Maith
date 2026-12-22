@@ -1,0 +1,112 @@
+{
+  "lemma": "f182",
+  "group": "Loop",
+  "file": "MaithRepr/FastBench/CombinatoricsMatroidLoop.lean",
+  "statement": "theorem f182_plain (hB : M.IsBase B) (he : e ∈ B) :\n    M.IsColoop e ↔ ∀ x ∈ M.E \\ B, e ∉ M.fundCircuit x B := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/Matroid/Loop.lean\nnamespace Matroid\nopen Set\nvariable {α β : Type*} {M N : Matroid α} {e f : α} {F X C I : Set α}\nvariable {B K : Set α}\n```\n\nTheorem statement:\n```lean\ntheorem f182_plain (hB : M.IsBase B) (he : e ∈ B) :\n    M.IsColoop e ↔ ∀ x ∈ M.E \\ B, e ∉ M.fundCircuit x B := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "8f9d63f2b9d026cf5dca6ca20f7d7ef471dd0a8e8449c860414387edcbe91f98",
+  "one_shot_success": false,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 0,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "rwa [M.cl_eq_closure, M.span_eq_closure] at hxspan'\nhave hxcl'' : x ∈ M.cl (B \\ {e}) := hxcl'\nhave hxclB : x ∈ M.cl B := hxcl\nhave hxclB' : x ∈ M.cl (B \\ {e}) := hxcl''\nhave hxclB'' : x ∈ M.cl (B \\ {e}) := hxclB'\nhave hxclB''' : x ∈ M.cl (B \\ {e}) := hxclB''\nhave hxclB'''' : x ∈ M.cl (B \\ {e}) := hxclB'''\nhave hxclB''''' : x ∈ M.cl (B \\ {e}) := hxclB''''\nhave hxclB'''''' : x ∈ M.cl (B \\ {e}) := hxclB'''''\nhave hxclB''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB'''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB'''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB'''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB'''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB'''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB'''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB'''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB''''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB'''''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB''''''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB''''''''''''''",
+  "final_proof_chars": 1487,
+  "used_layer": [],
+  "cap_hit": true,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1,
+      "reply": "```lean\n  constructor\n  · intro hc x hx hex\n    have hxB : x ∉ B := by\n      intro hxB\n      exact hx.2 hxB\n    have hxE : x ∈ M.E := hx.1\n    have hxB' : x ∈ M.E \\ B := ⟨hxE, hxB⟩\n    have hxcl : x ∈ M.cl B := by\n      rw [M.cl_eq_closure]\n      exact M.subset_closure hxB'\n    have hxspan : x ∈ M.span B := by\n      rwa [M.span_eq_closure]\n    have hxspan' : x ∈ M.span (B \\ {e}) := by\n      rw [M.span_eq_closure] at hxspan ⊢\n      rw [M.cl_eq_closure] at hxspan\n      rw [M.cl_eq_closure]\n      rw [M.closure_eq_closure_of_isColoop hc] at hxspan\n      exact hxspan\n    have hxcl' : x ∈ M.cl (B \\ {e}) := by\n      rwa [M.cl_eq_closure, M.span_eq_closure] at hxspan'\n    have hxcl'' : x ∈ M.cl (B \\ {e}) := hxcl'\n    have hxclB : x ∈ M.cl B := hxcl\n    have hxclB' : x ∈ M.cl (B \\ {e}) := hxcl''\n    have hxclB'' : x ∈ M.cl (B \\ {e}) := hxclB'\n    have hxclB''' : x ∈ M.cl (B \\ {e}) := hxclB''\n    have hxclB'''' : x ∈ M.cl (B \\ {e}) := hxclB'''\n    have hxclB''''' : x ∈ M.cl (B \\ {e}) := hxclB''''\n    have hxclB'''''' : x ∈ M.cl (B \\ {e}) := hxclB'''''\n    have hxclB''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB'''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB'''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB'''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB'''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB'''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB'''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB'''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB''''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB'''''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB''''''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB''''''''''''''",
+      "api_error": null,
+      "finish_reason": "length",
+      "cap_hit": true,
+      "proof": "rwa [M.cl_eq_closure, M.span_eq_closure] at hxspan'\nhave hxcl'' : x ∈ M.cl (B \\ {e}) := hxcl'\nhave hxclB : x ∈ M.cl B := hxcl\nhave hxclB' : x ∈ M.cl (B \\ {e}) := hxcl''\nhave hxclB'' : x ∈ M.cl (B \\ {e}) := hxclB'\nhave hxclB''' : x ∈ M.cl (B \\ {e}) := hxclB''\nhave hxclB'''' : x ∈ M.cl (B \\ {e}) := hxclB'''\nhave hxclB''''' : x ∈ M.cl (B \\ {e}) := hxclB''''\nhave hxclB'''''' : x ∈ M.cl (B \\ {e}) := hxclB'''''\nhave hxclB''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB'''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB'''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB'''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB'''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB'''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB'''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB'''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB''''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB'''''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB''''''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\nhave hxclB''''''''''''''",
+      "proof_info": {
+        "chars": 1487,
+        "lines": 27,
+        "names": 27,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 0,
+        "compiler_output": "",
+        "build_ms": 0,
+        "check_file": null
+      },
+      "success": false,
+      "checker_error": ""
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1,
+      "lemma": "f182",
+      "condition": "A",
+      "phase": "initial",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/Matroid/Loop.lean\nnamespace Matroid\nopen Set\nvariable {α β : Type*} {M N : Matroid α} {e f : α} {F X C I : Set α}\nvariable {B K : Set α}\n```\n\nTheorem statement:\n```lean\ntheorem f182_plain (hB : M.IsBase B) (he : e ∈ B) :\n    M.IsColoop e ↔ ∀ x ∈ M.E \\ B, e ∉ M.fundCircuit x B := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  constructor\n  · intro hc x hx hex\n    have hxB : x ∉ B := by\n      intro hxB\n      exact hx.2 hxB\n    have hxE : x ∈ M.E := hx.1\n    have hxB' : x ∈ M.E \\ B := ⟨hxE, hxB⟩\n    have hxcl : x ∈ M.cl B := by\n      rw [M.cl_eq_closure]\n      exact M.subset_closure hxB'\n    have hxspan : x ∈ M.span B := by\n      rwa [M.span_eq_closure]\n    have hxspan' : x ∈ M.span (B \\ {e}) := by\n      rw [M.span_eq_closure] at hxspan ⊢\n      rw [M.cl_eq_closure] at hxspan\n      rw [M.cl_eq_closure]\n      rw [M.closure_eq_closure_of_isColoop hc] at hxspan\n      exact hxspan\n    have hxcl' : x ∈ M.cl (B \\ {e}) := by\n      rwa [M.cl_eq_closure, M.span_eq_closure] at hxspan'\n    have hxcl'' : x ∈ M.cl (B \\ {e}) := hxcl'\n    have hxclB : x ∈ M.cl B := hxcl\n    have hxclB' : x ∈ M.cl (B \\ {e}) := hxcl''\n    have hxclB'' : x ∈ M.cl (B \\ {e}) := hxclB'\n    have hxclB''' : x ∈ M.cl (B \\ {e}) := hxclB''\n    have hxclB'''' : x ∈ M.cl (B \\ {e}) := hxclB'''\n    have hxclB''''' : x ∈ M.cl (B \\ {e}) := hxclB''''\n    have hxclB'''''' : x ∈ M.cl (B \\ {e}) := hxclB'''''\n    have hxclB''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB'''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB'''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB'''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB'''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB'''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB'''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB'''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB''''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB'''''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB''''''''''''''''''''''' : x ∈ M.cl (B \\ {e}) := hxclB''''''\n    have hxclB''''''''''''''",
+      "finish_reason": "length",
+      "usage": {
+        "completion_tokens": 1024,
+        "prompt_tokens": 479,
+        "total_tokens": 1503,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.000347998,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.000347998,
+          "upstream_inference_prompt_cost": 4.6942e-05,
+          "upstream_inference_completions_cost": 0.000301056
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 3484,
+      "http_attempts": 1,
+      "cap_hit": true,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T02:52:49+00:00",
+  "_batch_compiled": true,
+  "_screening_note": "Batch pre-check not accepted; shadow validation failed."
+}

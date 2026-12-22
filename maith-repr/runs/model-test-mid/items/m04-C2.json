@@ -1,0 +1,203 @@
+{
+  "lemma": "m04",
+  "group": "Eval",
+  "file": "MaithRepr/MidFinalBench/AlgebraMvPolynomialEval.lean",
+  "statement": "theorem m04_plain :\n    ∀ {s a}, (p * monomial s a).eval₂ f g = p.eval₂ f g * f a * s.prod fun n e => g n ^ e := by",
+  "condition": "C2",
+  "condition_name": "representation layer + one-line cheat sheet",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\nnamespace MvPolynomial\nopen Set Function Finsupp AddMonoidAlgebra\nopen scoped Pointwise\nuniverse u v w x\nvariable {R : Type u} {S₁ : Type v} {S₂ : Type w} {S₃ : Type x}\nvariable {σ : Type*} {a a' a₁ a₂ : R} {e : ℕ} {n m : σ} {s : σ →₀ ℕ}\nvariable [CommSemiring R] [CommSemiring S₁] {p q : MvPolynomial σ R}\nvariable (f : R →+* S₁) (g : σ → S₁)\n```\n\nTheorem statement:\n```lean\ntheorem m04_plain :\n    ∀ {s a}, (p * monomial s a).eval₂ f g = p.eval₂ f g * f a * s.prod fun n e => g n ^ e := by\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nOne-line cheat sheet (five MaithRepr constructs): `steps [h1, ← h2, h3]` (rewrite chain), `calc_block | h1 | h2` (vertical rewrite chain), `close_from [h1, h2, lemma]` (close from named facts), `unfold_norm [d1, d2]` (unfold and simplify), `finish [h1, h2]` (try a fixed battery of closers).\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "30a11680d04c34aaf4e7c697284fcddc511bc34bfd4dc6b5bc6de0e42b5ec579",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "intro s a\nrw [mul_monomial, eval₂_mul, eval₂_monomial]\nrw [mul_assoc]",
+  "final_proof_chars": 69,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1,
+      "reply": "```lean\n  intro s a\n  rw [mul_monomial, eval₂_mul, eval₂_monomial]\n  rw [mul_assoc]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "intro s a\nrw [mul_monomial, eval₂_mul, eval₂_monomial]\nrw [mul_assoc]",
+      "proof_info": {
+        "chars": 69,
+        "lines": 3,
+        "names": 4,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:16:6: error(lean.unknownIdentifier): Unknown identifier `mul_monomial`\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:14:93: error: unsolved goals\nR : Type u\nS₁ : Type v\nσ : Type u_1\ninst✝¹ : CommSemiring R\ninst✝ : CommSemiring S₁\np : MvPolynomial σ R\nf : R →+* S₁\ng : σ → S₁\ns : σ →₀ ℕ\na : R\n⊢ eval₂ f g (p * (monomial s) a) = eval₂ f g p * f a * s.prod fun n e => g n ^ e\n",
+        "build_ms": 6097,
+        "check_file": "import MaithRepr.MidFinalSrc.AlgebraMvPolynomialEval\n\nuniverse u v w x\n\nnamespace MvPolynomial\nsection\nopen Set Function Finsupp AddMonoidAlgebra\nopen scoped Pointwise\nvariable {R : Type u} {S₁ : Type v} {S₂ : Type w} {S₃ : Type x}\nvariable {σ : Type*} {a a' a₁ a₂ : R} {e : ℕ} {n m : σ} {s : σ →₀ ℕ}\nvariable [CommSemiring R] [CommSemiring S₁] {p q : MvPolynomial σ R}\nvariable (f : R →+* S₁) (g : σ → S₁)\ntheorem m04_plain :\n    ∀ {s a}, (p * monomial s a).eval₂ f g = p.eval₂ f g * f a * s.prod fun n e => g n ^ e := by\n  intro s a\n  rw [mul_monomial, eval₂_mul, eval₂_monomial]\n  rw [mul_assoc]\n\nend\nend MvPolynomial\n\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:16:6: error(lean.unknownIdentifier): Unknown identifier `mul_monomial`\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:14:93: error: unsolved goals\nR : Type u\nS₁ : Type v\nσ : Type u_1\ninst✝¹ : CommSemiring R\ninst✝ : CommSemiring S₁\np : MvPolynomial σ R\nf : R →+* S₁\ng : σ → S₁\ns : σ →₀ ℕ\na : R\n⊢ eval₂ f g (p * (monomial s) a) = eval₂ f g p * f a * s.prod fun n e => g n ^ e"
+    },
+    {
+      "phase": "repair",
+      "call_index": 2,
+      "reply": "```lean\n  intro s a\n  rw [mul_monomial, eval₂_mul, eval₂_monomial]\n  rw [mul_assoc]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "intro s a\nrw [mul_monomial, eval₂_mul, eval₂_monomial]\nrw [mul_assoc]",
+      "proof_info": {
+        "chars": 69,
+        "lines": 3,
+        "names": 4,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:16:6: error(lean.unknownIdentifier): Unknown identifier `mul_monomial`\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:14:93: error: unsolved goals\nR : Type u\nS₁ : Type v\nσ : Type u_1\ninst✝¹ : CommSemiring R\ninst✝ : CommSemiring S₁\np : MvPolynomial σ R\nf : R →+* S₁\ng : σ → S₁\ns : σ →₀ ℕ\na : R\n⊢ eval₂ f g (p * (monomial s) a) = eval₂ f g p * f a * s.prod fun n e => g n ^ e\n",
+        "build_ms": 5198,
+        "check_file": "import MaithRepr.MidFinalSrc.AlgebraMvPolynomialEval\n\nuniverse u v w x\n\nnamespace MvPolynomial\nsection\nopen Set Function Finsupp AddMonoidAlgebra\nopen scoped Pointwise\nvariable {R : Type u} {S₁ : Type v} {S₂ : Type w} {S₃ : Type x}\nvariable {σ : Type*} {a a' a₁ a₂ : R} {e : ℕ} {n m : σ} {s : σ →₀ ℕ}\nvariable [CommSemiring R] [CommSemiring S₁] {p q : MvPolynomial σ R}\nvariable (f : R →+* S₁) (g : σ → S₁)\ntheorem m04_plain :\n    ∀ {s a}, (p * monomial s a).eval₂ f g = p.eval₂ f g * f a * s.prod fun n e => g n ^ e := by\n  intro s a\n  rw [mul_monomial, eval₂_mul, eval₂_monomial]\n  rw [mul_assoc]\n\nend\nend MvPolynomial\n\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:16:6: error(lean.unknownIdentifier): Unknown identifier `mul_monomial`\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:14:93: error: unsolved goals\nR : Type u\nS₁ : Type v\nσ : Type u_1\ninst✝¹ : CommSemiring R\ninst✝ : CommSemiring S₁\np : MvPolynomial σ R\nf : R →+* S₁\ng : σ → S₁\ns : σ →₀ ℕ\na : R\n⊢ eval₂ f g (p * (monomial s) a) = eval₂ f g p * f a * s.prod fun n e => g n ^ e"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1,
+      "lemma": "m04",
+      "condition": "C2",
+      "phase": "initial",
+      "started_at": "2026-12-22T03:18:05+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\nnamespace MvPolynomial\nopen Set Function Finsupp AddMonoidAlgebra\nopen scoped Pointwise\nuniverse u v w x\nvariable {R : Type u} {S₁ : Type v} {S₂ : Type w} {S₃ : Type x}\nvariable {σ : Type*} {a a' a₁ a₂ : R} {e : ℕ} {n m : σ} {s : σ →₀ ℕ}\nvariable [CommSemiring R] [CommSemiring S₁] {p q : MvPolynomial σ R}\nvariable (f : R →+* S₁) (g : σ → S₁)\n```\n\nTheorem statement:\n```lean\ntheorem m04_plain :\n    ∀ {s a}, (p * monomial s a).eval₂ f g = p.eval₂ f g * f a * s.prod fun n e => g n ^ e := by\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nOne-line cheat sheet (five MaithRepr constructs): `steps [h1, ← h2, h3]` (rewrite chain), `calc_block | h1 | h2` (vertical rewrite chain), `close_from [h1, h2, lemma]` (close from named facts), `unfold_norm [d1, d2]` (unfold and simplify), `finish [h1, h2]` (try a fixed battery of closers).\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  intro s a\n  rw [mul_monomial, eval₂_mul, eval₂_monomial]\n  rw [mul_assoc]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 963,
+        "total_tokens": 999,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 384,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 6.845496e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 6.845496e-05,
+          "upstream_inference_prompt_cost": 5.787096e-05,
+          "upstream_inference_completions_cost": 1.0584e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 545,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 2,
+      "lemma": "m04",
+      "condition": "C2",
+      "phase": "repair",
+      "started_at": "2026-12-22T03:18:12+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\nnamespace MvPolynomial\nopen Set Function Finsupp AddMonoidAlgebra\nopen scoped Pointwise\nuniverse u v w x\nvariable {R : Type u} {S₁ : Type v} {S₂ : Type w} {S₃ : Type x}\nvariable {σ : Type*} {a a' a₁ a₂ : R} {e : ℕ} {n m : σ} {s : σ →₀ ℕ}\nvariable [CommSemiring R] [CommSemiring S₁] {p q : MvPolynomial σ R}\nvariable (f : R →+* S₁) (g : σ → S₁)\n```\n\nTheorem statement:\n```lean\ntheorem m04_plain :\n    ∀ {s a}, (p * monomial s a).eval₂ f g = p.eval₂ f g * f a * s.prod fun n e => g n ^ e := by\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nOne-line cheat sheet (five MaithRepr constructs): `steps [h1, ← h2, h3]` (rewrite chain), `calc_block | h1 | h2` (vertical rewrite chain), `close_from [h1, h2, lemma]` (close from named facts), `unfold_norm [d1, d2]` (unfold and simplify), `finish [h1, h2]` (try a fixed battery of closers).\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  intro s a\n  rw [mul_monomial, eval₂_mul, eval₂_monomial]\n  rw [mul_assoc]\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:16:6: error(lean.unknownIdentifier): Unknown identifier `mul_monomial`\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43453.lean:14:93: error: unsolved goals\nR : Type u\nS₁ : Type v\nσ : Type u_1\ninst✝¹ : CommSemiring R\ninst✝ : CommSemiring S₁\np : MvPolynomial σ R\nf : R →+* S₁\ng : σ → S₁\ns : σ →₀ ℕ\na : R\n⊢ eval₂ f g (p * (monomial s) a) = eval₂ f g p * f a * s.prod fun n e => g n ^ e\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  intro s a\n  rw [mul_monomial, eval₂_mul, eval₂_monomial]\n  rw [mul_assoc]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 1252,
+        "total_tokens": 1288,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 896,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 4.810624e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.810624e-05,
+          "upstream_inference_prompt_cost": 3.752224e-05,
+          "upstream_inference_completions_cost": 1.0584e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 452,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T03:18:17+00:00"
+}

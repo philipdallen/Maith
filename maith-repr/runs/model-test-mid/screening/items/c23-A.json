@@ -1,0 +1,203 @@
+{
+  "lemma": "c23",
+  "group": "Basic",
+  "file": "MaithRepr/MidBench/LogicFunctionBasic.lean",
+  "statement": "theorem c23_plain {α₁ α₂ α₃ : Sort*} {f₁₂ : α₁ → α₂} (h₁₂ : Function.Injective f₁₂)\n    {f₂₃ : α₂ → α₃} (h₂₃ : Function.Injective f₂₃) (g : α₁ → γ) (e' : α₃ → γ) :\n    extend (f₂₃ ∘ f₁₂) g e' = extend f₂₃ (extend f₁₂ g (e' ∘ f₂₃)) e' := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Logic/Function/Basic.lean\nnamespace Function\nopen Function\n  open scoped Classical in\n    open scoped Classical in\n  open scoped Classical in\n  open scoped Classical in\nuniverse u v w x\nvariable {α β γ : Sort*} {f : α → β}\n```\n\nTheorem statement:\n```lean\ntheorem c23_plain {α₁ α₂ α₃ : Sort*} {f₁₂ : α₁ → α₂} (h₁₂ : Function.Injective f₁₂)\n    {f₂₃ : α₂ → α₃} (h₂₃ : Function.Injective f₂₃) (g : α₁ → γ) (e' : α₃ → γ) :\n    extend (f₂₃ ∘ f₁₂) g e' = extend f₂₃ (extend f₁₂ g (e' ∘ f₂₃)) e' := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "8bfdf18ac837d45ac9cc7a4f3d81ef0dec6e96505a9a0132c353dbc8494b035a",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "rintro ⟨a, ha⟩\n  exact hx ⟨f₁₂ a, ha⟩\nsimp [extend, hx, hx']",
+  "final_proof_chars": 58,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 45,
+      "reply": "```lean\n  funext x\n  by_cases hx : ∃ a, f₁₂ a = x\n  · obtain ⟨a, rfl⟩ := hx\n    simp [extend, h₁₂.eq_iff, h₂₃.eq_iff]\n  · have hx' : ∀ a, f₁₂ a ≠ x := fun a ha => hx ⟨a, ha⟩\n    simp [extend, hx', hx'.comp]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "funext x\nby_cases hx : ∃ a, f₁₂ a = x\n· obtain ⟨a, rfl⟩ := hx\n  simp [extend, h₁₂.eq_iff, h₂₃.eq_iff]\n· have hx' : ∀ a, f₁₂ a ≠ x := fun a ha => hx ⟨a, ha⟩\n  simp [extend, hx', hx'.comp]",
+      "proof_info": {
+        "chars": 182,
+        "lines": 6,
+        "names": 4,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [95/95] Building MaithRepr.ModelTestCheck (674ms)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nwarning: MaithRepr/ModelTestCheck.lean:9:8: declaration uses `sorry`\nerror: MaithRepr/ModelTestCheck.lean:27:29: Type mismatch\n  x\nhas type\n  α₃\nof sort `Sort u_3` but is expected to have type\n  α₂\nof sort `Sort u_2`\nerror: MaithRepr/ModelTestCheck.lean:30:28: Type mismatch\n  x\nhas type\n  α₃\nof sort `Sort u_3` but is expected to have type\n  α₂\nof sort `Sort u_2`\nerror: MaithRepr/ModelTestCheck.lean:31:18: Invalid argument: Variable `hx'` is not a proposition or let-declaration\nerror: MaithRepr/ModelTestCheck.lean:30:2: unsolved goals\ncase neg\nγ : Sort u_4\nα₁ : Sort u_1\nα₂ : Sort u_2\nα₃ : Sort u_3\nf₁₂ : α₁ → α₂\nh₁₂ : Injective f₁₂\nf₂₃ : α₂ → α₃\nh₂₃ : Injective f₂₃\ng : α₁ → γ\ne' : α₃ → γ\nx : α₃\nhx : ¬∃ a, sorry\nhx' : α₁ → sorry\n⊢ (if h : ∃ a, f₂₃ (f₁₂ a) = x then g (Classical.choose ⋯) else e' x) =\n    if h : ∃ a, f₂₃ a = x then\n      if h_1 : ∃ a, f₁₂ a = Classical.choose h then g (Classical.choose h_1) else e' (f₂₃ (Classical.choose h))\n    else e' x\nwarning: MaithRepr/ModelTestCheck.lean:44:8: declaration uses `sorry`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 1291,
+        "check_file": "import MaithRepr.MidSrc.LogicFunctionBasic\n\nuniverse u v w x\n\nnamespace Function\nsection\nopen Function\nvariable {α β γ : Sort*} {f : α → β}\ntheorem c22_plain {α : Type u} (f : α → Type max u v) : ¬Surjective f := by\n  sorry\n\nend\nend Function\n\nnamespace Function\nsection\nopen Function\n  open scoped Classical in\n    open scoped Classical in\n  open scoped Classical in\n  open scoped Classical in\nvariable {α β γ : Sort*} {f : α → β}\ntheorem c23_plain {α₁ α₂ α₃ : Sort*} {f₁₂ : α₁ → α₂} (h₁₂ : Function.Injective f₁₂)\n    {f₂₃ : α₂ → α₃} (h₂₃ : Function.Injective f₂₃) (g : α₁ → γ) (e' : α₃ → γ) :\n    extend (f₂₃ ∘ f₁₂) g e' = extend f₂₃ (extend f₁₂ g (e' ∘ f₂₃)) e' := by\n  funext x\n  by_cases hx : ∃ a, f₁₂ a = x\n  · obtain ⟨a, rfl⟩ := hx\n    simp [extend, h₁₂.eq_iff, h₂₃.eq_iff]\n  · have hx' : ∀ a, f₁₂ a ≠ x := fun a ha => hx ⟨a, ha⟩\n    simp [extend, hx', hx'.comp]\n\nend\nend Function\n\nnamespace Function\nsection\nopen Function\n  open scoped Classical in\n    open scoped Classical in\n  open scoped Classical in\n  open scoped Classical in\nvariable {α β γ : Sort*} {f : α → β}\ntheorem c24_plain {γ : Type*} [Nontrivial γ] :\n    Surjective (fun g : β → γ ↦ g ∘ f) ↔ Injective f := by\n  sorry\n\nend\nend Function\n\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:27:29: Type mismatch\n  x\nhas type\n  α₃\nof sort `Sort u_3` but is expected to have type\n  α₂\nof sort `Sort u_2`\n\nerror: MaithRepr/ModelTestCheck.lean:30:28: Type mismatch\n  x\nhas type\n  α₃\nof sort `Sort u_3` but is expected to have type\n  α₂\nof sort `Sort u_2`\n\nerror: MaithRepr/ModelTestCheck.lean:31:18: Invalid argument: Variable `hx'` is not a proposition or let-declaration\n\nerror: MaithRepr/ModelTestCheck.lean:30:2: unsolved goals\ncase neg\nγ : Sort u_4\nα₁ : Sort u_1\nα₂ : Sort u_2\nα₃ : Sort u_3\nf₁₂ : α₁ → α₂\nh₁₂ : Injective f₁₂\nf₂₃ : α₂ → α₃\nh₂₃ : Injective f₂₃\ng : α₁ → γ\ne' : α₃ → γ\nx : α₃\nhx : ¬∃ a, sorry\nhx' : α₁ → sorry\n⊢ (if h : ∃ a, f₂₃ (f₁₂ a) = x then g (Classical.choose ⋯) else e' x) =\n    if h : ∃ a, f₂₃ a = x then\n      if h_1 : ∃ a, f₁₂ a = Classical.choose h then g (Classical.choose h_1) else e' (f₂₃ (Classical.choose h))\n    else e' x\n\nerror: build failed"
+    },
+    {
+      "phase": "repair",
+      "call_index": 46,
+      "reply": "```lean\n  funext x\n  by_cases hx : ∃ a, f₂₃ a = x\n  · obtain ⟨b, rfl⟩ := hx\n    by_cases hb : ∃ a, f₁₂ a = b\n    · obtain ⟨a, rfl⟩ := hb\n      simp [extend, h₁₂.eq_iff, h₂₃.eq_iff]\n    · have hb' : ∀ a, f₁₂ a ≠ b := fun a ha => hb ⟨a, ha⟩\n      have hx' : ¬ ∃ a, f₂₃ (f₁₂ a) = f₂₃ b := by\n        rintro ⟨a, ha⟩\n        exact hb' a (h₂₃ ha)\n      simp [extend, hb', hx']\n  · have hx' : ¬ ∃ a, f₂₃ (f₁₂ a) = x := by\n      rintro ⟨a, ha⟩\n      exact hx ⟨f₁₂ a, ha⟩\n    simp [extend, hx, hx']\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rintro ⟨a, ha⟩\n  exact hx ⟨f₁₂ a, ha⟩\nsimp [extend, hx, hx']",
+      "proof_info": {
+        "chars": 58,
+        "lines": 3,
+        "names": 0,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [95/95] Building MaithRepr.ModelTestCheck (641ms)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nwarning: MaithRepr/ModelTestCheck.lean:9:8: declaration uses `sorry`\nerror: MaithRepr/ModelTestCheck.lean:27:17: unexpected identifier; expected '⟩'\nwarning: MaithRepr/ModelTestCheck.lean:41:8: declaration uses `sorry`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 1274,
+        "check_file": "import MaithRepr.MidSrc.LogicFunctionBasic\n\nuniverse u v w x\n\nnamespace Function\nsection\nopen Function\nvariable {α β γ : Sort*} {f : α → β}\ntheorem c22_plain {α : Type u} (f : α → Type max u v) : ¬Surjective f := by\n  sorry\n\nend\nend Function\n\nnamespace Function\nsection\nopen Function\n  open scoped Classical in\n    open scoped Classical in\n  open scoped Classical in\n  open scoped Classical in\nvariable {α β γ : Sort*} {f : α → β}\ntheorem c23_plain {α₁ α₂ α₃ : Sort*} {f₁₂ : α₁ → α₂} (h₁₂ : Function.Injective f₁₂)\n    {f₂₃ : α₂ → α₃} (h₂₃ : Function.Injective f₂₃) (g : α₁ → γ) (e' : α₃ → γ) :\n    extend (f₂₃ ∘ f₁₂) g e' = extend f₂₃ (extend f₁₂ g (e' ∘ f₂₃)) e' := by\n  rintro ⟨a, ha⟩\n    exact hx ⟨f₁₂ a, ha⟩\n  simp [extend, hx, hx']\n\nend\nend Function\n\nnamespace Function\nsection\nopen Function\n  open scoped Classical in\n    open scoped Classical in\n  open scoped Classical in\n  open scoped Classical in\nvariable {α β γ : Sort*} {f : α → β}\ntheorem c24_plain {γ : Type*} [Nontrivial γ] :\n    Surjective (fun g : β → γ ↦ g ∘ f) ↔ Injective f := by\n  sorry\n\nend\nend Function\n\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:27:17: unexpected identifier; expected '⟩'\n\nerror: build failed"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 45,
+      "lemma": "c23",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T02:08:17+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Logic/Function/Basic.lean\nnamespace Function\nopen Function\n  open scoped Classical in\n    open scoped Classical in\n  open scoped Classical in\n  open scoped Classical in\nuniverse u v w x\nvariable {α β γ : Sort*} {f : α → β}\n```\n\nTheorem statement:\n```lean\ntheorem c23_plain {α₁ α₂ α₃ : Sort*} {f₁₂ : α₁ → α₂} (h₁₂ : Function.Injective f₁₂)\n    {f₂₃ : α₂ → α₃} (h₂₃ : Function.Injective f₂₃) (g : α₁ → γ) (e' : α₃ → γ) :\n    extend (f₂₃ ∘ f₁₂) g e' = extend f₂₃ (extend f₁₂ g (e' ∘ f₂₃)) e' := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  funext x\n  by_cases hx : ∃ a, f₁₂ a = x\n  · obtain ⟨a, rfl⟩ := hx\n    simp [extend, h₁₂.eq_iff, h₂₃.eq_iff]\n  · have hx' : ∀ a, f₁₂ a ≠ x := fun a ha => hx ⟨a, ha⟩\n    simp [extend, hx', hx'.comp]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 106,
+        "prompt_tokens": 567,
+        "total_tokens": 673,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 8.673e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 8.673e-05,
+          "upstream_inference_prompt_cost": 5.5566e-05,
+          "upstream_inference_completions_cost": 3.1164e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1057,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 46,
+      "lemma": "c23",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T02:08:19+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Logic/Function/Basic.lean\nnamespace Function\nopen Function\n  open scoped Classical in\n    open scoped Classical in\n  open scoped Classical in\n  open scoped Classical in\nuniverse u v w x\nvariable {α β γ : Sort*} {f : α → β}\n```\n\nTheorem statement:\n```lean\ntheorem c23_plain {α₁ α₂ α₃ : Sort*} {f₁₂ : α₁ → α₂} (h₁₂ : Function.Injective f₁₂)\n    {f₂₃ : α₂ → α₃} (h₂₃ : Function.Injective f₂₃) (g : α₁ → γ) (e' : α₃ → γ) :\n    extend (f₂₃ ∘ f₁₂) g e' = extend f₂₃ (extend f₁₂ g (e' ∘ f₂₃)) e' := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  funext x\n  by_cases hx : ∃ a, f₁₂ a = x\n  · obtain ⟨a, rfl⟩ := hx\n    simp [extend, h₁₂.eq_iff, h₂₃.eq_iff]\n  · have hx' : ∀ a, f₁₂ a ≠ x := fun a ha => hx ⟨a, ha⟩\n    simp [extend, hx', hx'.comp]\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\nerror: MaithRepr/ModelTestCheck.lean:27:29: Type mismatch\n  x\nhas type\n  α₃\nof sort `Sort u_3` but is expected to have type\n  α₂\nof sort `Sort u_2`\n\nerror: MaithRepr/ModelTestCheck.lean:30:28: Type mismatch\n  x\nhas type\n  α₃\nof sort `Sort u_3` but is expected to have type\n  α₂\nof sort `Sort u_2`\n\nerror: MaithRepr/ModelTestCheck.lean:31:18: Invalid argument: Variable `hx'` is not a proposition or let-declaration\n\nerror: MaithRepr/ModelTestCheck.lean:30:2: unsolved goals\ncase neg\nγ : Sort u_4\nα₁ : Sort u_1\nα₂ : Sort u_2\nα₃ : Sort u_3\nf₁₂ : α₁ → α₂\nh₁₂ : Injective f₁₂\nf₂₃ : α₂ → α₃\nh₂₃ : Injective f₂₃\ng : α₁ → γ\ne' : α₃ → γ\nx : α₃\nhx : ¬∃ a, sorry\nhx' : α₁ → sorry\n⊢ (if h : ∃ a, f₂₃ (f₁₂ a) = x then g (Classical.choose ⋯) else e' x) =\n    if h : ∃ a, f₂₃ a = x then\n      if h_1 : ∃ a, f₁₂ a = Classical.choose h then g (Classical.choose h_1) else e' (f₂₃ (Classical.choose h))\n    else e' x\n\nerror: build failed\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  funext x\n  by_cases hx : ∃ a, f₂₃ a = x\n  · obtain ⟨b, rfl⟩ := hx\n    by_cases hb : ∃ a, f₁₂ a = b\n    · obtain ⟨a, rfl⟩ := hb\n      simp [extend, h₁₂.eq_iff, h₂₃.eq_iff]\n    · have hb' : ∀ a, f₁₂ a ≠ b := fun a ha => hb ⟨a, ha⟩\n      have hx' : ¬ ∃ a, f₂₃ (f₁₂ a) = f₂₃ b := by\n        rintro ⟨a, ha⟩\n        exact hb' a (h₂₃ ha)\n      simp [extend, hb', hx']\n  · have hx' : ¬ ∃ a, f₂₃ (f₁₂ a) = x := by\n      rintro ⟨a, ha⟩\n      exact hx ⟨f₁₂ a, ha⟩\n    simp [extend, hx, hx']\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 246,
+        "prompt_tokens": 1137,
+        "total_tokens": 1383,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 640,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.0001229116,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.0001229116,
+          "upstream_inference_prompt_cost": 5.05876e-05,
+          "upstream_inference_completions_cost": 7.2324e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1263,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T02:08:20+00:00"
+}

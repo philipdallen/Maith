@@ -1,0 +1,112 @@
+{
+  "lemma": "f223",
+  "group": "Subgraph",
+  "file": "MaithRepr/FastBench/CombinatoricsSimpleGraphSubgraph.lean",
+  "statement": "theorem f223_plain {H H' : Subgraph G} :\n    Disjoint H.verts H'.verts ↔ Disjoint H H' := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/SimpleGraph/Subgraph.lean\nnamespace SimpleGraph\nnamespace Subgraph\nuniverse u v\nvariable {ι : Sort*} {V : Type u} {W : Type v}\nvariable {G : SimpleGraph V} {G₁ G₂ : G.Subgraph} {a b : V}\n```\n\nTheorem statement:\n```lean\ntheorem f223_plain {H H' : Subgraph G} :\n    Disjoint H.verts H'.verts ↔ Disjoint H H' := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "1fe0bec3a3b9dd8ab23b692ac19fefd0d644a73f0bcbe48afe24b3a6b5ebd771",
+  "one_shot_success": false,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 0,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "constructor\n· intro h\n  rw [disjoint_iff] at h ⊢\n  rw [← Set.disjoint_iff_inter_eq_empty] at h\n  ext v\n  simp only [Subgraph.verts_inf, Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false, not_and]\n  intro hv hv'\n  have : v ∈ H.verts ∩ H'.verts := ⟨hv, hv'⟩\n  rw [h] at this\n  exact this\n· intro h\n  rw [disjoint_iff] at h ⊢\n  rw [← Set.disjoint_iff_inter_eq_empty]\n  ext v\n  simp only [Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false, not_and]\n  intro hv hv'\n  have : v ∈ H.verts ∩ H'.verts := ⟨hv, hv'⟩\n  rw [h] at this\n  exact this",
+  "final_proof_chars": 510,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1,
+      "reply": "```lean\n  constructor\n  · intro h\n    rw [disjoint_iff] at h ⊢\n    rw [← Set.disjoint_iff_inter_eq_empty] at h\n    ext v\n    simp only [Subgraph.verts_inf, Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false, not_and]\n    intro hv hv'\n    have : v ∈ H.verts ∩ H'.verts := ⟨hv, hv'⟩\n    rw [h] at this\n    exact this\n  · intro h\n    rw [disjoint_iff] at h ⊢\n    rw [← Set.disjoint_iff_inter_eq_empty]\n    ext v\n    simp only [Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false, not_and]\n    intro hv hv'\n    have : v ∈ H.verts ∩ H'.verts := ⟨hv, hv'⟩\n    rw [h] at this\n    exact this\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "constructor\n· intro h\n  rw [disjoint_iff] at h ⊢\n  rw [← Set.disjoint_iff_inter_eq_empty] at h\n  ext v\n  simp only [Subgraph.verts_inf, Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false, not_and]\n  intro hv hv'\n  have : v ∈ H.verts ∩ H'.verts := ⟨hv, hv'⟩\n  rw [h] at this\n  exact this\n· intro h\n  rw [disjoint_iff] at h ⊢\n  rw [← Set.disjoint_iff_inter_eq_empty]\n  ext v\n  simp only [Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false, not_and]\n  intro hv hv'\n  have : v ∈ H.verts ∩ H'.verts := ⟨hv, hv'⟩\n  rw [h] at this\n  exact this",
+      "proof_info": {
+        "chars": 510,
+        "lines": 19,
+        "names": 17,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 0,
+        "compiler_output": "",
+        "build_ms": 0,
+        "check_file": null
+      },
+      "success": false,
+      "checker_error": ""
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1,
+      "lemma": "f223",
+      "condition": "A",
+      "phase": "initial",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/SimpleGraph/Subgraph.lean\nnamespace SimpleGraph\nnamespace Subgraph\nuniverse u v\nvariable {ι : Sort*} {V : Type u} {W : Type v}\nvariable {G : SimpleGraph V} {G₁ G₂ : G.Subgraph} {a b : V}\n```\n\nTheorem statement:\n```lean\ntheorem f223_plain {H H' : Subgraph G} :\n    Disjoint H.verts H'.verts ↔ Disjoint H H' := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  constructor\n  · intro h\n    rw [disjoint_iff] at h ⊢\n    rw [← Set.disjoint_iff_inter_eq_empty] at h\n    ext v\n    simp only [Subgraph.verts_inf, Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false, not_and]\n    intro hv hv'\n    have : v ∈ H.verts ∩ H'.verts := ⟨hv, hv'⟩\n    rw [h] at this\n    exact this\n  · intro h\n    rw [disjoint_iff] at h ⊢\n    rw [← Set.disjoint_iff_inter_eq_empty]\n    ext v\n    simp only [Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false, not_and]\n    intro hv hv'\n    have : v ∈ H.verts ∩ H'.verts := ⟨hv, hv'⟩\n    rw [h] at this\n    exact this\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 220,
+        "prompt_tokens": 474,
+        "total_tokens": 694,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.000111132,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.000111132,
+          "upstream_inference_prompt_cost": 4.6452e-05,
+          "upstream_inference_completions_cost": 6.468e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1182,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T02:52:49+00:00",
+  "_batch_compiled": true,
+  "_screening_note": "Batch pre-check not accepted; shadow validation failed."
+}

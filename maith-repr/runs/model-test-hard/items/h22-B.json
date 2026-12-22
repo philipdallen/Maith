@@ -1,0 +1,203 @@
+{
+  "lemma": "h22",
+  "group": "NatInt",
+  "file": "MaithRepr/HardBench/NatInt.lean",
+  "statement": "theorem h22_plain {C : ℕ → Sort*} {n m} (hnm : n ≤ m) (next : ∀ {k}, C k → C (k + 1))\n    (Hnext : ∀ n, Injective (@next n)) : Injective (@leRecOn C n m hnm next) := by",
+  "condition": "B",
+  "condition_name": "plain, no shortcuts",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Nat/Basic.lean\nopen Function\nopen Nat\nopen Int\n```\n\nTheorem statement:\n```lean\ntheorem h22_plain {C : ℕ → Sort*} {n m} (hnm : n ≤ m) (next : ∀ {k}, C k → C (k + 1))\n    (Hnext : ∀ n, Injective (@next n)) : Injective (@leRecOn C n m hnm next) := by\n  <your proof body goes here>\n```\n\nCondition B — plain Lean, no shortcuts:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports, `simp`, and ordinary Lean tactics.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "55d5574ec46488a3442a7f05583c905e5afe546b3791e272fba9becf313b3122",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "induction hnm with\n| refl =>\n  intro a b h\n  exact h\n| @step m hnm ih =>\n  intro a b h\n  simp only [leRecOn_succ] at h\n  exact ih (Hnext m h)",
+  "final_proof_chars": 131,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 117,
+      "reply": "```lean\n  induction hnm with\n  | refl =>\n    intro a b h\n    exact h\n  | @step m hnm ih =>\n    intro a b h\n    have h' : next (leRecOn hnm next a) = next (leRecOn hnm next b) := h\n    have := Hnext m h'\n    exact ih this\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "induction hnm with\n| refl =>\n  intro a b h\n  exact h\n| @step m hnm ih =>\n  intro a b h\n  have h' : next (leRecOn hnm next a) = next (leRecOn hnm next b) := h\n  have := Hnext m h'\n  exact ih this",
+      "proof_info": {
+        "chars": 182,
+        "lines": 9,
+        "names": 0,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [133/133] Building MaithRepr.ModelTestCheck (720ms)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nwarning: MaithRepr/ModelTestCheck.lean:13:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:18:8: declaration uses `sorry`\nerror: MaithRepr/ModelTestCheck.lean:26:4: Type mismatch\n  h\nhas type\n  leRecOn ⋯ (fun {k} => next) a = leRecOn ⋯ (fun {k} => next) b\nbut is expected to have type\n  a = b\nerror: MaithRepr/ModelTestCheck.lean:29:71: Type mismatch\n  h\nhas type\n  leRecOn ⋯ (fun {k} => next) a = leRecOn ⋯ (fun {k} => next) b\nbut is expected to have type\n  next (leRecOn hnm (fun {k} => ?m.63) a) = next (leRecOn hnm (fun {k} => ?m.75) b)\nerror: MaithRepr/ModelTestCheck.lean:29:60: Type mismatch\n  next\nhas type\n  C ?m.73 → C (?m.73 + 1)\nbut is expected to have type\n  C n → C n\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 1611,
+        "check_file": "import MaithRepr.HardSrc.IntBasic\n\nnamespace HardBench.NatInt\n\nopen Function\nopen Nat\nopen Int\n\n-- Statements only. Proof bodies are replaced by the checker during runs.\n\nvariable {P : ℤ → Sort*} {m n : ℤ}\nvariable {lt : ∀ n < m, P n} {ge : ∀ n ≥ m, (∀ k < n, P k) → P n}\ntheorem h20_plain :\n    ∀ hn : m ≤ n, m.strongRec lt ge n = ge n hn fun k _ ↦ m.strongRec lt ge k := by\n  sorry\n\nvariable {a : ℤ}\ntheorem h21_plain (h : 1 < a.natAbs) : ((a ^ ·) : ℕ → ℤ).Injective := by\n  sorry\n\ntheorem h22_plain {C : ℕ → Sort*} {n m} (hnm : n ≤ m) (next : ∀ {k}, C k → C (k + 1))\n    (Hnext : ∀ n, Injective (@next n)) : Injective (@leRecOn C n m hnm next) := by\n  induction hnm with\n  | refl =>\n    intro a b h\n    exact h\n  | @step m hnm ih =>\n    intro a b h\n    have h' : next (leRecOn hnm next a) = next (leRecOn hnm next b) := h\n    have := Hnext m h'\n    exact ih this\n\nend HardBench.NatInt\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:26:4: Type mismatch\n  h\nhas type\n  leRecOn ⋯ (fun {k} => next) a = leRecOn ⋯ (fun {k} => next) b\nbut is expected to have type\n  a = b\n\nerror: MaithRepr/ModelTestCheck.lean:29:71: Type mismatch\n  h\nhas type\n  leRecOn ⋯ (fun {k} => next) a = leRecOn ⋯ (fun {k} => next) b\nbut is expected to have type\n  next (leRecOn hnm (fun {k} => ?m.63) a) = next (leRecOn hnm (fun {k} => ?m.75) b)\n\nerror: MaithRepr/ModelTestCheck.lean:29:60: Type mismatch\n  next\nhas type\n  C ?m.73 → C (?m.73 + 1)\nbut is expected to have type\n  C n → C n\n\nerror: build failed"
+    },
+    {
+      "phase": "repair",
+      "call_index": 118,
+      "reply": "```lean\n  induction hnm with\n  | refl =>\n    intro a b h\n    exact h\n  | @step m hnm ih =>\n    intro a b h\n    simp only [leRecOn_succ] at h\n    exact ih (Hnext m h)\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "induction hnm with\n| refl =>\n  intro a b h\n  exact h\n| @step m hnm ih =>\n  intro a b h\n  simp only [leRecOn_succ] at h\n  exact ih (Hnext m h)",
+      "proof_info": {
+        "chars": 131,
+        "lines": 8,
+        "names": 1,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [133/133] Building MaithRepr.ModelTestCheck (708ms)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nwarning: MaithRepr/ModelTestCheck.lean:13:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:18:8: declaration uses `sorry`\nerror: MaithRepr/ModelTestCheck.lean:26:4: Type mismatch\n  h\nhas type\n  leRecOn ⋯ (fun {k} => next) a = leRecOn ⋯ (fun {k} => next) b\nbut is expected to have type\n  a = b\nerror: MaithRepr/ModelTestCheck.lean:29:4: `simp` made no progress\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 1552,
+        "check_file": "import MaithRepr.HardSrc.IntBasic\n\nnamespace HardBench.NatInt\n\nopen Function\nopen Nat\nopen Int\n\n-- Statements only. Proof bodies are replaced by the checker during runs.\n\nvariable {P : ℤ → Sort*} {m n : ℤ}\nvariable {lt : ∀ n < m, P n} {ge : ∀ n ≥ m, (∀ k < n, P k) → P n}\ntheorem h20_plain :\n    ∀ hn : m ≤ n, m.strongRec lt ge n = ge n hn fun k _ ↦ m.strongRec lt ge k := by\n  sorry\n\nvariable {a : ℤ}\ntheorem h21_plain (h : 1 < a.natAbs) : ((a ^ ·) : ℕ → ℤ).Injective := by\n  sorry\n\ntheorem h22_plain {C : ℕ → Sort*} {n m} (hnm : n ≤ m) (next : ∀ {k}, C k → C (k + 1))\n    (Hnext : ∀ n, Injective (@next n)) : Injective (@leRecOn C n m hnm next) := by\n  induction hnm with\n  | refl =>\n    intro a b h\n    exact h\n  | @step m hnm ih =>\n    intro a b h\n    simp only [leRecOn_succ] at h\n    exact ih (Hnext m h)\n\nend HardBench.NatInt\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:26:4: Type mismatch\n  h\nhas type\n  leRecOn ⋯ (fun {k} => next) a = leRecOn ⋯ (fun {k} => next) b\nbut is expected to have type\n  a = b\n\nerror: MaithRepr/ModelTestCheck.lean:29:4: `simp` made no progress\n\nerror: build failed"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 117,
+      "lemma": "h22",
+      "condition": "B",
+      "phase": "initial",
+      "started_at": "2026-12-21T15:29:00+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Nat/Basic.lean\nopen Function\nopen Nat\nopen Int\n```\n\nTheorem statement:\n```lean\ntheorem h22_plain {C : ℕ → Sort*} {n m} (hnm : n ≤ m) (next : ∀ {k}, C k → C (k + 1))\n    (Hnext : ∀ n, Injective (@next n)) : Injective (@leRecOn C n m hnm next) := by\n  <your proof body goes here>\n```\n\nCondition B — plain Lean, no shortcuts:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports, `simp`, and ordinary Lean tactics.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  induction hnm with\n  | refl =>\n    intro a b h\n    exact h\n  | @step m hnm ih =>\n    intro a b h\n    have h' : next (leRecOn hnm next a) = next (leRecOn hnm next b) := h\n    have := Hnext m h'\n    exact ih this\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 83,
+        "prompt_tokens": 477,
+        "total_tokens": 560,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 7.1148e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.1148e-05,
+          "upstream_inference_prompt_cost": 4.6746e-05,
+          "upstream_inference_completions_cost": 2.4402e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 734,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 118,
+      "lemma": "h22",
+      "condition": "B",
+      "phase": "repair",
+      "started_at": "2026-12-21T15:29:02+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Nat/Basic.lean\nopen Function\nopen Nat\nopen Int\n```\n\nTheorem statement:\n```lean\ntheorem h22_plain {C : ℕ → Sort*} {n m} (hnm : n ≤ m) (next : ∀ {k}, C k → C (k + 1))\n    (Hnext : ∀ n, Injective (@next n)) : Injective (@leRecOn C n m hnm next) := by\n  <your proof body goes here>\n```\n\nCondition B — plain Lean, no shortcuts:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports, `simp`, and ordinary Lean tactics.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  induction hnm with\n  | refl =>\n    intro a b h\n    exact h\n  | @step m hnm ih =>\n    intro a b h\n    have h' : next (leRecOn hnm next a) = next (leRecOn hnm next b) := h\n    have := Hnext m h'\n    exact ih this\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\nerror: MaithRepr/ModelTestCheck.lean:26:4: Type mismatch\n  h\nhas type\n  leRecOn ⋯ (fun {k} => next) a = leRecOn ⋯ (fun {k} => next) b\nbut is expected to have type\n  a = b\n\nerror: MaithRepr/ModelTestCheck.lean:29:71: Type mismatch\n  h\nhas type\n  leRecOn ⋯ (fun {k} => next) a = leRecOn ⋯ (fun {k} => next) b\nbut is expected to have type\n  next (leRecOn hnm (fun {k} => ?m.63) a) = next (leRecOn hnm (fun {k} => ?m.75) b)\n\nerror: MaithRepr/ModelTestCheck.lean:29:60: Type mismatch\n  next\nhas type\n  C ?m.73 → C (?m.73 + 1)\nbut is expected to have type\n  C n → C n\n\nerror: build failed\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  induction hnm with\n  | refl =>\n    intro a b h\n    exact h\n  | @step m hnm ih =>\n    intro a b h\n    simp only [leRecOn_succ] at h\n    exact ih (Hnext m h)\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 859,
+        "total_tokens": 922,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 512,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 5.403328e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 5.403328e-05,
+          "upstream_inference_prompt_cost": 3.551128e-05,
+          "upstream_inference_completions_cost": 1.8522e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 632,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-21T15:29:03+00:00"
+}

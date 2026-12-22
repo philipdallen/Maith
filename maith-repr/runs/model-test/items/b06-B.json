@@ -1,0 +1,111 @@
+{
+  "lemma": "b06",
+  "group": "NatInt",
+  "file": "MaithRepr/Bench/NatInt.lean",
+  "statement": "theorem b06 (n m : Nat) : n + m - m = n := by",
+  "condition": "B",
+  "condition_name": "plain, no shortcuts",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\nnamespace Bench.NatInt\n```\n\nTheorem statement:\n```lean\ntheorem b06 (n m : Nat) : n + m - m = n := by\n  <your proof body goes here>\n```\n\nCondition B — plain Lean, no shortcuts:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports, `simp`, and ordinary Lean tactics.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "1cdd5877c46698b041516515d50669a5708a2cd0ce96c4218fa8d27a9d432403",
+  "one_shot_success": true,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": true,
+  "edit_count": 0,
+  "accepted_phase": "initial",
+  "accepted_proof": "exact Nat.add_sub_cancel n m",
+  "accepted_proof_chars": 28,
+  "final_proof": "exact Nat.add_sub_cancel n m",
+  "final_proof_chars": 28,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 47,
+      "reply": "```lean\nexact Nat.add_sub_cancel n m\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "exact Nat.add_sub_cancel n m",
+      "proof_info": {
+        "chars": 28,
+        "lines": 1,
+        "names": 1,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": true,
+        "compiler_returncode": 0,
+        "compiler_output": "ℹ [8559/8559] Replayed MaithRepr.ModelTestCheck\ninfo: MaithRepr/ModelTestCheck.lean:16:2: finish: closed by `rfl`\ninfo: MaithRepr/ModelTestCheck.lean:23:2: finish: closed by `omega`\ninfo: MaithRepr/ModelTestCheck.lean:30:2: finish: closed by `omega`\ninfo: MaithRepr/ModelTestCheck.lean:37:2: finish: closed by `omega`\ninfo: MaithRepr/ModelTestCheck.lean:45:2: calc_block: 2 step(s), starting at n + m + 0\n  → n + m   (Nat.add_zero)\n  → m + n   (Nat.add_comm)\n  last link closed by rfl/assumption\ninfo: MaithRepr/ModelTestCheck.lean:54:2: finish: closed by `omega`\ninfo: MaithRepr/ModelTestCheck.lean:61:2: finish: closed by `omega`\nBuild completed successfully (8559 jobs).\n",
+        "build_ms": 3924,
+        "check_file": "import MaithRepr.Basic\n\n/-!\nBench group B — `Nat` and `Int` facts.\n-/\n\nopen MaithRepr.R\n\nnamespace Bench.NatInt\n\n/-- B01 — add zero. -/\ntheorem b01_plain (n : Nat) : n + 0 = n := by\n  exact Nat.add_zero n\n\ntheorem b01_layer (n : Nat) : n + 0 = n := by\n  finish\n\n/-- B02 — multiply by one. -/\ntheorem b02_plain (n : Nat) : n * 1 = n := by\n  exact Nat.mul_one n\n\ntheorem b02_layer (n : Nat) : n * 1 = n := by\n  finish\n\n/-- B03 — commutativity of addition. -/\ntheorem b03_plain (n m : Nat) : n + m = m + n := by\n  exact Nat.add_comm n m\n\ntheorem b03_layer (n m : Nat) : n + m = m + n := by\n  finish\n\n/-- B04 — two is one plus one. -/\ntheorem b04_plain (n : Nat) : 2 * n = n + n := by\n  exact two_mul n\n\ntheorem b04_layer (n : Nat) : 2 * n = n + n := by\n  finish\n\n/-- B05 — two rewrites: drop the zero, then commute. -/\ntheorem b05_plain (n m : Nat) : n + m + 0 = m + n := by\n  calc n + m + 0 = n + m := by rw [Nat.add_zero]\n    _ = m + n := by rw [Nat.add_comm]\n\ntheorem b05_layer (n m : Nat) : n + m + 0 = m + n := by\n  calc_block\n    | Nat.add_zero\n    | Nat.add_comm\n\n/-- B06 — cancel a right summand. -/\ntheorem b06_plain (n m : Nat) : n + m - m = n := by\n  exact Nat.add_sub_cancel n m\n\ntheorem b06_layer (n m : Nat) : n + m - m = n := by\n  finish\n\n/-- B07 — double negation on `Int`. -/\ntheorem b07_plain (k : Int) : -(-k) = k := by\n  exact Int.neg_neg k\n\ntheorem b07_layer (k : Int) : -(-k) = k := by\n  finish\n\nend Bench.NatInt\n"
+      },
+      "success": true,
+      "checker_error": "ℹ [8559/8559] Replayed MaithRepr.ModelTestCheck\ninfo: MaithRepr/ModelTestCheck.lean:16:2: finish: closed by `rfl`\ninfo: MaithRepr/ModelTestCheck.lean:23:2: finish: closed by `omega`\ninfo: MaithRepr/ModelTestCheck.lean:30:2: finish: closed by `omega`\ninfo: MaithRepr/ModelTestCheck.lean:37:2: finish: closed by `omega`\ninfo: MaithRepr/ModelTestCheck.lean:45:2: calc_block: 2 step(s), starting at n + m + 0\n  → n + m   (Nat.add_zero)\n  → m + n   (Nat.add_comm)\n  last link closed by rfl/assumption\ninfo: MaithRepr/ModelTestCheck.lean:54:2: finish: closed by `omega`\ninfo: MaithRepr/ModelTestCheck.lean:61:2: finish: closed by `omega`\nBuild completed successfully (8559 jobs)."
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 47,
+      "lemma": "b06",
+      "condition": "B",
+      "phase": "initial",
+      "started_at": "2026-12-21T14:47:22+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\nnamespace Bench.NatInt\n```\n\nTheorem statement:\n```lean\ntheorem b06 (n m : Nat) : n + m - m = n := by\n  <your proof body goes here>\n```\n\nCondition B — plain Lean, no shortcuts:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports, `simp`, and ordinary Lean tactics.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nexact Nat.add_sub_cancel n m\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 15,
+        "prompt_tokens": 407,
+        "total_tokens": 422,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 4.4296e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.4296e-05,
+          "upstream_inference_prompt_cost": 3.9886e-05,
+          "upstream_inference_completions_cost": 4.41e-06
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 805,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-21T14:47:25+00:00"
+}

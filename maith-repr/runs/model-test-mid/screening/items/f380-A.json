@@ -1,0 +1,112 @@
+{
+  "lemma": "f380",
+  "group": "CyclicallyReduced",
+  "file": "MaithRepr/FastBench/GroupTheoryFreeGroupCyclicallyReduced.lean",
+  "statement": "theorem f380_plain (h : IsCyclicallyReduced L) (n : ℕ) :\n    IsCyclicallyReduced (List.replicate n L).flatten := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/GroupTheory/FreeGroup/CyclicallyReduced.lean\nnamespace FreeGroup\nnamespace IsCyclicallyReduced\nopen List\nuniverse u\nvariable {α : Type u}\nvariable {L L₁ L₂ L₃ : List (α × Bool)}\n```\n\nTheorem statement:\n```lean\ntheorem f380_plain (h : IsCyclicallyReduced L) (n : ℕ) :\n    IsCyclicallyReduced (List.replicate n L).flatten := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "9b6aa7439f7e20c51e84f48de404c738bc87b93612251389e363a193ec229556",
+  "one_shot_success": false,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 0,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "induction n with\n| zero => simp [IsCyclicallyReduced]\n| succ n ih =>\n  rw [List.replicate_succ, List.flatten_cons]\n  exact IsCyclicallyReduced.append h ih",
+  "final_proof_chars": 150,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1,
+      "reply": "```lean\ninduction n with\n| zero => simp [IsCyclicallyReduced]\n| succ n ih =>\n  rw [List.replicate_succ, List.flatten_cons]\n  exact IsCyclicallyReduced.append h ih\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "induction n with\n| zero => simp [IsCyclicallyReduced]\n| succ n ih =>\n  rw [List.replicate_succ, List.flatten_cons]\n  exact IsCyclicallyReduced.append h ih",
+      "proof_info": {
+        "chars": 150,
+        "lines": 5,
+        "names": 3,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 0,
+        "compiler_output": "",
+        "build_ms": 0,
+        "check_file": null
+      },
+      "success": false,
+      "checker_error": ""
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1,
+      "lemma": "f380",
+      "condition": "A",
+      "phase": "initial",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/GroupTheory/FreeGroup/CyclicallyReduced.lean\nnamespace FreeGroup\nnamespace IsCyclicallyReduced\nopen List\nuniverse u\nvariable {α : Type u}\nvariable {L L₁ L₂ L₃ : List (α × Bool)}\n```\n\nTheorem statement:\n```lean\ntheorem f380_plain (h : IsCyclicallyReduced L) (n : ℕ) :\n    IsCyclicallyReduced (List.replicate n L).flatten := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\ninduction n with\n| zero => simp [IsCyclicallyReduced]\n| succ n ih =>\n  rw [List.replicate_succ, List.flatten_cons]\n  exact IsCyclicallyReduced.append h ih\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 472,
+        "total_tokens": 527,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 6.2426e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 6.2426e-05,
+          "upstream_inference_prompt_cost": 4.6256e-05,
+          "upstream_inference_completions_cost": 1.617e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 496,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T02:52:49+00:00",
+  "_batch_compiled": true,
+  "_screening_note": "Batch pre-check not accepted; shadow validation failed."
+}

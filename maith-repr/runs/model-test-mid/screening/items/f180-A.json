@@ -1,0 +1,112 @@
+{
+  "lemma": "f180",
+  "group": "Loop",
+  "file": "MaithRepr/FastBench/CombinatoricsMatroidLoop.lean",
+  "statement": "theorem f180_plain (M : Matroid α) (e : α) : List.TFAE [\n    M.IsLoop e,\n    e ∈ M.closure ∅,\n    M.IsCircuit {e},\n    M.Dep {e},\n    ∀ ⦃B⦄, M.IsBase B → e ∈ M.E \\ B] := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/Matroid/Loop.lean\nnamespace Matroid\nopen Set\nvariable {α β : Type*} {M N : Matroid α} {e f : α} {F X C I : Set α}\n```\n\nTheorem statement:\n```lean\ntheorem f180_plain (M : Matroid α) (e : α) : List.TFAE [\n    M.IsLoop e,\n    e ∈ M.closure ∅,\n    M.IsCircuit {e},\n    M.Dep {e},\n    ∀ ⦃B⦄, M.IsBase B → e ∈ M.E \\ B] := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "44182473f43d4a907d31a0c1774b2d1f0b97d65223b015a236e077bf87987580",
+  "one_shot_success": false,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 0,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "simp [isLoop_iff, isBase_iff, and_comm]\ntfae_finish",
+  "final_proof_chars": 51,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1,
+      "reply": "```lean\n  tfae_have 1 ↔ 2 := by\n    simp [isLoop_iff, closure_iff_flat, isFlat_iff, subset_antisymm_iff, and_comm]\n  tfae_have 1 ↔ 3 := by\n    simp [isLoop_iff, isCircuit_iff, isCircuit_iff_dep_forall_subset, dep_iff, and_comm]\n  tfae_have 1 ↔ 4 := by\n    simp [isLoop_iff, dep_iff, and_comm]\n  tfae_have 1 ↔ 5 := by\n    simp [isLoop_iff, isBase_iff, and_comm]\n  tfae_finish\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "simp [isLoop_iff, isBase_iff, and_comm]\ntfae_finish",
+      "proof_info": {
+        "chars": 51,
+        "lines": 2,
+        "names": 4,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 0,
+        "compiler_output": "",
+        "build_ms": 0,
+        "check_file": null
+      },
+      "success": false,
+      "checker_error": ""
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1,
+      "lemma": "f180",
+      "condition": "A",
+      "phase": "initial",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/Matroid/Loop.lean\nnamespace Matroid\nopen Set\nvariable {α β : Type*} {M N : Matroid α} {e f : α} {F X C I : Set α}\n```\n\nTheorem statement:\n```lean\ntheorem f180_plain (M : Matroid α) (e : α) : List.TFAE [\n    M.IsLoop e,\n    e ∈ M.closure ∅,\n    M.IsCircuit {e},\n    M.Dep {e},\n    ∀ ⦃B⦄, M.IsBase B → e ∈ M.E \\ B] := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  tfae_have 1 ↔ 2 := by\n    simp [isLoop_iff, closure_iff_flat, isFlat_iff, subset_antisymm_iff, and_comm]\n  tfae_have 1 ↔ 3 := by\n    simp [isLoop_iff, isCircuit_iff, isCircuit_iff_dep_forall_subset, dep_iff, and_comm]\n  tfae_have 1 ↔ 4 := by\n    simp [isLoop_iff, dep_iff, and_comm]\n  tfae_have 1 ↔ 5 := by\n    simp [isLoop_iff, isBase_iff, and_comm]\n  tfae_finish\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 160,
+        "prompt_tokens": 498,
+        "total_tokens": 658,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 9.5844e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 9.5844e-05,
+          "upstream_inference_prompt_cost": 4.8804e-05,
+          "upstream_inference_completions_cost": 4.704e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1099,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T02:52:49+00:00",
+  "_batch_compiled": true,
+  "_screening_note": "Batch pre-check not accepted; shadow validation failed."
+}
