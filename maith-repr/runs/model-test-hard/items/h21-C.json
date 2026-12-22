@@ -1,0 +1,203 @@
+{
+  "lemma": "h21",
+  "group": "NatInt",
+  "file": "MaithRepr/HardBench/NatInt.lean",
+  "statement": "theorem h21_plain (h : 1 < a.natAbs) : ((a ^ ·) : ℕ → ℤ).Injective := by",
+  "condition": "C",
+  "condition_name": "representation layer",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Int/Basic.lean\nopen Function\nopen Nat\nopen Int\nvariable {a : ℤ}\n```\n\nTheorem statement:\n```lean\ntheorem h21_plain (h : 1 < a.natAbs) : ((a ^ ·) : ℕ → ℤ).Injective := by\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "44ba538c49f6c45955ccf8db8e525be146791ddaa77bab5b503e72923aee56af",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "have hd := Int.natAbs_dvd_natAbs.mpr hpow\n        simpa using hd\n      have := Nat.pow_eq_one.mp habs\n      omega\n    have heq : m = k + 1 := le_antisymm hle' hle\n    rw [heq]\nhave := key n hmn\nexact this",
+  "final_proof_chars": 176,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 113,
+      "reply": "```lean\nintro m n hmn\nhave h1 : a.natAbs ≠ 1 := by omega\nhave h2 : a ≠ 0 := by\n  intro h0\n  rw [h0] at h1\n  simp at h1\nhave h3 : a ≠ 1 := by\n  intro h0\n  rw [h0] at h1\n  simp at h1\nhave h4 : a ≠ -1 := by\n  intro h0\n  rw [h0] at h1\n  simp at h1\nhave key : ∀ k : ℕ, a ^ k = a ^ m → k = m := by\n  intro k\n  induction k with\n  | zero =>\n    intro hk\n    have hm : m = 0 := by\n      by_contra hm0\n      have hmpos : 0 < m := Nat.pos_of_ne_zero hm0\n      have : a ∣ a ^ m := dvd_pow_self a hmpos\n      rw [← hk] at this\n      simp at this\n      exact h2 this\n    rw [hm]\n  | succ k ih =>\n    intro hk\n    have hkpos : 0 < k + 1 := Nat.succ_pos k\n    have hmpos : 0 < m := by\n      by_contra hm0\n      have hmz : m = 0 := Nat.eq_zero_of_not_pos hm0\n      rw [hmz] at hk\n      simp at hk\n      exact h2 hk.symm\n    have hdvd : a ∣ a ^ (k + 1) := dvd_pow_self a hkpos\n    rw [hk] at hdvd\n    have hle : k + 1 ≤ m := by\n      by_contra hlt\n      have hmlt : m < k + 1 := Nat.lt_of_not_le hlt\n      have hdvd2 : a ^ (k + 1) ∣ a ^ m := pow_dvd_pow a (Nat.le_of_lt hmlt)\n      have hdvd3 : a ^ (k + 1) ∣ a ^ (k + 1) := dvd_refl _\n      have := Nat.dvd_sub hdvd3 hdvd2 (Nat.le_of_lt hmlt)\n      rw [Nat.sub_self] at this\n      have hpow : a ^ (k + 1) ∣ 1 := by simpa using this\n      have habs : a.natAbs ^ (k + 1) = 1 := by\n        have := Int.natAbs_dvd_natAbs.mpr hpow\n        simpa using this\n      have := Nat.pow_eq_one.mp habs\n      omega\n    have hle' : m ≤ k + 1 := by\n      by_contra hlt\n      have hmlt : k + 1 < m := Nat.lt_of_not_le hlt\n      have hdvd2 : a ^ m ∣ a ^ (k + 1) := pow_dvd_pow a (Nat.le_of_lt hmlt)\n      have hdvd3 : a ^ m ∣ a ^ m := dvd_refl _\n      have := Nat.dvd_sub hdvd3 hdvd2 (Nat.le_of_lt hmlt)\n      rw [Nat.sub_self] at this\n      have hpow : a ^ m ∣ 1 := by simpa using this\n      have habs : a.natAbs ^ m = 1 := by\n        have := Int.natAbs_dvd_natAbs.mpr hpow\n        simpa using this\n      have := Nat.pow_eq_one.mp habs\n      omega\n    have heq : m = k + 1 := le_antisymm hle' hle\n    rw [heq]\nhave := key n hmn\nexact this\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "have := Int.natAbs_dvd_natAbs.mpr hpow\n        simpa using this\n      have := Nat.pow_eq_one.mp habs\n      omega\n    have heq : m = k + 1 := le_antisymm hle' hle\n    rw [heq]\nhave := key n hmn\nexact this",
+      "proof_info": {
+        "chars": 175,
+        "lines": 8,
+        "names": 3,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [133/133] Building MaithRepr.ModelTestCheck (704ms)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nwarning: MaithRepr/ModelTestCheck.lean:13:8: declaration uses `sorry`\nerror: MaithRepr/ModelTestCheck.lean:19:36: Unknown identifier `hpow`\nerror: MaithRepr/ModelTestCheck.lean:18:70: unsolved goals\na : ℤ\nh : 1 < a.natAbs\n⊢ Injective fun x => a ^ x\nerror: MaithRepr/ModelTestCheck.lean:20:16: unexpected token 'using'; expected command\nwarning: MaithRepr/ModelTestCheck.lean:28:8: declaration uses `sorry`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 1565,
+        "check_file": "import MaithRepr.HardSrc.IntBasic\n\nnamespace HardBench.NatInt\n\nopen Function\nopen Nat\nopen Int\n\n-- Statements only. Proof bodies are replaced by the checker during runs.\n\nvariable {P : ℤ → Sort*} {m n : ℤ}\nvariable {lt : ∀ n < m, P n} {ge : ∀ n ≥ m, (∀ k < n, P k) → P n}\ntheorem h20_plain :\n    ∀ hn : m ≤ n, m.strongRec lt ge n = ge n hn fun k _ ↦ m.strongRec lt ge k := by\n  sorry\n\nvariable {a : ℤ}\ntheorem h21_plain (h : 1 < a.natAbs) : ((a ^ ·) : ℕ → ℤ).Injective := by\n  have := Int.natAbs_dvd_natAbs.mpr hpow\n          simpa using this\n        have := Nat.pow_eq_one.mp habs\n        omega\n      have heq : m = k + 1 := le_antisymm hle' hle\n      rw [heq]\n  have := key n hmn\n  exact this\n\ntheorem h22_plain {C : ℕ → Sort*} {n m} (hnm : n ≤ m) (next : ∀ {k}, C k → C (k + 1))\n    (Hnext : ∀ n, Injective (@next n)) : Injective (@leRecOn C n m hnm next) := by\n  sorry\n\nend HardBench.NatInt\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:19:36: Unknown identifier `hpow`\n\nerror: MaithRepr/ModelTestCheck.lean:18:70: unsolved goals\na : ℤ\nh : 1 < a.natAbs\n⊢ Injective fun x => a ^ x\n\nerror: MaithRepr/ModelTestCheck.lean:20:16: unexpected token 'using'; expected command\n\nerror: build failed"
+    },
+    {
+      "phase": "repair",
+      "call_index": 114,
+      "reply": "```lean\nintro m n hmn\nhave h1 : a.natAbs ≠ 1 := by omega\nhave h2 : a ≠ 0 := by\n  intro h0\n  rw [h0] at h1\n  simp at h1\nhave key : ∀ k : ℕ, a ^ k = a ^ m → k = m := by\n  intro k\n  induction k with\n  | zero =>\n    intro hk\n    have hm : m = 0 := by\n      by_contra hm0\n      have hmpos : 0 < m := Nat.pos_of_ne_zero hm0\n      have hd : a ∣ a ^ m := dvd_pow_self a hmpos\n      rw [← hk] at hd\n      simp at hd\n      exact h2 hd\n    rw [hm]\n  | succ k ih =>\n    intro hk\n    have hkpos : 0 < k + 1 := Nat.succ_pos k\n    have hmpos : 0 < m := by\n      by_contra hm0\n      have hmz : m = 0 := Nat.eq_zero_of_not_pos hm0\n      rw [hmz] at hk\n      simp at hk\n      exact h2 hk.symm\n    have hdvd : a ∣ a ^ (k + 1) := dvd_pow_self a hkpos\n    rw [hk] at hdvd\n    have hle : k + 1 ≤ m := by\n      by_contra hlt\n      have hmlt : m < k + 1 := Nat.lt_of_not_le hlt\n      have hdvd2 : a ^ (k + 1) ∣ a ^ m := pow_dvd_pow a (Nat.le_of_lt hmlt)\n      have hdvd3 : a ^ (k + 1) ∣ a ^ (k + 1) := dvd_refl _\n      have hsub := Nat.dvd_sub hdvd3 hdvd2 (Nat.le_of_lt hmlt)\n      rw [Nat.sub_self] at hsub\n      have hpow : a ^ (k + 1) ∣ 1 := by simpa using hsub\n      have habs : a.natAbs ^ (k + 1) = 1 := by\n        have hd := Int.natAbs_dvd_natAbs.mpr hpow\n        simpa using hd\n      have := Nat.pow_eq_one.mp habs\n      omega\n    have hle' : m ≤ k + 1 := by\n      by_contra hlt\n      have hmlt : k + 1 < m := Nat.lt_of_not_le hlt\n      have hdvd2 : a ^ m ∣ a ^ (k + 1) := pow_dvd_pow a (Nat.le_of_lt hmlt)\n      have hdvd3 : a ^ m ∣ a ^ m := dvd_refl _\n      have hsub := Nat.dvd_sub hdvd3 hdvd2 (Nat.le_of_lt hmlt)\n      rw [Nat.sub_self] at hsub\n      have hpow : a ^ m ∣ 1 := by simpa using hsub\n      have habs : a.natAbs ^ m = 1 := by\n        have hd := Int.natAbs_dvd_natAbs.mpr hpow\n        simpa using hd\n      have := Nat.pow_eq_one.mp habs\n      omega\n    have heq : m = k + 1 := le_antisymm hle' hle\n    rw [heq]\nhave := key n hmn\nexact this\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "have hd := Int.natAbs_dvd_natAbs.mpr hpow\n        simpa using hd\n      have := Nat.pow_eq_one.mp habs\n      omega\n    have heq : m = k + 1 := le_antisymm hle' hle\n    rw [heq]\nhave := key n hmn\nexact this",
+      "proof_info": {
+        "chars": 176,
+        "lines": 8,
+        "names": 3,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [133/133] Building MaithRepr.ModelTestCheck (724ms)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nwarning: MaithRepr/ModelTestCheck.lean:13:8: declaration uses `sorry`\nerror: MaithRepr/ModelTestCheck.lean:19:39: Unknown identifier `hpow`\nerror: MaithRepr/ModelTestCheck.lean:18:70: unsolved goals\na : ℤ\nh : 1 < a.natAbs\n⊢ Injective fun x => a ^ x\nerror: MaithRepr/ModelTestCheck.lean:20:16: unexpected token 'using'; expected command\nwarning: MaithRepr/ModelTestCheck.lean:28:8: declaration uses `sorry`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 1560,
+        "check_file": "import MaithRepr.HardSrc.IntBasic\n\nnamespace HardBench.NatInt\n\nopen Function\nopen Nat\nopen Int\n\n-- Statements only. Proof bodies are replaced by the checker during runs.\n\nvariable {P : ℤ → Sort*} {m n : ℤ}\nvariable {lt : ∀ n < m, P n} {ge : ∀ n ≥ m, (∀ k < n, P k) → P n}\ntheorem h20_plain :\n    ∀ hn : m ≤ n, m.strongRec lt ge n = ge n hn fun k _ ↦ m.strongRec lt ge k := by\n  sorry\n\nvariable {a : ℤ}\ntheorem h21_plain (h : 1 < a.natAbs) : ((a ^ ·) : ℕ → ℤ).Injective := by\n  have hd := Int.natAbs_dvd_natAbs.mpr hpow\n          simpa using hd\n        have := Nat.pow_eq_one.mp habs\n        omega\n      have heq : m = k + 1 := le_antisymm hle' hle\n      rw [heq]\n  have := key n hmn\n  exact this\n\ntheorem h22_plain {C : ℕ → Sort*} {n m} (hnm : n ≤ m) (next : ∀ {k}, C k → C (k + 1))\n    (Hnext : ∀ n, Injective (@next n)) : Injective (@leRecOn C n m hnm next) := by\n  sorry\n\nend HardBench.NatInt\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:19:39: Unknown identifier `hpow`\n\nerror: MaithRepr/ModelTestCheck.lean:18:70: unsolved goals\na : ℤ\nh : 1 < a.natAbs\n⊢ Injective fun x => a ^ x\n\nerror: MaithRepr/ModelTestCheck.lean:20:16: unexpected token 'using'; expected command\n\nerror: build failed"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 113,
+      "lemma": "h21",
+      "condition": "C",
+      "phase": "initial",
+      "started_at": "2026-12-21T15:28:47+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Int/Basic.lean\nopen Function\nopen Nat\nopen Int\nvariable {a : ℤ}\n```\n\nTheorem statement:\n```lean\ntheorem h21_plain (h : 1 < a.natAbs) : ((a ^ ·) : ℕ → ℤ).Injective := by\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nintro m n hmn\nhave h1 : a.natAbs ≠ 1 := by omega\nhave h2 : a ≠ 0 := by\n  intro h0\n  rw [h0] at h1\n  simp at h1\nhave h3 : a ≠ 1 := by\n  intro h0\n  rw [h0] at h1\n  simp at h1\nhave h4 : a ≠ -1 := by\n  intro h0\n  rw [h0] at h1\n  simp at h1\nhave key : ∀ k : ℕ, a ^ k = a ^ m → k = m := by\n  intro k\n  induction k with\n  | zero =>\n    intro hk\n    have hm : m = 0 := by\n      by_contra hm0\n      have hmpos : 0 < m := Nat.pos_of_ne_zero hm0\n      have : a ∣ a ^ m := dvd_pow_self a hmpos\n      rw [← hk] at this\n      simp at this\n      exact h2 this\n    rw [hm]\n  | succ k ih =>\n    intro hk\n    have hkpos : 0 < k + 1 := Nat.succ_pos k\n    have hmpos : 0 < m := by\n      by_contra hm0\n      have hmz : m = 0 := Nat.eq_zero_of_not_pos hm0\n      rw [hmz] at hk\n      simp at hk\n      exact h2 hk.symm\n    have hdvd : a ∣ a ^ (k + 1) := dvd_pow_self a hkpos\n    rw [hk] at hdvd\n    have hle : k + 1 ≤ m := by\n      by_contra hlt\n      have hmlt : m < k + 1 := Nat.lt_of_not_le hlt\n      have hdvd2 : a ^ (k + 1) ∣ a ^ m := pow_dvd_pow a (Nat.le_of_lt hmlt)\n      have hdvd3 : a ^ (k + 1) ∣ a ^ (k + 1) := dvd_refl _\n      have := Nat.dvd_sub hdvd3 hdvd2 (Nat.le_of_lt hmlt)\n      rw [Nat.sub_self] at this\n      have hpow : a ^ (k + 1) ∣ 1 := by simpa using this\n      have habs : a.natAbs ^ (k + 1) = 1 := by\n        have := Int.natAbs_dvd_natAbs.mpr hpow\n        simpa using this\n      have := Nat.pow_eq_one.mp habs\n      omega\n    have hle' : m ≤ k + 1 := by\n      by_contra hlt\n      have hmlt : k + 1 < m := Nat.lt_of_not_le hlt\n      have hdvd2 : a ^ m ∣ a ^ (k + 1) := pow_dvd_pow a (Nat.le_of_lt hmlt)\n      have hdvd3 : a ^ m ∣ a ^ m := dvd_refl _\n      have := Nat.dvd_sub hdvd3 hdvd2 (Nat.le_of_lt hmlt)\n      rw [Nat.sub_self] at this\n      have hpow : a ^ m ∣ 1 := by simpa using this\n      have habs : a.natAbs ^ m = 1 := by\n        have := Int.natAbs_dvd_natAbs.mpr hpow\n        simpa using this\n      have := Nat.pow_eq_one.mp habs\n      omega\n    have heq : m = k + 1 := le_antisymm hle' hle\n    rw [heq]\nhave := key n hmn\nexact this\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 871,
+        "prompt_tokens": 732,
+        "total_tokens": 1603,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.00032781,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00032781,
+          "upstream_inference_prompt_cost": 7.1736e-05,
+          "upstream_inference_completions_cost": 0.000256074
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 4320,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 114,
+      "lemma": "h21",
+      "condition": "C",
+      "phase": "repair",
+      "started_at": "2026-12-21T15:28:52+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Int/Basic.lean\nopen Function\nopen Nat\nopen Int\nvariable {a : ℤ}\n```\n\nTheorem statement:\n```lean\ntheorem h21_plain (h : 1 < a.natAbs) : ((a ^ ·) : ℕ → ℤ).Injective := by\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\nintro m n hmn\nhave h1 : a.natAbs ≠ 1 := by omega\nhave h2 : a ≠ 0 := by\n  intro h0\n  rw [h0] at h1\n  simp at h1\nhave h3 : a ≠ 1 := by\n  intro h0\n  rw [h0] at h1\n  simp at h1\nhave h4 : a ≠ -1 := by\n  intro h0\n  rw [h0] at h1\n  simp at h1\nhave key : ∀ k : ℕ, a ^ k = a ^ m → k = m := by\n  intro k\n  induction k with\n  | zero =>\n    intro hk\n    have hm : m = 0 := by\n      by_contra hm0\n      have hmpos : 0 < m := Nat.pos_of_ne_zero hm0\n      have : a ∣ a ^ m := dvd_pow_self a hmpos\n      rw [← hk] at this\n      simp at this\n      exact h2 this\n    rw [hm]\n  | succ k ih =>\n    intro hk\n    have hkpos : 0 < k + 1 := Nat.succ_pos k\n    have hmpos : 0 < m := by\n      by_contra hm0\n      have hmz : m = 0 := Nat.eq_zero_of_not_pos hm0\n      rw [hmz] at hk\n      simp at hk\n      exact h2 hk.symm\n    have hdvd : a ∣ a ^ (k + 1) := dvd_pow_self a hkpos\n    rw [hk] at hdvd\n    have hle : k + 1 ≤ m := by\n      by_contra hlt\n      have hmlt : m < k + 1 := Nat.lt_of_not_le hlt\n      have hdvd2 : a ^ (k + 1) ∣ a ^ m := pow_dvd_pow a (Nat.le_of_lt hmlt)\n      have hdvd3 : a ^ (k + 1) ∣ a ^ (k + 1) := dvd_refl _\n      have := Nat.dvd_sub hdvd3 hdvd2 (Nat.le_of_lt hmlt)\n      rw [Nat.sub_self] at this\n      have hpow : a ^ (k + 1) ∣ 1 := by simpa using this\n      have habs : a.natAbs ^ (k + 1) = 1 := by\n        have := Int.natAbs_dvd_natAbs.mpr hpow\n        simpa using this\n      have := Nat.pow_eq_one.mp habs\n      omega\n    have hle' : m ≤ k + 1 := by\n      by_contra hlt\n      have hmlt : k + 1 < m := Nat.lt_of_not_le hlt\n      have hdvd2 : a ^ m ∣ a ^ (k + 1) := pow_dvd_pow a (Nat.le_of_lt hmlt)\n      have hdvd3 : a ^ m ∣ a ^ m := dvd_refl _\n      have := Nat.dvd_sub hdvd3 hdvd2 (Nat.le_of_lt hmlt)\n      rw [Nat.sub_self] at this\n      have hpow : a ^ m ∣ 1 := by simpa using this\n      have habs : a.natAbs ^ m = 1 := by\n        have := Int.natAbs_dvd_natAbs.mpr hpow\n        simpa using this\n      have := Nat.pow_eq_one.mp habs\n      omega\n    have heq : m = k + 1 := le_antisymm hle' hle\n    rw [heq]\nhave := key n hmn\nexact this\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\nerror: MaithRepr/ModelTestCheck.lean:19:36: Unknown identifier `hpow`\n\nerror: MaithRepr/ModelTestCheck.lean:18:70: unsolved goals\na : ℤ\nh : 1 < a.natAbs\n⊢ Injective fun x => a ^ x\n\nerror: MaithRepr/ModelTestCheck.lean:20:16: unexpected token 'using'; expected command\n\nerror: build failed\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nintro m n hmn\nhave h1 : a.natAbs ≠ 1 := by omega\nhave h2 : a ≠ 0 := by\n  intro h0\n  rw [h0] at h1\n  simp at h1\nhave key : ∀ k : ℕ, a ^ k = a ^ m → k = m := by\n  intro k\n  induction k with\n  | zero =>\n    intro hk\n    have hm : m = 0 := by\n      by_contra hm0\n      have hmpos : 0 < m := Nat.pos_of_ne_zero hm0\n      have hd : a ∣ a ^ m := dvd_pow_self a hmpos\n      rw [← hk] at hd\n      simp at hd\n      exact h2 hd\n    rw [hm]\n  | succ k ih =>\n    intro hk\n    have hkpos : 0 < k + 1 := Nat.succ_pos k\n    have hmpos : 0 < m := by\n      by_contra hm0\n      have hmz : m = 0 := Nat.eq_zero_of_not_pos hm0\n      rw [hmz] at hk\n      simp at hk\n      exact h2 hk.symm\n    have hdvd : a ∣ a ^ (k + 1) := dvd_pow_self a hkpos\n    rw [hk] at hdvd\n    have hle : k + 1 ≤ m := by\n      by_contra hlt\n      have hmlt : m < k + 1 := Nat.lt_of_not_le hlt\n      have hdvd2 : a ^ (k + 1) ∣ a ^ m := pow_dvd_pow a (Nat.le_of_lt hmlt)\n      have hdvd3 : a ^ (k + 1) ∣ a ^ (k + 1) := dvd_refl _\n      have hsub := Nat.dvd_sub hdvd3 hdvd2 (Nat.le_of_lt hmlt)\n      rw [Nat.sub_self] at hsub\n      have hpow : a ^ (k + 1) ∣ 1 := by simpa using hsub\n      have habs : a.natAbs ^ (k + 1) = 1 := by\n        have hd := Int.natAbs_dvd_natAbs.mpr hpow\n        simpa using hd\n      have := Nat.pow_eq_one.mp habs\n      omega\n    have hle' : m ≤ k + 1 := by\n      by_contra hlt\n      have hmlt : k + 1 < m := Nat.lt_of_not_le hlt\n      have hdvd2 : a ^ m ∣ a ^ (k + 1) := pow_dvd_pow a (Nat.le_of_lt hmlt)\n      have hdvd3 : a ^ m ∣ a ^ m := dvd_refl _\n      have hsub := Nat.dvd_sub hdvd3 hdvd2 (Nat.le_of_lt hmlt)\n      rw [Nat.sub_self] at hsub\n      have hpow : a ^ m ∣ 1 := by simpa using hsub\n      have habs : a.natAbs ^ m = 1 := by\n        have hd := Int.natAbs_dvd_natAbs.mpr hpow\n        simpa using hd\n      have := Nat.pow_eq_one.mp habs\n      omega\n    have heq : m = k + 1 := le_antisymm hle' hle\n    rw [heq]\nhave := key n hmn\nexact this\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 824,
+        "prompt_tokens": 1766,
+        "total_tokens": 2590,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 1536,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.00026931184,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00026931184,
+          "upstream_inference_prompt_cost": 2.705584e-05,
+          "upstream_inference_completions_cost": 0.000242256
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 3137,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-21T15:28:54+00:00"
+}

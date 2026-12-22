@@ -1,0 +1,44 @@
+{
+  "n_candidates": 32,
+  "n_failures": 28,
+  "n_selected": 20,
+  "selected": [
+    "h01",
+    "h02",
+    "h03",
+    "h04",
+    "h05",
+    "h06",
+    "h07",
+    "h08",
+    "h09",
+    "h10",
+    "h11",
+    "h12",
+    "h13",
+    "h14",
+    "h15",
+    "h16",
+    "h19",
+    "h20",
+    "h21",
+    "h22"
+  ],
+  "extra_failures_after_first_20": [
+    "h23",
+    "h24",
+    "h25",
+    "h26",
+    "h27",
+    "h28",
+    "h31",
+    "h32"
+  ],
+  "screen_successes": [
+    "h17",
+    "h18",
+    "h29",
+    "h30"
+  ],
+  "failure_order_fixed_by_candidate_id": true
+}

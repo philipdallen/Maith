@@ -1,0 +1,203 @@
+{
+  "lemma": "h20",
+  "group": "NatInt",
+  "file": "MaithRepr/HardBench/NatInt.lean",
+  "statement": "theorem h20_plain :\n    ∀ hn : m ≤ n, m.strongRec lt ge n = ge n hn fun k _ ↦ m.strongRec lt ge k := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Int/Basic.lean\nopen Function\nopen Nat\nopen Int\nvariable {P : ℤ → Sort*} {m n : ℤ}\nvariable {lt : ∀ n < m, P n} {ge : ∀ n ≥ m, (∀ k < n, P k) → P n}\n```\n\nTheorem statement:\n```lean\ntheorem h20_plain :\n    ∀ hn : m ≤ n, m.strongRec lt ge n = ge n hn fun k _ ↦ m.strongRec lt ge k := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "2d5b5dcee8c39b7f326b06a8004fdc19cd7359aac5ec68084544a7e7bf2ea54e",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "intro hn\nunfold Int.strongRec\nsplit\n· rename_i h\n  exact absurd hn (not_le.mpr h)\n· rename_i h\n  congr 1\n  funext k\n  funext hk\n  unfold Int.strongRec\n  split\n  · rfl\n  · rename_i hkm\n    exact absurd hk (not_lt.mpr (le_of_lt hkm))",
+  "final_proof_chars": 211,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 37,
+      "reply": "```lean\n  intro hn\n  unfold Int.strongRec\n  split\n  · rename_i h\n    exact absurd hn (not_le.mpr h)\n  · rfl\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "intro hn\nunfold Int.strongRec\nsplit\n· rename_i h\n  exact absurd hn (not_le.mpr h)\n· rfl",
+      "proof_info": {
+        "chars": 85,
+        "lines": 6,
+        "names": 3,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [133/133] Building MaithRepr.ModelTestCheck (730ms)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nerror: MaithRepr/ModelTestCheck.lean:19:20: Application type mismatch: The argument\n  not_le.mpr ?m.56\nhas type\n  ¬@LE.le ?m.50 LinearOrder.toPartialOrder.toLE ?m.52 ?m.53\nbut is expected to have type\n  ¬@LE.le ℤ instLEInt m n\nin the application\n  absurd hn (not_le.mpr ?m.56)\nerror: MaithRepr/ModelTestCheck.lean:20:4: Tactic `rfl` failed: The left-hand side\n  ge n ⋯\n    (Int.inductionOn' (motive := fun x => (k : ℤ) → k < x → (fun x => P x) k) n m lt\n      (fun _n a ih l a_1 => if hlm : l < m then lt l hlm else ge l ⋯ fun k x => ih k ⋯) fun n x hn l x_1 => hn l ⋯)\nis not definitionally equal to the right-hand side\n  ge n hn fun k x =>\n    if hnm : k < m then lt k hnm\n    else\n      ge k ⋯\n        (Int.inductionOn' (motive := fun x => (k : ℤ) → k < x → (fun x => P x) k) k m lt\n          (fun _n a ih l a_1 => if hlm : l < m then lt l hlm else ge l ⋯ fun k x => ih k ⋯) fun n x hn l x_1 => hn l ⋯)\n\ncase isFalse\nP : ℤ → Sort u_1\nm n : ℤ\nlt : (n : ℤ) → n < m → P n\nge : (n : ℤ) → n ≥ m → ((k : ℤ) → k < n → P k) → P n\nhn : m ≤ n\nh✝ : ¬n < m\n⊢ ge n ⋯\n      (Int.inductionOn' (motive := fun x => (k : ℤ) → k < x → (fun x => P x) k) n m lt\n        (fun _n a ih l a_1 => if hlm : l < m then lt l hlm else ge l ⋯ fun k x => ih k ⋯) fun n x hn l x_1 => hn l ⋯) =\n    ge n hn fun k x =>\n      if hnm : k < m then lt k hnm\n      else\n        ge k ⋯\n          (Int.inductionOn' (motive := fun x => (k : ℤ) → k < x → (fun x => P x) k) k m lt\n            (fun _n a ih l a_1 => if hlm : l < m then lt l hlm else ge l ⋯ fun k x => ih k ⋯) fun n x hn l x_1 =>\n            hn l ⋯)\nwarning: MaithRepr/ModelTestCheck.lean:23:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:26:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:30:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:34:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:38:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:42:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:46:8: declaration uses `sorry`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 1574,
+        "check_file": "import MaithRepr.HardSrc.IntBasic\n\nnamespace HardBench.NatInt\n\nopen Function\nopen Nat\nopen Int\n\n-- Statements only. Proof bodies are replaced by the checker during runs.\n\nvariable {P : ℤ → Sort*} {m n : ℤ}\nvariable {lt : ∀ n < m, P n} {ge : ∀ n ≥ m, (∀ k < n, P k) → P n}\ntheorem h20_plain :\n    ∀ hn : m ≤ n, m.strongRec lt ge n = ge n hn fun k _ ↦ m.strongRec lt ge k := by\n  intro hn\n  unfold Int.strongRec\n  split\n  · rename_i h\n    exact absurd hn (not_le.mpr h)\n  · rfl\n\nvariable {a : ℤ}\ntheorem h21_plain (h : 1 < a.natAbs) : ((a ^ ·) : ℕ → ℤ).Injective := by\n  sorry\n\ntheorem h22_plain {C : ℕ → Sort*} {n m} (hnm : n ≤ m) (next : ∀ {k}, C k → C (k + 1))\n    (Hnext : ∀ n, Injective (@next n)) : Injective (@leRecOn C n m hnm next) := by\n  sorry\n\ntheorem h23_plain {C : ℕ → Sort*} {n m} (hnm : n ≤ m) (next : ∀ {k}, C k → C (k + 1))\n    (Hnext : ∀ n, Surjective (@next n)) : Surjective (@leRecOn C n m hnm next) := by\n  sorry\n\ntheorem h24_plain {n m : ℕ} :\n    n ∣ n - m ↔ m = 0 ∨ n ≤ m := by\n  sorry\n\ntheorem h25_plain {n m : ℕ} :\n    n ∣ m - n ↔ n ∣ m ∨ m ≤ n := by\n  sorry\n\ntheorem h26_plain {a : ℕ} (ha : a ≠ 1) (b : ℕ) :\n    a * b ≤ a ^ b := by\n  sorry\n\ntheorem h27_plain (k : ℕ) : 2 * k ^ 2 + 1 ≤ 2 ^ (2 * k) := by\n  sorry\n\nend HardBench.NatInt\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:19:20: Application type mismatch: The argument\n  not_le.mpr ?m.56\nhas type\n  ¬@LE.le ?m.50 LinearOrder.toPartialOrder.toLE ?m.52 ?m.53\nbut is expected to have type\n  ¬@LE.le ℤ instLEInt m n\nin the application\n  absurd hn (not_le.mpr ?m.56)\n\nerror: MaithRepr/ModelTestCheck.lean:20:4: Tactic `rfl` failed: The left-hand side\n  ge n ⋯\n    (Int.inductionOn' (motive := fun x => (k : ℤ) → k < x → (fun x => P x) k) n m lt\n      (fun _n a ih l a_1 => if hlm : l < m then lt l hlm else ge l ⋯ fun k x => ih k ⋯) fun n x hn l x_1 => hn l ⋯)\nis not definitionally equal to the right-hand side\n  ge n hn fun k x =>\n    if hnm : k < m then lt k hnm\n    else\n      ge k ⋯\n        (Int.inductionOn' (motive := fun x => (k : ℤ) → k < x → (fun x => P x) k) k m lt\n          (fun _n a ih l a_1 => if hlm : l < m then lt l hlm else ge l ⋯ fun k x => ih k ⋯) fun n x hn l x_1 => hn l ⋯)\n\ncase isFalse\nP : ℤ → Sort u_1\nm n : ℤ\nlt : (n : ℤ) → n < m → P n\nge : (n : ℤ) → n ≥ m → ((k : ℤ) → k < n → P k) → P n\nhn : m ≤ n\nh✝ : ¬n < m\n⊢ ge n ⋯\n      (Int.inductionOn' (motive := fun x => (k : ℤ) → k < x → (fun x => P x) k) n m lt\n        (fun _n a ih l a_1 => if hlm : l < m then lt l hlm else ge l ⋯ fun k x => ih k ⋯) fun n x hn l x_1 => hn l ⋯) =\n    ge n hn fun k x =>\n      if hnm : k < m then lt k hnm\n      else\n        ge k ⋯\n          (Int.inductionOn' (motive := fun x => (k : ℤ) → k < x → (fun x => P x) k) k m lt\n            (fun _n a ih l a_1 => if hlm : l < m then lt l hlm else ge l ⋯ fun k x => ih k ⋯) fun n x hn l x_1 =>\n            hn l ⋯)\n\nerror: build failed"
+    },
+    {
+      "phase": "repair",
+      "call_index": 38,
+      "reply": "```lean\n  intro hn\n  unfold Int.strongRec\n  split\n  · rename_i h\n    exact absurd hn (not_le.mpr h)\n  · rename_i h\n    congr 1\n    funext k\n    funext hk\n    unfold Int.strongRec\n    split\n    · rfl\n    · rename_i hkm\n      exact absurd hk (not_lt.mpr (le_of_lt hkm))\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "intro hn\nunfold Int.strongRec\nsplit\n· rename_i h\n  exact absurd hn (not_le.mpr h)\n· rename_i h\n  congr 1\n  funext k\n  funext hk\n  unfold Int.strongRec\n  split\n  · rfl\n  · rename_i hkm\n    exact absurd hk (not_lt.mpr (le_of_lt hkm))",
+      "proof_info": {
+        "chars": 211,
+        "lines": 14,
+        "names": 8,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [133/133] Building MaithRepr.ModelTestCheck (751ms)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nerror: MaithRepr/ModelTestCheck.lean:19:20: Application type mismatch: The argument\n  not_le.mpr ?m.56\nhas type\n  ¬@LE.le ?m.50 LinearOrder.toPartialOrder.toLE ?m.52 ?m.53\nbut is expected to have type\n  ¬@LE.le ℤ instLEInt m n\nin the application\n  absurd hn (not_le.mpr ?m.56)\nerror: MaithRepr/ModelTestCheck.lean:24:11: Tactic `unfold` failed to unfold `Int.strongRec` in\n  Int.inductionOn' (motive := fun x => (k : ℤ) → k < x → (fun x => P x) k) n m lt\n      (fun _n a ih l a_1 => if hlm : l < m then lt l hlm else ge l ⋯ fun k x => ih k ⋯) (fun n x hn l x_1 => hn l ⋯) k\n      hk =\n    if hnm : k < m then lt k hnm\n    else\n      ge k ⋯\n        (Int.inductionOn' (motive := fun x => (k : ℤ) → k < x → (fun x => P x) k) k m lt\n          (fun _n a ih l a_1 => if hlm : l < m then lt l hlm else ge l ⋯ fun k x => ih k ⋯) fun n x hn l x_1 => hn l ⋯)\nwarning: MaithRepr/ModelTestCheck.lean:31:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:34:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:38:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:42:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:46:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:50:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:54:8: declaration uses `sorry`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 1548,
+        "check_file": "import MaithRepr.HardSrc.IntBasic\n\nnamespace HardBench.NatInt\n\nopen Function\nopen Nat\nopen Int\n\n-- Statements only. Proof bodies are replaced by the checker during runs.\n\nvariable {P : ℤ → Sort*} {m n : ℤ}\nvariable {lt : ∀ n < m, P n} {ge : ∀ n ≥ m, (∀ k < n, P k) → P n}\ntheorem h20_plain :\n    ∀ hn : m ≤ n, m.strongRec lt ge n = ge n hn fun k _ ↦ m.strongRec lt ge k := by\n  intro hn\n  unfold Int.strongRec\n  split\n  · rename_i h\n    exact absurd hn (not_le.mpr h)\n  · rename_i h\n    congr 1\n    funext k\n    funext hk\n    unfold Int.strongRec\n    split\n    · rfl\n    · rename_i hkm\n      exact absurd hk (not_lt.mpr (le_of_lt hkm))\n\nvariable {a : ℤ}\ntheorem h21_plain (h : 1 < a.natAbs) : ((a ^ ·) : ℕ → ℤ).Injective := by\n  sorry\n\ntheorem h22_plain {C : ℕ → Sort*} {n m} (hnm : n ≤ m) (next : ∀ {k}, C k → C (k + 1))\n    (Hnext : ∀ n, Injective (@next n)) : Injective (@leRecOn C n m hnm next) := by\n  sorry\n\ntheorem h23_plain {C : ℕ → Sort*} {n m} (hnm : n ≤ m) (next : ∀ {k}, C k → C (k + 1))\n    (Hnext : ∀ n, Surjective (@next n)) : Surjective (@leRecOn C n m hnm next) := by\n  sorry\n\ntheorem h24_plain {n m : ℕ} :\n    n ∣ n - m ↔ m = 0 ∨ n ≤ m := by\n  sorry\n\ntheorem h25_plain {n m : ℕ} :\n    n ∣ m - n ↔ n ∣ m ∨ m ≤ n := by\n  sorry\n\ntheorem h26_plain {a : ℕ} (ha : a ≠ 1) (b : ℕ) :\n    a * b ≤ a ^ b := by\n  sorry\n\ntheorem h27_plain (k : ℕ) : 2 * k ^ 2 + 1 ≤ 2 ^ (2 * k) := by\n  sorry\n\nend HardBench.NatInt\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:19:20: Application type mismatch: The argument\n  not_le.mpr ?m.56\nhas type\n  ¬@LE.le ?m.50 LinearOrder.toPartialOrder.toLE ?m.52 ?m.53\nbut is expected to have type\n  ¬@LE.le ℤ instLEInt m n\nin the application\n  absurd hn (not_le.mpr ?m.56)\n\nerror: MaithRepr/ModelTestCheck.lean:24:11: Tactic `unfold` failed to unfold `Int.strongRec` in\n  Int.inductionOn' (motive := fun x => (k : ℤ) → k < x → (fun x => P x) k) n m lt\n      (fun _n a ih l a_1 => if hlm : l < m then lt l hlm else ge l ⋯ fun k x => ih k ⋯) (fun n x hn l x_1 => hn l ⋯) k\n      hk =\n    if hnm : k < m then lt k hnm\n    else\n      ge k ⋯\n        (Int.inductionOn' (motive := fun x => (k : ℤ) → k < x → (fun x => P x) k) k m lt\n          (fun _n a ih l a_1 => if hlm : l < m then lt l hlm else ge l ⋯ fun k x => ih k ⋯) fun n x hn l x_1 => hn l ⋯)\n\nerror: build failed"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 37,
+      "lemma": "h20",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-21T15:19:50+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Int/Basic.lean\nopen Function\nopen Nat\nopen Int\nvariable {P : ℤ → Sort*} {m n : ℤ}\nvariable {lt : ∀ n < m, P n} {ge : ∀ n ≥ m, (∀ k < n, P k) → P n}\n```\n\nTheorem statement:\n```lean\ntheorem h20_plain :\n    ∀ hn : m ≤ n, m.strongRec lt ge n = ge n hn fun k _ ↦ m.strongRec lt ge k := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  intro hn\n  unfold Int.strongRec\n  split\n  · rename_i h\n    exact absurd hn (not_le.mpr h)\n  · rfl\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 41,
+        "prompt_tokens": 479,
+        "total_tokens": 520,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 5.8996e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 5.8996e-05,
+          "upstream_inference_prompt_cost": 4.6942e-05,
+          "upstream_inference_completions_cost": 1.2054e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 497,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 38,
+      "lemma": "h20",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-21T15:19:55+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Int/Basic.lean\nopen Function\nopen Nat\nopen Int\nvariable {P : ℤ → Sort*} {m n : ℤ}\nvariable {lt : ∀ n < m, P n} {ge : ∀ n ≥ m, (∀ k < n, P k) → P n}\n```\n\nTheorem statement:\n```lean\ntheorem h20_plain :\n    ∀ hn : m ≤ n, m.strongRec lt ge n = ge n hn fun k _ ↦ m.strongRec lt ge k := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  intro hn\n  unfold Int.strongRec\n  split\n  · rename_i h\n    exact absurd hn (not_le.mpr h)\n  · rfl\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\nerror: MaithRepr/ModelTestCheck.lean:19:20: Application type mismatch: The argument\n  not_le.mpr ?m.56\nhas type\n  ¬@LE.le ?m.50 LinearOrder.toPartialOrder.toLE ?m.52 ?m.53\nbut is expected to have type\n  ¬@LE.le ℤ instLEInt m n\nin the application\n  absurd hn (not_le.mpr ?m.56)\n\nerror: MaithRepr/ModelTestCheck.lean:20:4: Tactic `rfl` failed: The left-hand side\n  ge n ⋯\n    (Int.inductionOn' (motive := fun x => (k : ℤ) → k < x → (fun x => P x) k) n m lt\n      (fun _n a ih l a_1 => if hlm : l < m then lt l hlm else ge l ⋯ fun k x => ih k ⋯) fun n x hn l x_1 => hn l ⋯)\nis not definitionally equal to the right-hand side\n  ge n hn fun k x =>\n    if hnm : k < m then lt k hnm\n    else\n      ge k ⋯\n        (Int.inductionOn' (motive := fun x => (k : ℤ) → k < x → (fun x => P x) k) k m lt\n          (fun _n a ih l a_1 => if hlm : l < m then lt l hlm else ge l ⋯ fun k x => ih k ⋯) fun n x hn l x_1 => hn l ⋯)\n\ncase isFalse\nP : ℤ → Sort u_1\nm n : ℤ\nlt : (n : ℤ) → n < m → P n\nge : (n : ℤ) → n ≥ m → ((k : ℤ) → k < n → P k) → P n\nhn : m ≤ n\nh✝ : ¬n < m\n⊢ ge n ⋯\n      (Int.inductionOn' (motive := fun x => (k : ℤ) → k < x → (fun x => P x) k) n m lt\n        (fun _n a ih l a_1 => if hlm : l < m then lt l hlm else ge l ⋯ fun k x => ih k ⋯) fun n x hn l x_1 => hn l ⋯) =\n    ge n hn fun k x =>\n      if hnm : k < m then lt k hnm\n      else\n        ge k ⋯\n          (Int.inductionOn' (motive := fun x => (k : ℤ) → k < x → (fun x => P x) k) k m lt\n            (fun _n a ih l a_1 => if hlm : l < m then lt l hlm else ge l ⋯ fun k x => ih k ⋯) fun n x hn l x_1 =>\n            hn l ⋯)\n\nerror: build failed\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  intro hn\n  unfold Int.strongRec\n  split\n  · rename_i h\n    exact absurd hn (not_le.mpr h)\n  · rename_i h\n    congr 1\n    funext k\n    funext hk\n    unfold Int.strongRec\n    split\n    · rfl\n    · rename_i hkm\n      exact absurd hk (not_lt.mpr (le_of_lt hkm))\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 100,
+        "prompt_tokens": 1253,
+        "total_tokens": 1353,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 512,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.00010352328,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00010352328,
+          "upstream_inference_prompt_cost": 7.412328e-05,
+          "upstream_inference_completions_cost": 2.94e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 3592,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-21T15:19:56+00:00"
+}
