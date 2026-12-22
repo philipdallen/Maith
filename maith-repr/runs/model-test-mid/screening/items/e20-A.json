@@ -1,0 +1,203 @@
+{
+  "lemma": "e20",
+  "group": "Range",
+  "file": "MaithRepr/ExtraBench/DataListRange.lean",
+  "statement": "theorem e20_plain (r : ℕ → ℕ → Prop) (n : ℕ) :\n    IsChain r (range n) ↔ ∀ m < n - 1, r m m.succ := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/List/Range.lean\nnamespace List\nopen Nat\nuniverse u\nvariable {α : Type u}\n```\n\nTheorem statement:\n```lean\ntheorem e20_plain (r : ℕ → ℕ → Prop) (n : ℕ) :\n    IsChain r (range n) ↔ ∀ m < n - 1, r m m.succ := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "ec45b2aa23fc3a5475b1cd15cbc54b2812d47858def1514d564315c5920d461c",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "omega\n     rw [hb_eq']\n     exact IsChain.rel_trans (fun x y z _ _ hxy hyz => hxy.trans hyz) ih hstep\n have := htrans (k + 1)\n rwa [hb_eq] at this",
+  "final_proof_chars": 134,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 39,
+      "reply": "```lean\nconstructor\n· intro h m hm\n  have hm' : m + 1 < n := by omega\n  have h1 : m ∈ range n := by\n    rw [mem_range]\n    omega\n  have h2 : m.succ ∈ range n := by\n    rw [mem_range]\n    exact hm'\n  exact h m m.succ h1 h2 (by rfl)\n· intro h\n  rw [isChain_iff_pairwise]\n  intro a ha b hb hab\n  rw [mem_range] at ha hb\n  have hle : a ≤ b := by omega\n  have hlt : a < b := by omega\n  have hb' : b = a + (b - a) := by omega\n  have hpos : 0 < b - a := by omega\n  obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hpos)\n  have hb_eq : b = a + (k + 1) := by omega\n  have hchain : ∀ j, r (a + j) (a + j + 1) := by\n    intro j\n    have hj : a + j < n - 1 := by omega\n    have := h (a + j) hj\n    simpa [Nat.add_assoc] using this\n  have htrans : ∀ j, r a (a + j) := by\n    intro j\n    induction j with\n    | zero => simp\n    | succ j ih =>\n      have := hchain j\n      have hstep : r (a + j) (a + j + 1) := this\n      have hb_eq' : a + (j + 1) = a + j + 1 := by omega\n      rw [hb_eq']\n      exact IsChain.rel_trans (fun x y z _ _ hxy hyz => hxy.trans hyz) ih hstep\n  have := htrans (k + 1)\n  rwa [hb_eq] at this\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "omega\n     rw [hb_eq']\n     exact IsChain.rel_trans (fun x y z _ _ hxy hyz => hxy.trans hyz) ih hstep\n have := htrans (k + 1)\n rwa [hb_eq] at this",
+      "proof_info": {
+        "chars": 134,
+        "lines": 5,
+        "names": 6,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [489/489] Building MaithRepr.ModelTestCheck (1.1s)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nerror: MaithRepr/ModelTestCheck.lean:11:2: omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.\nerror: MaithRepr/ModelTestCheck.lean:12:7: unexpected identifier; expected command\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 1826,
+        "check_file": "import MaithRepr.ExtraSrc.DataListRange\n\nuniverse u\n\nnamespace List\nsection\nopen Nat\nvariable {α : Type u}\ntheorem e20_plain (r : ℕ → ℕ → Prop) (n : ℕ) :\n    IsChain r (range n) ↔ ∀ m < n - 1, r m m.succ := by\n  omega\n       rw [hb_eq']\n       exact IsChain.rel_trans (fun x y z _ _ hxy hyz => hxy.trans hyz) ih hstep\n   have := htrans (k + 1)\n   rwa [hb_eq] at this\n\nend\nend List\n\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:11:2: omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.\n\nerror: MaithRepr/ModelTestCheck.lean:12:7: unexpected identifier; expected command\n\nerror: build failed"
+    },
+    {
+      "phase": "repair",
+      "call_index": 40,
+      "reply": "```lean\nconstructor\n· intro h m hm\n  have hm' : m + 1 < n := by omega\n  have h1 : m ∈ range n := by\n    rw [mem_range]\n    omega\n  have h2 : m.succ ∈ range n := by\n    rw [mem_range]\n    exact hm'\n  exact h m m.succ h1 h2 rfl\n· intro h\n  rw [isChain_iff_pairwise]\n  intro a ha b hb hab\n  rw [mem_range] at ha hb\n  have hle : a ≤ b := by omega\n  have hlt : a < b := by omega\n  have hb' : b = a + (b - a) := by omega\n  have hpos : 0 < b - a := by omega\n  obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hpos)\n  have hb_eq : b = a + (k + 1) := by omega\n  have hchain : ∀ j, r (a + j) (a + j + 1) := by\n    intro j\n    have hj : a + j < n - 1 := by omega\n    have := h (a + j) hj\n    simpa [Nat.add_assoc] using this\n  have htrans : ∀ j, r a (a + j) := by\n    intro j\n    induction j with\n    | zero => simp\n    | succ j ih =>\n      have hstep : r (a + j) (a + j + 1) := hchain j\n      have hb_eq' : a + (j + 1) = a + j + 1 := by omega\n      rw [hb_eq']\n      exact IsChain.rel_trans (fun x y z _ _ hxy hyz => hxy.trans hyz) ih hstep\n  have := htrans (k + 1)\n  rwa [hb_eq] at this\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "omega\n     rw [hb_eq']\n     exact IsChain.rel_trans (fun x y z _ _ hxy hyz => hxy.trans hyz) ih hstep\n have := htrans (k + 1)\n rwa [hb_eq] at this",
+      "proof_info": {
+        "chars": 134,
+        "lines": 5,
+        "names": 6,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [489/489] Building MaithRepr.ModelTestCheck (1.1s)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nerror: MaithRepr/ModelTestCheck.lean:11:2: omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.\nerror: MaithRepr/ModelTestCheck.lean:12:7: unexpected identifier; expected command\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 1949,
+        "check_file": "import MaithRepr.ExtraSrc.DataListRange\n\nuniverse u\n\nnamespace List\nsection\nopen Nat\nvariable {α : Type u}\ntheorem e20_plain (r : ℕ → ℕ → Prop) (n : ℕ) :\n    IsChain r (range n) ↔ ∀ m < n - 1, r m m.succ := by\n  omega\n       rw [hb_eq']\n       exact IsChain.rel_trans (fun x y z _ _ hxy hyz => hxy.trans hyz) ih hstep\n   have := htrans (k + 1)\n   rwa [hb_eq] at this\n\nend\nend List\n\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:11:2: omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.\n\nerror: MaithRepr/ModelTestCheck.lean:12:7: unexpected identifier; expected command\n\nerror: build failed"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 39,
+      "lemma": "e20",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T02:25:54+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/List/Range.lean\nnamespace List\nopen Nat\nuniverse u\nvariable {α : Type u}\n```\n\nTheorem statement:\n```lean\ntheorem e20_plain (r : ℕ → ℕ → Prop) (n : ℕ) :\n    IsChain r (range n) ↔ ∀ m < n - 1, r m m.succ := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· intro h m hm\n  have hm' : m + 1 < n := by omega\n  have h1 : m ∈ range n := by\n    rw [mem_range]\n    omega\n  have h2 : m.succ ∈ range n := by\n    rw [mem_range]\n    exact hm'\n  exact h m m.succ h1 h2 (by rfl)\n· intro h\n  rw [isChain_iff_pairwise]\n  intro a ha b hb hab\n  rw [mem_range] at ha hb\n  have hle : a ≤ b := by omega\n  have hlt : a < b := by omega\n  have hb' : b = a + (b - a) := by omega\n  have hpos : 0 < b - a := by omega\n  obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hpos)\n  have hb_eq : b = a + (k + 1) := by omega\n  have hchain : ∀ j, r (a + j) (a + j + 1) := by\n    intro j\n    have hj : a + j < n - 1 := by omega\n    have := h (a + j) hj\n    simpa [Nat.add_assoc] using this\n  have htrans : ∀ j, r a (a + j) := by\n    intro j\n    induction j with\n    | zero => simp\n    | succ j ih =>\n      have := hchain j\n      have hstep : r (a + j) (a + j + 1) := this\n      have hb_eq' : a + (j + 1) = a + j + 1 := by omega\n      rw [hb_eq']\n      exact IsChain.rel_trans (fun x y z _ _ hxy hyz => hxy.trans hyz) ih hstep\n  have := htrans (k + 1)\n  rwa [hb_eq] at this\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 449,
+        "prompt_tokens": 446,
+        "total_tokens": 895,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.000175714,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.000175714,
+          "upstream_inference_prompt_cost": 4.3708e-05,
+          "upstream_inference_completions_cost": 0.000132006
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 2397,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 40,
+      "lemma": "e20",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T02:25:57+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/List/Range.lean\nnamespace List\nopen Nat\nuniverse u\nvariable {α : Type u}\n```\n\nTheorem statement:\n```lean\ntheorem e20_plain (r : ℕ → ℕ → Prop) (n : ℕ) :\n    IsChain r (range n) ↔ ∀ m < n - 1, r m m.succ := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\nconstructor\n· intro h m hm\n  have hm' : m + 1 < n := by omega\n  have h1 : m ∈ range n := by\n    rw [mem_range]\n    omega\n  have h2 : m.succ ∈ range n := by\n    rw [mem_range]\n    exact hm'\n  exact h m m.succ h1 h2 (by rfl)\n· intro h\n  rw [isChain_iff_pairwise]\n  intro a ha b hb hab\n  rw [mem_range] at ha hb\n  have hle : a ≤ b := by omega\n  have hlt : a < b := by omega\n  have hb' : b = a + (b - a) := by omega\n  have hpos : 0 < b - a := by omega\n  obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hpos)\n  have hb_eq : b = a + (k + 1) := by omega\n  have hchain : ∀ j, r (a + j) (a + j + 1) := by\n    intro j\n    have hj : a + j < n - 1 := by omega\n    have := h (a + j) hj\n    simpa [Nat.add_assoc] using this\n  have htrans : ∀ j, r a (a + j) := by\n    intro j\n    induction j with\n    | zero => simp\n    | succ j ih =>\n      have := hchain j\n      have hstep : r (a + j) (a + j + 1) := this\n      have hb_eq' : a + (j + 1) = a + j + 1 := by omega\n      rw [hb_eq']\n      exact IsChain.rel_trans (fun x y z _ _ hxy hyz => hxy.trans hyz) ih hstep\n  have := htrans (k + 1)\n  rwa [hb_eq] at this\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\nerror: MaithRepr/ModelTestCheck.lean:11:2: omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.\n\nerror: MaithRepr/ModelTestCheck.lean:12:7: unexpected identifier; expected command\n\nerror: build failed\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· intro h m hm\n  have hm' : m + 1 < n := by omega\n  have h1 : m ∈ range n := by\n    rw [mem_range]\n    omega\n  have h2 : m.succ ∈ range n := by\n    rw [mem_range]\n    exact hm'\n  exact h m m.succ h1 h2 rfl\n· intro h\n  rw [isChain_iff_pairwise]\n  intro a ha b hb hab\n  rw [mem_range] at ha hb\n  have hle : a ≤ b := by omega\n  have hlt : a < b := by omega\n  have hb' : b = a + (b - a) := by omega\n  have hpos : 0 < b - a := by omega\n  obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hpos)\n  have hb_eq : b = a + (k + 1) := by omega\n  have hchain : ∀ j, r (a + j) (a + j + 1) := by\n    intro j\n    have hj : a + j < n - 1 := by omega\n    have := h (a + j) hj\n    simpa [Nat.add_assoc] using this\n  have htrans : ∀ j, r a (a + j) := by\n    intro j\n    induction j with\n    | zero => simp\n    | succ j ih =>\n      have hstep : r (a + j) (a + j + 1) := hchain j\n      have hb_eq' : a + (j + 1) = a + j + 1 := by omega\n      rw [hb_eq']\n      exact IsChain.rel_trans (fun x y z _ _ hxy hyz => hxy.trans hyz) ih hstep\n  have := htrans (k + 1)\n  rwa [hb_eq] at this\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 442,
+        "prompt_tokens": 1052,
+        "total_tokens": 1494,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 768,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.00016003792,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00016003792,
+          "upstream_inference_prompt_cost": 3.008992e-05,
+          "upstream_inference_completions_cost": 0.000129948
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1750,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T02:25:59+00:00"
+}

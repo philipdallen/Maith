@@ -1,0 +1,2986 @@
+{
+ "kept": [
+  {
+   "id": "f014",
+   "origin_name": "gcd_mul_left'",
+   "module": "Mathlib.Algebra.GCDMonoid.Basic",
+   "source_file": "Mathlib/Algebra/GCDMonoid/Basic.lean"
+  },
+  {
+   "id": "f080",
+   "origin_name": "oreEqv_eq_r",
+   "module": "Mathlib.Algebra.Module.LocalizedModule.Basic",
+   "source_file": "Mathlib/Algebra/Module/LocalizedModule/Basic.lean"
+  },
+  {
+   "id": "f086",
+   "origin_name": "spanRank_toENat_eq_iInf_encard",
+   "module": "Mathlib.Algebra.Module.SpanRank",
+   "source_file": "Mathlib/Algebra/Module/SpanRank.lean"
+  },
+  {
+   "id": "f097",
+   "origin_name": "eval₂_mul_monomial",
+   "module": "Mathlib.Algebra.MvPolynomial.Eval",
+   "source_file": "Mathlib/Algebra/MvPolynomial/Eval.lean"
+  },
+  {
+   "id": "f110",
+   "origin_name": "star_left_conjugate_nonneg",
+   "module": "Mathlib.Algebra.Order.Star.Basic",
+   "source_file": "Mathlib/Algebra/Order/Star/Basic.lean"
+  },
+  {
+   "id": "f112",
+   "origin_name": "leadingCoeff_multiset_prod'",
+   "module": "Mathlib.Algebra.Polynomial.BigOperators",
+   "source_file": "Mathlib/Algebra/Polynomial/BigOperators.lean"
+  },
+  {
+   "id": "f119",
+   "origin_name": "map_mod_divByMonic",
+   "module": "Mathlib.Algebra.Polynomial.Div",
+   "source_file": "Mathlib/Algebra/Polynomial/Div.lean"
+  },
+  {
+   "id": "f151",
+   "origin_name": "IsMulFreimanIso.mulRothNumber_congr",
+   "module": "Mathlib.Combinatorics.Additive.AP.Three.Defs",
+   "source_file": "Mathlib/Combinatorics/Additive/AP/Three/Defs.lean"
+  },
+  {
+   "id": "f155",
+   "origin_name": "card_mul_pow_le",
+   "module": "Mathlib.Combinatorics.Additive.PluenneckeRuzsa",
+   "source_file": "Mathlib/Combinatorics/Additive/PluenneckeRuzsa.lean"
+  },
+  {
+   "id": "f177",
+   "origin_name": "fundCircuit_restrict",
+   "module": "Mathlib.Combinatorics.Matroid.Circuit",
+   "source_file": "Mathlib/Combinatorics/Matroid/Circuit.lean"
+  },
+  {
+   "id": "f180",
+   "origin_name": "isLoop_tfae",
+   "module": "Mathlib.Combinatorics.Matroid.Loop",
+   "source_file": "Mathlib/Combinatorics/Matroid/Loop.lean"
+  },
+  {
+   "id": "f212",
+   "origin_name": "nonempty_iso_turanGraph",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Extremal.Turan",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Extremal/Turan.lean"
+  },
+  {
+   "id": "f235",
+   "origin_name": "zpow_le_of_le",
+   "module": "Mathlib.Data.ENNReal.Inv",
+   "source_file": "Mathlib/Data/ENNReal/Inv.lean"
+  },
+  {
+   "id": "f255",
+   "origin_name": "modNat_rev",
+   "module": "Mathlib.Data.Fin.Basic",
+   "source_file": "Mathlib/Data/Fin/Basic.lean"
+  },
+  {
+   "id": "f257",
+   "origin_name": "insertNth_apply_succAbove",
+   "module": "Mathlib.Data.Fin.Tuple.Basic",
+   "source_file": "Mathlib/Data/Fin/Tuple/Basic.lean"
+  },
+  {
+   "id": "f280",
+   "origin_name": "ordCompl_dvd_ordCompl_of_dvd",
+   "module": "Mathlib.Data.Nat.Factorization.Basic",
+   "source_file": "Mathlib/Data/Nat/Factorization/Basic.lean"
+  },
+  {
+   "id": "f302",
+   "origin_name": "finish_v",
+   "module": "Mathlib.Data.PNat.Xgcd",
+   "source_file": "Mathlib/Data/PNat/Xgcd.lean"
+  },
+  {
+   "id": "f314",
+   "origin_name": "Fix.rec_eq",
+   "module": "Mathlib.Data.QPF.Univariate.Basic",
+   "source_file": "Mathlib/Data/QPF/Univariate/Basic.lean"
+  },
+  {
+   "id": "f341",
+   "origin_name": "sUnion_memPartition",
+   "module": "Mathlib.Data.Set.MemPartition",
+   "source_file": "Mathlib/Data/Set/MemPartition.lean"
+  },
+  {
+   "id": "f380",
+   "origin_name": "flatten_replicate",
+   "module": "Mathlib.GroupTheory.FreeGroup.CyclicallyReduced",
+   "source_file": "Mathlib/GroupTheory/FreeGroup/CyclicallyReduced.lean"
+  }
+ ],
+ "dropped_count": 472,
+ "dropped": [
+  {
+   "id": "c01",
+   "origin_name": "log.go_spec",
+   "module": "Mathlib.Data.Nat.Log",
+   "source_file": "Mathlib/Data/Nat/Log.lean"
+  },
+  {
+   "id": "c02",
+   "origin_name": "log_pow_left",
+   "module": "Mathlib.Data.Nat.Log",
+   "source_file": "Mathlib/Data/Nat/Log.lean"
+  },
+  {
+   "id": "c03",
+   "origin_name": "clog_le_iff_le_pow",
+   "module": "Mathlib.Data.Nat.Log",
+   "source_file": "Mathlib/Data/Nat/Log.lean"
+  },
+  {
+   "id": "c04",
+   "origin_name": "log_le_clog",
+   "module": "Mathlib.Data.Nat.Log",
+   "source_file": "Mathlib/Data/Nat/Log.lean"
+  },
+  {
+   "id": "c05",
+   "origin_name": "add_factorial_succ_le_factorial_add_succ",
+   "module": "Mathlib.Data.Nat.Factorial.Basic",
+   "source_file": "Mathlib/Data/Nat/Factorial/Basic.lean"
+  },
+  {
+   "id": "c06",
+   "origin_name": "pow_sub_one_mod_pow_sub_one",
+   "module": "Mathlib.Data.Nat.GCD.Basic",
+   "source_file": "Mathlib/Data/Nat/GCD/Basic.lean"
+  },
+  {
+   "id": "c07",
+   "origin_name": "Coprime.mul_add_mul_ne_mul",
+   "module": "Mathlib.Data.Nat.GCD.Basic",
+   "source_file": "Mathlib/Data/Nat/GCD/Basic.lean"
+  },
+  {
+   "id": "c08",
+   "origin_name": "div_lcm_eq_div_gcd",
+   "module": "Mathlib.Data.Nat.GCD.Basic",
+   "source_file": "Mathlib/Data/Nat/GCD/Basic.lean"
+  },
+  {
+   "id": "c09",
+   "origin_name": "choose_succ_le_two_pow",
+   "module": "Mathlib.Data.Nat.Choose.Bounds",
+   "source_file": "Mathlib/Data/Nat/Choose/Bounds.lean"
+  },
+  {
+   "id": "c10",
+   "origin_name": "Commute.pow_eq_pow_iff_of_coprime",
+   "module": "Mathlib.Data.Int.GCD",
+   "source_file": "Mathlib/Data/Int/GCD.lean"
+  },
+  {
+   "id": "c11",
+   "origin_name": "Nodup.ne_singleton_iff",
+   "module": "Mathlib.Data.List.Nodup",
+   "source_file": "Mathlib/Data/List/Nodup.lean"
+  },
+  {
+   "id": "c12",
+   "origin_name": "inj_on_of_nodup_map",
+   "module": "Mathlib.Data.List.Nodup",
+   "source_file": "Mathlib/Data/List/Nodup.lean"
+  },
+  {
+   "id": "c13",
+   "origin_name": "dedup_eq_cons",
+   "module": "Mathlib.Data.List.Dedup",
+   "source_file": "Mathlib/Data/List/Dedup.lean"
+  },
+  {
+   "id": "c14",
+   "origin_name": "Disjoint.union_eq",
+   "module": "Mathlib.Data.List.Dedup",
+   "source_file": "Mathlib/Data/List/Dedup.lean"
+  },
+  {
+   "id": "c15",
+   "origin_name": "not_of_mem_foldl_argAux",
+   "module": "Mathlib.Data.List.MinMax",
+   "source_file": "Mathlib/Data/List/MinMax.lean"
+  },
+  {
+   "id": "c16",
+   "origin_name": "getD_max",
+   "module": "Mathlib.Data.List.MinMax",
+   "source_file": "Mathlib/Data/List/MinMax.lean"
+  },
+  {
+   "id": "c17",
+   "origin_name": "card_bij",
+   "module": "Mathlib.Data.Finset.Card",
+   "source_file": "Mathlib/Data/Finset/Card.lean"
+  },
+  {
+   "id": "c18",
+   "origin_name": "card_le_card_of_injective",
+   "module": "Mathlib.Data.Finset.Card",
+   "source_file": "Mathlib/Data/Finset/Card.lean"
+  },
+  {
+   "id": "c19",
+   "origin_name": "exists_strictMono",
+   "module": "Mathlib.Order.Monotone.Basic",
+   "source_file": "Mathlib/Order/Monotone/Basic.lean"
+  },
+  {
+   "id": "c20",
+   "origin_name": "Nat.stabilises_of_monotone",
+   "module": "Mathlib.Order.Monotone.Basic",
+   "source_file": "Mathlib/Order/Monotone/Basic.lean"
+  },
+  {
+   "id": "c21",
+   "origin_name": "Nat.stabilises_of_antitone",
+   "module": "Mathlib.Order.Monotone.Basic",
+   "source_file": "Mathlib/Order/Monotone/Basic.lean"
+  },
+  {
+   "id": "c22",
+   "origin_name": "not_surjective_Type",
+   "module": "Mathlib.Logic.Function.Basic",
+   "source_file": "Mathlib/Logic/Function/Basic.lean"
+  },
+  {
+   "id": "c23",
+   "origin_name": "Injective.extend_comp",
+   "module": "Mathlib.Logic.Function.Basic",
+   "source_file": "Mathlib/Logic/Function/Basic.lean"
+  },
+  {
+   "id": "c24",
+   "origin_name": "surjective_comp_right_iff_injective",
+   "module": "Mathlib.Logic.Function.Basic",
+   "source_file": "Mathlib/Logic/Function/Basic.lean"
+  },
+  {
+   "id": "c25",
+   "origin_name": "exists_eq_graphOn_image_fst",
+   "module": "Mathlib.Data.Set.Function",
+   "source_file": "Mathlib/Data/Set/Function.lean"
+  },
+  {
+   "id": "c26",
+   "origin_name": "BijOn.exists_extend_of_subset",
+   "module": "Mathlib.Data.Set.Function",
+   "source_file": "Mathlib/Data/Set/Function.lean"
+  },
+  {
+   "id": "c27",
+   "origin_name": "prod_subset_prod_iff",
+   "module": "Mathlib.Data.Set.Prod",
+   "source_file": "Mathlib/Data/Set/Prod.lean"
+  },
+  {
+   "id": "c28",
+   "origin_name": "exists_equiv_range_eq_graphOn_univ",
+   "module": "Mathlib.Data.Set.Prod",
+   "source_file": "Mathlib/Data/Set/Prod.lean"
+  },
+  {
+   "id": "c29",
+   "origin_name": "totient_eq_iff_prime",
+   "module": "Mathlib.Data.Nat.Totient",
+   "source_file": "Mathlib/Data/Nat/Totient.lean"
+  },
+  {
+   "id": "c30",
+   "origin_name": "totient_eq_mul_prod_factors",
+   "module": "Mathlib.Data.Nat.Totient",
+   "source_file": "Mathlib/Data/Nat/Totient.lean"
+  },
+  {
+   "id": "c31",
+   "origin_name": "modEq_list_prod_iff",
+   "module": "Mathlib.Data.Nat.ChineseRemainder",
+   "source_file": "Mathlib/Data/Nat/ChineseRemainder.lean"
+  },
+  {
+   "id": "c32",
+   "origin_name": "chineseRemainderOfList_lt_prod",
+   "module": "Mathlib.Data.Nat.ChineseRemainder",
+   "source_file": "Mathlib/Data/Nat/ChineseRemainder.lean"
+  },
+  {
+   "id": "c33",
+   "origin_name": "chineseRemainderOfList_modEq_unique",
+   "module": "Mathlib.Data.Nat.ChineseRemainder",
+   "source_file": "Mathlib/Data/Nat/ChineseRemainder.lean"
+  },
+  {
+   "id": "c34",
+   "origin_name": "mem_permutationsAux2",
+   "module": "Mathlib.Data.List.Permutation",
+   "source_file": "Mathlib/Data/List/Permutation.lean"
+  },
+  {
+   "id": "c35",
+   "origin_name": "perm_of_mem_permutationsAux",
+   "module": "Mathlib.Data.List.Permutation",
+   "source_file": "Mathlib/Data/List/Permutation.lean"
+  },
+  {
+   "id": "c36",
+   "origin_name": "Perm.permutations'",
+   "module": "Mathlib.Data.List.Permutation",
+   "source_file": "Mathlib/Data/List/Permutation.lean"
+  },
+  {
+   "id": "c37",
+   "origin_name": "count_permutations'Aux_self",
+   "module": "Mathlib.Data.List.Permutation",
+   "source_file": "Mathlib/Data/List/Permutation.lean"
+  },
+  {
+   "id": "c38",
+   "origin_name": "nodup_permutations'Aux_iff",
+   "module": "Mathlib.Data.List.Permutation",
+   "source_file": "Mathlib/Data/List/Permutation.lean"
+  },
+  {
+   "id": "c39",
+   "origin_name": "nodup_permutations_iff",
+   "module": "Mathlib.Data.List.Permutation",
+   "source_file": "Mathlib/Data/List/Permutation.lean"
+  },
+  {
+   "id": "c40",
+   "origin_name": "mem_sublists'",
+   "module": "Mathlib.Data.List.Sublists",
+   "source_file": "Mathlib/Data/List/Sublists.lean"
+  },
+  {
+   "id": "c41",
+   "origin_name": "mem_sublistsLen_self",
+   "module": "Mathlib.Data.List.Sublists",
+   "source_file": "Mathlib/Data/List/Sublists.lean"
+  },
+  {
+   "id": "c42",
+   "origin_name": "revzip_sublists'",
+   "module": "Mathlib.Data.List.Sublists",
+   "source_file": "Mathlib/Data/List/Sublists.lean"
+  },
+  {
+   "id": "c43",
+   "origin_name": "range_bind_sublistsLen_perm",
+   "module": "Mathlib.Data.List.Sublists",
+   "source_file": "Mathlib/Data/List/Sublists.lean"
+  },
+  {
+   "id": "c44",
+   "origin_name": "left_mem_of_mk_mem_sym2",
+   "module": "Mathlib.Data.List.Sym",
+   "source_file": "Mathlib/Data/List/Sym.lean"
+  },
+  {
+   "id": "c45",
+   "origin_name": "map_mk_sublist_sym2",
+   "module": "Mathlib.Data.List.Sym",
+   "source_file": "Mathlib/Data/List/Sym.lean"
+  },
+  {
+   "id": "c46",
+   "origin_name": "Perm.sym2",
+   "module": "Mathlib.Data.List.Sym",
+   "source_file": "Mathlib/Data/List/Sym.lean"
+  },
+  {
+   "id": "c47",
+   "origin_name": "dropWhile_eq_self_iff",
+   "module": "Mathlib.Data.List.TakeWhile",
+   "source_file": "Mathlib/Data/List/TakeWhile.lean"
+  },
+  {
+   "id": "c48",
+   "origin_name": "find",
+   "module": "Mathlib.Data.List.TakeWhile",
+   "source_file": "Mathlib/Data/List/TakeWhile.lean"
+  },
+  {
+   "id": "c49",
+   "origin_name": "mem_closure_singleton",
+   "module": "Mathlib.Algebra.Group.Subgroup.Lattice",
+   "source_file": "Mathlib/Algebra/Group/Subgroup/Lattice.lean"
+  },
+  {
+   "id": "c50",
+   "origin_name": "mem_biSup_of_directedOn",
+   "module": "Mathlib.Algebra.Group.Subgroup.Lattice",
+   "source_file": "Mathlib/Algebra/Group/Subgroup/Lattice.lean"
+  },
+  {
+   "id": "c51",
+   "origin_name": "mem_iSup_of_directed",
+   "module": "Mathlib.Algebra.Group.Subgroup.Lattice",
+   "source_file": "Mathlib/Algebra/Group/Subgroup/Lattice.lean"
+  },
+  {
+   "id": "c52",
+   "origin_name": "mem_sup_of_normal_right",
+   "module": "Mathlib.Algebra.Group.Subgroup.Lattice",
+   "source_file": "Mathlib/Algebra/Group/Subgroup/Lattice.lean"
+  },
+  {
+   "id": "c53",
+   "origin_name": "prod_eq_mul",
+   "module": "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+   "source_file": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean"
+  },
+  {
+   "id": "c54",
+   "origin_name": "prod_bij_ne_one",
+   "module": "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+   "source_file": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean"
+  },
+  {
+   "id": "c55",
+   "origin_name": "prod_list_map_count",
+   "module": "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+   "source_file": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean"
+  },
+  {
+   "id": "c56",
+   "origin_name": "prod_involution",
+   "module": "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+   "source_file": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean"
+  },
+  {
+   "id": "c57",
+   "origin_name": "prod_biUnion_of_pairwise_eq_one",
+   "module": "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+   "source_file": "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean"
+  },
+  {
+   "id": "c58",
+   "origin_name": "sup_mem_of_nonempty",
+   "module": "Mathlib.Data.Finset.Lattice.Fold",
+   "source_file": "Mathlib/Data/Finset/Lattice/Fold.lean"
+  },
+  {
+   "id": "e01",
+   "origin_name": "support_sum_eq_biUnion",
+   "module": "Mathlib.Algebra.BigOperators.Finsupp.Basic",
+   "source_file": "Mathlib/Algebra/BigOperators/Finsupp/Basic.lean"
+  },
+  {
+   "id": "e02",
+   "origin_name": "prod_map_ite",
+   "module": "Mathlib.Algebra.BigOperators.Group.List.Basic",
+   "source_file": "Mathlib/Algebra/BigOperators/Group/List/Basic.lean"
+  },
+  {
+   "id": "e03",
+   "origin_name": "prod_map_ite_eq",
+   "module": "Mathlib.Algebra.BigOperators.Group.List.Basic",
+   "source_file": "Mathlib/Algebra/BigOperators/Group/List/Basic.lean"
+  },
+  {
+   "id": "e04",
+   "origin_name": "fwdDiff_iter_eq_factorial",
+   "module": "Mathlib.Algebra.Group.ForwardDiff",
+   "source_file": "Mathlib/Algebra/Group/ForwardDiff.lean"
+  },
+  {
+   "id": "e05",
+   "origin_name": "mem_piAntidiag",
+   "module": "Mathlib.Algebra.Order.Antidiag.Pi",
+   "source_file": "Mathlib/Algebra/Order/Antidiag/Pi.lean"
+  },
+  {
+   "id": "e06",
+   "origin_name": "le_prod_nonempty_of_submultiplicative_on_pred",
+   "module": "Mathlib.Algebra.Order.BigOperators.Group.List",
+   "source_file": "Mathlib/Algebra/Order/BigOperators/Group/List.lean"
+  },
+  {
+   "id": "e07",
+   "origin_name": "Multiset.le_prod_of_submultiplicative_on_pred_of_nonneg",
+   "module": "Mathlib.Algebra.Order.BigOperators.Ring.Multiset",
+   "source_file": "Mathlib/Algebra/Order/BigOperators/Ring/Multiset.lean"
+  },
+  {
+   "id": "e08",
+   "origin_name": "geom_sum_alternating_of_le_neg_one",
+   "module": "Mathlib.Algebra.Order.Ring.GeomSum",
+   "source_file": "Mathlib/Algebra/Order/Ring/GeomSum.lean"
+  },
+  {
+   "id": "e09",
+   "origin_name": "geom_sum_alternating_of_lt_neg_one",
+   "module": "Mathlib.Algebra.Order.Ring.GeomSum",
+   "source_file": "Mathlib/Algebra/Order/Ring/GeomSum.lean"
+  },
+  {
+   "id": "e10",
+   "origin_name": "mem_antidiagonalTuple",
+   "module": "Mathlib.Data.Fin.Tuple.NatAntidiagonal",
+   "source_file": "Mathlib/Data/Fin/Tuple/NatAntidiagonal.lean"
+  },
+  {
+   "id": "e11",
+   "origin_name": "take_succ_eq_snoc",
+   "module": "Mathlib.Data.Fin.Tuple.Take",
+   "source_file": "Mathlib/Data/Fin/Tuple/Take.lean"
+  },
+  {
+   "id": "e12",
+   "origin_name": "fold_ite'",
+   "module": "Mathlib.Data.Finset.Fold",
+   "source_file": "Mathlib/Data/Finset/Fold.lean"
+  },
+  {
+   "id": "e13",
+   "origin_name": "noncommProd_cons'",
+   "module": "Mathlib.Data.Finset.NoncommProd",
+   "source_file": "Mathlib/Data/Finset/NoncommProd.lean"
+  },
+  {
+   "id": "e14",
+   "origin_name": "strongRec_of_ge",
+   "module": "Mathlib.Data.Int.Basic",
+   "source_file": "Mathlib/Data/Int/Basic.lean"
+  },
+  {
+   "id": "e15",
+   "origin_name": "induction_on",
+   "module": "Mathlib.Data.Int.Init",
+   "source_file": "Mathlib/Data/Int/Init.lean"
+  },
+  {
+   "id": "e16",
+   "origin_name": "length_injective_iff",
+   "module": "Mathlib.Data.List.Basic",
+   "source_file": "Mathlib/Data/List/Basic.lean"
+  },
+  {
+   "id": "e17",
+   "origin_name": "chain_of_pairwise",
+   "module": "Mathlib.Data.List.Cycle",
+   "source_file": "Mathlib/Data/List/Cycle.lean"
+  },
+  {
+   "id": "e18",
+   "origin_name": "count_offDiag_eq_mul_sub_ite",
+   "module": "Mathlib.Data.List.OffDiag",
+   "source_file": "Mathlib/Data/List/OffDiag.lean"
+  },
+  {
+   "id": "e19",
+   "origin_name": "Perm.inter_append",
+   "module": "Mathlib.Data.List.Perm.Lattice",
+   "source_file": "Mathlib/Data/List/Perm/Lattice.lean"
+  },
+  {
+   "id": "e20",
+   "origin_name": "isChain_range",
+   "module": "Mathlib.Data.List.Range",
+   "source_file": "Mathlib/Data/List/Range.lean"
+  },
+  {
+   "id": "e21",
+   "origin_name": "kerase_kerase",
+   "module": "Mathlib.Data.List.Sigma",
+   "source_file": "Mathlib/Data/List/Sigma.lean"
+  },
+  {
+   "id": "e22",
+   "origin_name": "filter_sub",
+   "module": "Mathlib.Data.Multiset.Filter",
+   "source_file": "Mathlib/Data/Multiset/Filter.lean"
+  },
+  {
+   "id": "e23",
+   "origin_name": "powerset_aux'_perm",
+   "module": "Mathlib.Data.Multiset.Powerset",
+   "source_file": "Mathlib/Data/Multiset/Powerset.lean"
+  },
+  {
+   "id": "e24",
+   "origin_name": "bitwise_eq_binaryRec",
+   "module": "Mathlib.Data.Nat.Bitwise",
+   "source_file": "Mathlib/Data/Nat/Bitwise.lean"
+  },
+  {
+   "id": "e25",
+   "origin_name": "ofDigits_add_ofDigits_eq_ofDigits_zipWith_of_length_eq",
+   "module": "Mathlib.Data.Nat.Digits.Defs",
+   "source_file": "Mathlib/Data/Nat/Digits/Defs.lean"
+  },
+  {
+   "id": "e26",
+   "origin_name": "toDigitsCore_lens_eq_aux",
+   "module": "Mathlib.Data.Nat.Digits.Defs",
+   "source_file": "Mathlib/Data/Nat/Digits/Defs.lean"
+  },
+  {
+   "id": "e27",
+   "origin_name": "size_shiftLeft'",
+   "module": "Mathlib.Data.Nat.Size",
+   "source_file": "Mathlib/Data/Nat/Size.lean"
+  },
+  {
+   "id": "e28",
+   "origin_name": "disjointedRec",
+   "module": "Mathlib.Order.Disjointed",
+   "source_file": "Mathlib/Order/Disjointed.lean"
+  },
+  {
+   "id": "e29",
+   "origin_name": "Acc.sym2_gameAdd",
+   "module": "Mathlib.Order.GameAdd",
+   "source_file": "Mathlib/Order/GameAdd.lean"
+  },
+  {
+   "id": "e30",
+   "origin_name": "lift_monotone",
+   "module": "Mathlib.Order.Quotient",
+   "source_file": "Mathlib/Order/Quotient.lean"
+  },
+  {
+   "id": "e31",
+   "origin_name": "apply_add_index_le_apply_add_index_nat",
+   "module": "Mathlib.Order.RelSeries",
+   "source_file": "Mathlib/Order/RelSeries.lean"
+  },
+  {
+   "id": "e32",
+   "origin_name": "apply_add_index_le_apply_add_index_int",
+   "module": "Mathlib.Order.RelSeries",
+   "source_file": "Mathlib/Order/RelSeries.lean"
+  },
+  {
+   "id": "e33",
+   "origin_name": "image_latticeClosure",
+   "module": "Mathlib.Order.SupClosed",
+   "source_file": "Mathlib/Order/SupClosed.lean"
+  },
+  {
+   "id": "g01",
+   "origin_name": "coe_closure",
+   "module": "Mathlib.Algebra.Group.Ideal",
+   "source_file": "Mathlib/Algebra/Group/Ideal.lean"
+  },
+  {
+   "id": "g02",
+   "origin_name": "modEq_iff_zsmul",
+   "module": "Mathlib.Algebra.Group.ModEq",
+   "source_file": "Mathlib/Algebra/Group/ModEq.lean"
+  },
+  {
+   "id": "g03",
+   "origin_name": "mul_eq_one_iff",
+   "module": "Mathlib.Algebra.Group.Pointwise.Set.Basic",
+   "source_file": "Mathlib/Algebra/Group/Pointwise/Set/Basic.lean"
+  },
+  {
+   "id": "g04",
+   "origin_name": "normalCore_eq_iInf_map_conj",
+   "module": "Mathlib.Algebra.Group.Subgroup.Basic",
+   "source_file": "Mathlib/Algebra/Group/Subgroup/Basic.lean"
+  },
+  {
+   "id": "g05",
+   "origin_name": "mem_closure_singleton",
+   "module": "Mathlib.Algebra.Group.Subgroup.Lattice",
+   "source_file": "Mathlib/Algebra/Group/Subgroup/Lattice.lean"
+  },
+  {
+   "id": "g06",
+   "origin_name": "closure_eq_one_union",
+   "module": "Mathlib.Algebra.Group.Submonoid.Basic",
+   "source_file": "Mathlib/Algebra/Group/Submonoid/Basic.lean"
+  },
+  {
+   "id": "g07",
+   "origin_name": "exists_mem_Ico_zpow",
+   "module": "Mathlib.Algebra.Order.Archimedean.Basic",
+   "source_file": "Mathlib/Algebra/Order/Archimedean/Basic.lean"
+  },
+  {
+   "id": "g08",
+   "origin_name": "cutMap_add",
+   "module": "Mathlib.Algebra.Order.CompleteField",
+   "source_file": "Mathlib/Algebra/Order/CompleteField.lean"
+  },
+  {
+   "id": "g09",
+   "origin_name": "fract_div_natCast_eq_div_natCast_mod",
+   "module": "Mathlib.Algebra.Order.Floor.Ring",
+   "source_file": "Mathlib/Algebra/Order/Floor/Ring.lean"
+  },
+  {
+   "id": "g10",
+   "origin_name": "fract_eq_zero_or_add_one_sub_ceil",
+   "module": "Mathlib.Algebra.Order.Floor.Ring",
+   "source_file": "Mathlib/Algebra/Order/Floor/Ring.lean"
+  },
+  {
+   "id": "g11",
+   "origin_name": "ceil_lt_mul",
+   "module": "Mathlib.Algebra.Order.Floor.Ring",
+   "source_file": "Mathlib/Algebra/Order/Floor/Ring.lean"
+  },
+  {
+   "id": "g12",
+   "origin_name": "ceil_lt_mul",
+   "module": "Mathlib.Algebra.Order.Floor.Semifield",
+   "source_file": "Mathlib/Algebra/Order/Floor/Semifield.lean"
+  },
+  {
+   "id": "g13",
+   "origin_name": "subsingleton_floorSemiring",
+   "module": "Mathlib.Algebra.Order.Floor.Semiring",
+   "source_file": "Mathlib/Algebra/Order/Floor/Semiring.lean"
+  },
+  {
+   "id": "g14",
+   "origin_name": "fg_of_wellQuasiOrderedLE",
+   "module": "Mathlib.Algebra.Order.Group.Ideal",
+   "source_file": "Mathlib/Algebra/Order/Group/Ideal.lean"
+  },
+  {
+   "id": "g15",
+   "origin_name": "mk_smul",
+   "module": "Mathlib.Algebra.Order.Module.Archimedean",
+   "source_file": "Mathlib/Algebra/Order/Module/Archimedean.lean"
+  },
+  {
+   "id": "g16",
+   "origin_name": "lt_iff_exists_mul",
+   "module": "Mathlib.Algebra.Order.Monoid.Canonical.Defs",
+   "source_file": "Mathlib/Algebra/Order/Monoid/Canonical/Defs.lean"
+  },
+  {
+   "id": "g17",
+   "origin_name": "Finset.card_Ico_mul_right",
+   "module": "Mathlib.Algebra.Order.Monoid.LocallyFiniteOrder",
+   "source_file": "Mathlib/Algebra/Order/Monoid/LocallyFiniteOrder.lean"
+  },
+  {
+   "id": "g18",
+   "origin_name": "nneg_mul_add_sq_of_abs_le_one",
+   "module": "Mathlib.Algebra.Order.Ring.Cast",
+   "source_file": "Mathlib/Algebra/Order/Ring/Cast.lean"
+  },
+  {
+   "id": "g19",
+   "origin_name": "isOrdering_iff",
+   "module": "Mathlib.Algebra.Order.Ring.Ordering.Basic",
+   "source_file": "Mathlib/Algebra/Order/Ring/Ordering/Basic.lean"
+  },
+  {
+   "id": "g20",
+   "origin_name": "dvd_pow_pow_sub_self_of_dvd",
+   "module": "Mathlib.Algebra.Ring.GeomSum",
+   "source_file": "Mathlib/Algebra/Ring/GeomSum.lean"
+  },
+  {
+   "id": "g21",
+   "origin_name": "Odd.neg_zpow",
+   "module": "Mathlib.Algebra.Ring.Int.Parity",
+   "source_file": "Mathlib/Algebra/Ring/Int/Parity.lean"
+  },
+  {
+   "id": "g22",
+   "origin_name": "Odd.pow_add_pow_eq_zero",
+   "module": "Mathlib.Algebra.Ring.Parity",
+   "source_file": "Mathlib/Algebra/Ring/Parity.lean"
+  },
+  {
+   "id": "g23",
+   "origin_name": "closure_mul_closure",
+   "module": "Mathlib.Algebra.Ring.Submonoid.Pointwise",
+   "source_file": "Mathlib/Algebra/Ring/Submonoid/Pointwise.lean"
+  },
+  {
+   "id": "g24",
+   "origin_name": "nonempty_embedding_iff",
+   "module": "Mathlib.Data.Fin.Embedding",
+   "source_file": "Mathlib/Data/Fin/Embedding.lean"
+  },
+  {
+   "id": "g25",
+   "origin_name": "sup_mem_of_nonempty",
+   "module": "Mathlib.Data.Finset.Lattice.Fold",
+   "source_file": "Mathlib/Data/Finset/Lattice/Fold.lean"
+  },
+  {
+   "id": "g26",
+   "origin_name": "bitwise_or",
+   "module": "Mathlib.Data.Int.Bitwise",
+   "source_file": "Mathlib/Data/Int/Bitwise.lean"
+  },
+  {
+   "id": "g27",
+   "origin_name": "bitwise_and",
+   "module": "Mathlib.Data.Int.Bitwise",
+   "source_file": "Mathlib/Data/Int/Bitwise.lean"
+  },
+  {
+   "id": "g28",
+   "origin_name": "bitwise_diff",
+   "module": "Mathlib.Data.Int.Bitwise",
+   "source_file": "Mathlib/Data/Int/Bitwise.lean"
+  },
+  {
+   "id": "g29",
+   "origin_name": "count_modEq_card_eq_ceil",
+   "module": "Mathlib.Data.Int.CardIntervalMod",
+   "source_file": "Mathlib/Data/Int/CardIntervalMod.lean"
+  },
+  {
+   "id": "g30",
+   "origin_name": "count_modEq_card",
+   "module": "Mathlib.Data.Int.CardIntervalMod",
+   "source_file": "Mathlib/Data/Int/CardIntervalMod.lean"
+  },
+  {
+   "id": "g31",
+   "origin_name": "modifyLast_concat",
+   "module": "Mathlib.Data.List.ModifyLast",
+   "source_file": "Mathlib/Data/List/ModifyLast.lean"
+  },
+  {
+   "id": "g32",
+   "origin_name": "perm_of_mem_permutationsAux",
+   "module": "Mathlib.Data.List.Permutation",
+   "source_file": "Mathlib/Data/List/Permutation.lean"
+  },
+  {
+   "id": "g33",
+   "origin_name": "Perm.permutations'",
+   "module": "Mathlib.Data.List.Permutation",
+   "source_file": "Mathlib/Data/List/Permutation.lean"
+  },
+  {
+   "id": "g34",
+   "origin_name": "nodup_permutations'Aux_iff",
+   "module": "Mathlib.Data.List.Permutation",
+   "source_file": "Mathlib/Data/List/Permutation.lean"
+  },
+  {
+   "id": "g35",
+   "origin_name": "nodup_permutations_iff",
+   "module": "Mathlib.Data.List.Permutation",
+   "source_file": "Mathlib/Data/List/Permutation.lean"
+  },
+  {
+   "id": "g36",
+   "origin_name": "Prime.dvd_prod_iff",
+   "module": "Mathlib.Data.List.Prime",
+   "source_file": "Mathlib/Data/List/Prime.lean"
+  },
+  {
+   "id": "g37",
+   "origin_name": "mem_sections",
+   "module": "Mathlib.Data.List.Sections",
+   "source_file": "Mathlib/Data/List/Sections.lean"
+  },
+  {
+   "id": "g38",
+   "origin_name": "append_right",
+   "module": "Mathlib.Data.List.Shortlex",
+   "source_file": "Mathlib/Data/List/Shortlex.lean"
+  },
+  {
+   "id": "g39",
+   "origin_name": "mem_sublists'",
+   "module": "Mathlib.Data.List.Sublists",
+   "source_file": "Mathlib/Data/List/Sublists.lean"
+  },
+  {
+   "id": "g40",
+   "origin_name": "mem_sublistsLen_self",
+   "module": "Mathlib.Data.List.Sublists",
+   "source_file": "Mathlib/Data/List/Sublists.lean"
+  },
+  {
+   "id": "g41",
+   "origin_name": "revzip_sublists'",
+   "module": "Mathlib.Data.List.Sublists",
+   "source_file": "Mathlib/Data/List/Sublists.lean"
+  },
+  {
+   "id": "g42",
+   "origin_name": "left_mem_of_mk_mem_sym2",
+   "module": "Mathlib.Data.List.Sym",
+   "source_file": "Mathlib/Data/List/Sym.lean"
+  },
+  {
+   "id": "g43",
+   "origin_name": "map_mk_sublist_sym2",
+   "module": "Mathlib.Data.List.Sym",
+   "source_file": "Mathlib/Data/List/Sym.lean"
+  },
+  {
+   "id": "g44",
+   "origin_name": "Perm.sym2",
+   "module": "Mathlib.Data.List.Sym",
+   "source_file": "Mathlib/Data/List/Sym.lean"
+  },
+  {
+   "id": "g45",
+   "origin_name": "dropWhile_eq_self_iff",
+   "module": "Mathlib.Data.List.TakeWhile",
+   "source_file": "Mathlib/Data/List/TakeWhile.lean"
+  },
+  {
+   "id": "g46",
+   "origin_name": "le_cons_of_notMem",
+   "module": "Mathlib.Data.Multiset.ZeroCons",
+   "source_file": "Mathlib/Data/Multiset/ZeroCons.lean"
+  },
+  {
+   "id": "g47",
+   "origin_name": "binCast_eq",
+   "module": "Mathlib.Data.Nat.Cast.Defs",
+   "source_file": "Mathlib/Data/Nat/Cast/Defs.lean"
+  },
+  {
+   "id": "g48",
+   "origin_name": "four_pow_lt_mul_centralBinom",
+   "module": "Mathlib.Data.Nat.Choose.Central",
+   "source_file": "Mathlib/Data/Nat/Choose/Central.lean"
+  },
+  {
+   "id": "g49",
+   "origin_name": "primeFactorsList_count_eq",
+   "module": "Mathlib.Data.Nat.Factorization.Defs",
+   "source_file": "Mathlib/Data/Nat/Factorization/Defs.lean"
+  },
+  {
+   "id": "g50",
+   "origin_name": "factorizationLCMLeft_dvd_left",
+   "module": "Mathlib.Data.Nat.Factorization.LCM",
+   "source_file": "Mathlib/Data/Nat/Factorization/LCM.lean"
+  },
+  {
+   "id": "g51",
+   "origin_name": "factorizationLCMRight_dvd_right",
+   "module": "Mathlib.Data.Nat.Factorization.LCM",
+   "source_file": "Mathlib/Data/Nat/Factorization/LCM.lean"
+  },
+  {
+   "id": "g52",
+   "origin_name": "gcd_fib_add_self",
+   "module": "Mathlib.Data.Nat.Fib.Basic",
+   "source_file": "Mathlib/Data/Nat/Fib/Basic.lean"
+  },
+  {
+   "id": "g53",
+   "origin_name": "cancel_left_div_gcd",
+   "module": "Mathlib.Data.Nat.ModEq",
+   "source_file": "Mathlib/Data/Nat/ModEq.lean"
+  },
+  {
+   "id": "g54",
+   "origin_name": "nth_mem_anti",
+   "module": "Mathlib.Data.Nat.Nth",
+   "source_file": "Mathlib/Data/Nat/Nth.lean"
+  },
+  {
+   "id": "g55",
+   "origin_name": "pair_lt_pair_left",
+   "module": "Mathlib.Data.Nat.Pairing",
+   "source_file": "Mathlib/Data/Nat/Pairing.lean"
+  },
+  {
+   "id": "g56",
+   "origin_name": "totient_eq_iff_prime",
+   "module": "Mathlib.Data.Nat.Totient",
+   "source_file": "Mathlib/Data/Nat/Totient.lean"
+  },
+  {
+   "id": "g57",
+   "origin_name": "totient_eq_mul_prod_factors",
+   "module": "Mathlib.Data.Nat.Totient",
+   "source_file": "Mathlib/Data/Nat/Totient.lean"
+  },
+  {
+   "id": "g58",
+   "origin_name": "nontrivial",
+   "module": "Mathlib.Data.Set.PowersetCard",
+   "source_file": "Mathlib/Data/Set/PowersetCard.lean"
+  },
+  {
+   "id": "g59",
+   "origin_name": "mono_iff_injective",
+   "module": "Mathlib.Order.Category.NonemptyFinLinOrd",
+   "source_file": "Mathlib/Order/Category/NonemptyFinLinOrd.lean"
+  },
+  {
+   "id": "g60",
+   "origin_name": "covBy_iff_antisymmRel",
+   "module": "Mathlib.Order.Cover",
+   "source_file": "Mathlib/Order/Cover.lean"
+  },
+  {
+   "id": "g61",
+   "origin_name": "toReal_limsup",
+   "module": "Mathlib.Order.Filter.ENNReal",
+   "source_file": "Mathlib/Order/Filter/ENNReal.lean"
+  },
+  {
+   "id": "g62",
+   "origin_name": "sInter_comap_sets",
+   "module": "Mathlib.Order.Filter.Map",
+   "source_file": "Mathlib/Order/Filter/Map.lean"
+  },
+  {
+   "id": "g63",
+   "origin_name": "pi_inf_principal_univ_pi_eq_bot",
+   "module": "Mathlib.Order.Filter.Pi",
+   "source_file": "Mathlib/Order/Filter/Pi.lean"
+  },
+  {
+   "id": "g64",
+   "origin_name": "mul_eq_one_iff",
+   "module": "Mathlib.Order.Filter.Pointwise",
+   "source_file": "Mathlib/Order/Filter/Pointwise.lean"
+  },
+  {
+   "id": "g65",
+   "origin_name": "predAbove_left_injective",
+   "module": "Mathlib.Order.Fin.Basic",
+   "source_file": "Mathlib/Order/Fin/Basic.lean"
+  },
+  {
+   "id": "g66",
+   "origin_name": "coe_sInf",
+   "module": "Mathlib.Order.Interval.Basic",
+   "source_file": "Mathlib/Order/Interval/Basic.lean"
+  },
+  {
+   "id": "g67",
+   "origin_name": "uIoc_injective_right",
+   "module": "Mathlib.Order.Interval.Set.UnorderedInterval",
+   "source_file": "Mathlib/Order/Interval/Set/UnorderedInterval.lean"
+  },
+  {
+   "id": "g68",
+   "origin_name": "height_add_one_le",
+   "module": "Mathlib.Order.KrullDimension",
+   "source_file": "Mathlib/Order/KrullDimension.lean"
+  },
+  {
+   "id": "g69",
+   "origin_name": "coheight_add_one_le",
+   "module": "Mathlib.Order.KrullDimension",
+   "source_file": "Mathlib/Order/KrullDimension.lean"
+  },
+  {
+   "id": "g70",
+   "origin_name": "height_eq_iSup_lt_height",
+   "module": "Mathlib.Order.KrullDimension",
+   "source_file": "Mathlib/Order/KrullDimension.lean"
+  },
+  {
+   "id": "g71",
+   "origin_name": "height_eq_krullDim_Iic",
+   "module": "Mathlib.Order.KrullDimension",
+   "source_file": "Mathlib/Order/KrullDimension.lean"
+  },
+  {
+   "id": "g72",
+   "origin_name": "coheight_of_noMaxOrder",
+   "module": "Mathlib.Order.KrullDimension",
+   "source_file": "Mathlib/Order/KrullDimension.lean"
+  },
+  {
+   "id": "g73",
+   "origin_name": "apply_eq_apply_iff",
+   "module": "Mathlib.Order.Partition.Basic",
+   "source_file": "Mathlib/Order/Partition/Basic.lean"
+  },
+  {
+   "id": "g74",
+   "origin_name": "isMax_of_succFn_le",
+   "module": "Mathlib.Order.SuccPred.LinearLocallyFinite",
+   "source_file": "Mathlib/Order/SuccPred/LinearLocallyFinite.lean"
+  },
+  {
+   "id": "g75",
+   "origin_name": "toZ_strictMono",
+   "module": "Mathlib.Order.SuccPred.LinearLocallyFinite",
+   "source_file": "Mathlib/Order/SuccPred/LinearLocallyFinite.lean"
+  },
+  {
+   "id": "g76",
+   "origin_name": "pred_findAtom",
+   "module": "Mathlib.Order.SuccPred.Tree",
+   "source_file": "Mathlib/Order/SuccPred/Tree.lean"
+  },
+  {
+   "id": "g77",
+   "origin_name": "iSupIndep_ne_bot",
+   "module": "Mathlib.Order.SupIndep",
+   "source_file": "Mathlib/Order/SupIndep.lean"
+  },
+  {
+   "id": "f005",
+   "origin_name": "finprod_mul_distrib",
+   "module": "Mathlib.Algebra.BigOperators.Finprod",
+   "source_file": "Mathlib/Algebra/BigOperators/Finprod.lean"
+  },
+  {
+   "id": "f006",
+   "origin_name": "finprod_mem_image'",
+   "module": "Mathlib.Algebra.BigOperators.Finprod",
+   "source_file": "Mathlib/Algebra/BigOperators/Finprod.lean"
+  },
+  {
+   "id": "f007",
+   "origin_name": "mul_finprod_cond_ne",
+   "module": "Mathlib.Algebra.BigOperators.Finprod",
+   "source_file": "Mathlib/Algebra/BigOperators/Finprod.lean"
+  },
+  {
+   "id": "f012",
+   "origin_name": "stream_succ",
+   "module": "Mathlib.Algebra.ContinuedFractions.Computation.Translations",
+   "source_file": "Mathlib/Algebra/ContinuedFractions/Computation/Translations.lean"
+  },
+  {
+   "id": "f013",
+   "origin_name": "of_s_succ",
+   "module": "Mathlib.Algebra.ContinuedFractions.Computation.Translations",
+   "source_file": "Mathlib/Algebra/ContinuedFractions/Computation/Translations.lean"
+  },
+  {
+   "id": "f015",
+   "origin_name": "gcd_pow_right_dvd_pow_gcd",
+   "module": "Mathlib.Algebra.GCDMonoid.Basic",
+   "source_file": "Mathlib/Algebra/GCDMonoid/Basic.lean"
+  },
+  {
+   "id": "f016",
+   "origin_name": "gcd_eq_of_dvd_sub_right",
+   "module": "Mathlib.Algebra.GCDMonoid.Basic",
+   "source_file": "Mathlib/Algebra/GCDMonoid/Basic.lean"
+  },
+  {
+   "id": "f017",
+   "origin_name": "mul_inf_assoc",
+   "module": "Mathlib.Algebra.Group.Subgroup.Pointwise",
+   "source_file": "Mathlib/Algebra/Group/Subgroup/Pointwise.lean"
+  },
+  {
+   "id": "f018",
+   "origin_name": "inf_mul_assoc",
+   "module": "Mathlib.Algebra.Group.Subgroup.Pointwise",
+   "source_file": "Mathlib/Algebra/Group/Subgroup/Pointwise.lean"
+  },
+  {
+   "id": "f021",
+   "origin_name": "pow_dvd_pow_iff",
+   "module": "Mathlib.Algebra.GroupWithZero.Divisibility",
+   "source_file": "Mathlib/Algebra/GroupWithZero/Divisibility.lean"
+  },
+  {
+   "id": "f024",
+   "origin_name": "isGE_iff",
+   "module": "Mathlib.Algebra.Homology.DerivedCategory.TStructure",
+   "source_file": "Mathlib/Algebra/Homology/DerivedCategory/TStructure.lean"
+  },
+  {
+   "id": "f025",
+   "origin_name": "isLE_iff",
+   "module": "Mathlib.Algebra.Homology.DerivedCategory.TStructure",
+   "source_file": "Mathlib/Algebra/Homology/DerivedCategory/TStructure.lean"
+  },
+  {
+   "id": "f026",
+   "origin_name": "prev_f_of_not_boundaryGE",
+   "module": "Mathlib.Algebra.Homology.Embedding.Boundary",
+   "source_file": "Mathlib/Algebra/Homology/Embedding/Boundary.lean"
+  },
+  {
+   "id": "f027",
+   "origin_name": "next_f_of_not_boundaryLE",
+   "module": "Mathlib.Algebra.Homology.Embedding.Boundary",
+   "source_file": "Mathlib/Algebra/Homology/Embedding/Boundary.lean"
+  },
+  {
+   "id": "f028",
+   "origin_name": "boundaryGE_embeddingUpIntGE_iff",
+   "module": "Mathlib.Algebra.Homology.Embedding.Boundary",
+   "source_file": "Mathlib/Algebra/Homology/Embedding/Boundary.lean"
+  },
+  {
+   "id": "f029",
+   "origin_name": "boundaryLE_embeddingUpIntLE_iff",
+   "module": "Mathlib.Algebra.Homology.Embedding.Boundary",
+   "source_file": "Mathlib/Algebra/Homology/Embedding/Boundary.lean"
+  },
+  {
+   "id": "f032",
+   "origin_name": "exact_iff_mono",
+   "module": "Mathlib.Algebra.Homology.ShortComplex.Exact",
+   "source_file": "Mathlib/Algebra/Homology/ShortComplex/Exact.lean"
+  },
+  {
+   "id": "f033",
+   "origin_name": "exact_iff_epi",
+   "module": "Mathlib.Algebra.Homology.ShortComplex.Exact",
+   "source_file": "Mathlib/Algebra/Homology/ShortComplex/Exact.lean"
+  },
+  {
+   "id": "f034",
+   "origin_name": "ShortExact.isIso_f_iff",
+   "module": "Mathlib.Algebra.Homology.ShortComplex.ShortExact",
+   "source_file": "Mathlib/Algebra/Homology/ShortComplex/ShortExact.lean"
+  },
+  {
+   "id": "f035",
+   "origin_name": "ShortExact.isIso_g_iff",
+   "module": "Mathlib.Algebra.Homology.ShortComplex.ShortExact",
+   "source_file": "Mathlib/Algebra/Homology/ShortComplex/ShortExact.lean"
+  },
+  {
+   "id": "f045",
+   "origin_name": "isPrimePow_nat_iff_bounded_log",
+   "module": "Mathlib.Algebra.IsPrimePow",
+   "source_file": "Mathlib/Algebra/IsPrimePow.lean"
+  },
+  {
+   "id": "f046",
+   "origin_name": "isPrimePow_nat_iff_bounded_log_minFac",
+   "module": "Mathlib.Algebra.IsPrimePow",
+   "source_file": "Mathlib/Algebra/IsPrimePow.lean"
+  },
+  {
+   "id": "f051",
+   "origin_name": "pso_inv",
+   "module": "Mathlib.Algebra.Lie.Classical",
+   "source_file": "Mathlib/Algebra/Lie/Classical.lean"
+  },
+  {
+   "id": "f052",
+   "origin_name": "indefiniteDiagonal_transform",
+   "module": "Mathlib.Algebra.Lie.Classical",
+   "source_file": "Mathlib/Algebra/Lie/Classical.lean"
+  },
+  {
+   "id": "f053",
+   "origin_name": "map_of_image",
+   "module": "Mathlib.Algebra.Lie.Ideal",
+   "source_file": "Mathlib/Algebra/Lie/Ideal.lean"
+  },
+  {
+   "id": "f054",
+   "origin_name": "coe_map_of_surjective",
+   "module": "Mathlib.Algebra.Lie.Ideal",
+   "source_file": "Mathlib/Algebra/Lie/Ideal.lean"
+  },
+  {
+   "id": "f055",
+   "origin_name": "lie_sup",
+   "module": "Mathlib.Algebra.Lie.IdealOperations",
+   "source_file": "Mathlib/Algebra/Lie/IdealOperations.lean"
+  },
+  {
+   "id": "f056",
+   "origin_name": "sup_lie",
+   "module": "Mathlib.Algebra.Lie.IdealOperations",
+   "source_file": "Mathlib/Algebra/Lie/IdealOperations.lean"
+  },
+  {
+   "id": "f057",
+   "origin_name": "coe_lowerCentralSeries_eq_int",
+   "module": "Mathlib.Algebra.Lie.Nilpotent",
+   "source_file": "Mathlib/Algebra/Lie/Nilpotent.lean"
+  },
+  {
+   "id": "f058",
+   "origin_name": "nilpotencyLength_eq_zero_iff",
+   "module": "Mathlib.Algebra.Lie.Nilpotent",
+   "source_file": "Mathlib/Algebra/Lie/Nilpotent.lean"
+  },
+  {
+   "id": "f081",
+   "origin_name": "smul_eq_iff_of_mem",
+   "module": "Mathlib.Algebra.Module.LocalizedModule.Basic",
+   "source_file": "Mathlib/Algebra/Module/LocalizedModule/Basic.lean"
+  },
+  {
+   "id": "f082",
+   "origin_name": "localized₀_inf",
+   "module": "Mathlib.Algebra.Module.LocalizedModule.Submodule",
+   "source_file": "Mathlib/Algebra/Module/LocalizedModule/Submodule.lean"
+  },
+  {
+   "id": "f083",
+   "origin_name": "localized₀_smul",
+   "module": "Mathlib.Algebra.Module.LocalizedModule.Submodule",
+   "source_file": "Mathlib/Algebra/Module/LocalizedModule/Submodule.lean"
+  },
+  {
+   "id": "f087",
+   "origin_name": "spanRank_toENat_eq_iInf_finset_card",
+   "module": "Mathlib.Algebra.Module.SpanRank",
+   "source_file": "Mathlib/Algebra/Module/SpanRank.lean"
+  },
+  {
+   "id": "f088",
+   "origin_name": "isTorsion'_powers_iff",
+   "module": "Mathlib.Algebra.Module.Torsion.Basic",
+   "source_file": "Mathlib/Algebra/Module/Torsion/Basic.lean"
+  },
+  {
+   "id": "f089",
+   "origin_name": "torsionBy_eq_span_singleton",
+   "module": "Mathlib.Algebra.Module.Torsion.Basic",
+   "source_file": "Mathlib/Algebra/Module/Torsion/Basic.lean"
+  },
+  {
+   "id": "f098",
+   "origin_name": "coeffs_map",
+   "module": "Mathlib.Algebra.MvPolynomial.Eval",
+   "source_file": "Mathlib/Algebra/MvPolynomial/Eval.lean"
+  },
+  {
+   "id": "f099",
+   "origin_name": "aeval_range",
+   "module": "Mathlib.Algebra.MvPolynomial.Eval",
+   "source_file": "Mathlib/Algebra/MvPolynomial/Eval.lean"
+  },
+  {
+   "id": "f100",
+   "origin_name": "isNilpotent_iff_of_fintype",
+   "module": "Mathlib.Algebra.MvPolynomial.Nilpotent",
+   "source_file": "Mathlib/Algebra/MvPolynomial/Nilpotent.lean"
+  },
+  {
+   "id": "f101",
+   "origin_name": "isUnit_iff",
+   "module": "Mathlib.Algebra.MvPolynomial.Nilpotent",
+   "source_file": "Mathlib/Algebra/MvPolynomial/Nilpotent.lean"
+  },
+  {
+   "id": "f102",
+   "origin_name": "dvd_C_iff_exists",
+   "module": "Mathlib.Algebra.MvPolynomial.NoZeroDivisors",
+   "source_file": "Mathlib/Algebra/MvPolynomial/NoZeroDivisors.lean"
+  },
+  {
+   "id": "f103",
+   "origin_name": "dvd_monomial_iff_exists",
+   "module": "Mathlib.Algebra.MvPolynomial.NoZeroDivisors",
+   "source_file": "Mathlib/Algebra/MvPolynomial/NoZeroDivisors.lean"
+  },
+  {
+   "id": "f106",
+   "origin_name": "denselyOrdered_iff_denselyOrdered_units_and_nontrivial_units",
+   "module": "Mathlib.Algebra.Order.GroupWithZero.Canonical",
+   "source_file": "Mathlib/Algebra/Order/GroupWithZero/Canonical.lean"
+  },
+  {
+   "id": "f107",
+   "origin_name": "addLeftMono",
+   "module": "Mathlib.Algebra.Order.GroupWithZero.Canonical",
+   "source_file": "Mathlib/Algebra/Order/GroupWithZero/Canonical.lean"
+  },
+  {
+   "id": "f108",
+   "origin_name": "pairwise_disjoint_Ioc_mul_zpow",
+   "module": "Mathlib.Algebra.Order.Interval.Set.Group",
+   "source_file": "Mathlib/Algebra/Order/Interval/Set/Group.lean"
+  },
+  {
+   "id": "f109",
+   "origin_name": "pairwise_disjoint_Ico_mul_zpow",
+   "module": "Mathlib.Algebra.Order.Interval.Set.Group",
+   "source_file": "Mathlib/Algebra/Order/Interval/Set/Group.lean"
+  },
+  {
+   "id": "f111",
+   "origin_name": "degree_list_sum_le",
+   "module": "Mathlib.Algebra.Polynomial.BigOperators",
+   "source_file": "Mathlib/Algebra/Polynomial/BigOperators.lean"
+  },
+  {
+   "id": "f113",
+   "origin_name": "IsMonicOfDegree.of_mul_left",
+   "module": "Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree",
+   "source_file": "Mathlib/Algebra/Polynomial/Degree/IsMonicOfDegree.lean"
+  },
+  {
+   "id": "f114",
+   "origin_name": "IsMonicOfDegree.of_mul_right",
+   "module": "Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree",
+   "source_file": "Mathlib/Algebra/Polynomial/Degree/IsMonicOfDegree.lean"
+  },
+  {
+   "id": "f115",
+   "origin_name": "coeff_derivative",
+   "module": "Mathlib.Algebra.Polynomial.Derivative",
+   "source_file": "Mathlib/Algebra/Polynomial/Derivative.lean"
+  },
+  {
+   "id": "f116",
+   "origin_name": "derivative_mul",
+   "module": "Mathlib.Algebra.Polynomial.Derivative",
+   "source_file": "Mathlib/Algebra/Polynomial/Derivative.lean"
+  },
+  {
+   "id": "f117",
+   "origin_name": "coeff_iterate_derivative",
+   "module": "Mathlib.Algebra.Polynomial.Derivative",
+   "source_file": "Mathlib/Algebra/Polynomial/Derivative.lean"
+  },
+  {
+   "id": "f118",
+   "origin_name": "degree_derivative",
+   "module": "Mathlib.Algebra.Polynomial.Derivative",
+   "source_file": "Mathlib/Algebra/Polynomial/Derivative.lean"
+  },
+  {
+   "id": "f120",
+   "origin_name": "modByMonic_X_sub_C_eq_C_eval",
+   "module": "Mathlib.Algebra.Polynomial.Div",
+   "source_file": "Mathlib/Algebra/Polynomial/Div.lean"
+  },
+  {
+   "id": "f121",
+   "origin_name": "eval_divByMonic_pow_rootMultiplicity_ne_zero",
+   "module": "Mathlib.Algebra.Polynomial.Div",
+   "source_file": "Mathlib/Algebra/Polynomial/Div.lean"
+  },
+  {
+   "id": "f122",
+   "origin_name": "add_modByMonic",
+   "module": "Mathlib.Algebra.Polynomial.Div",
+   "source_file": "Mathlib/Algebra/Polynomial/Div.lean"
+  },
+  {
+   "id": "f123",
+   "origin_name": "eval_divByMonic_eq_trailingCoeff_comp",
+   "module": "Mathlib.Algebra.Polynomial.Div",
+   "source_file": "Mathlib/Algebra/Polynomial/Div.lean"
+  },
+  {
+   "id": "f124",
+   "origin_name": "contract_mul_expand",
+   "module": "Mathlib.Algebra.Polynomial.Expand",
+   "source_file": "Mathlib/Algebra/Polynomial/Expand.lean"
+  },
+  {
+   "id": "f125",
+   "origin_name": "expand_contract",
+   "module": "Mathlib.Algebra.Polynomial.Expand",
+   "source_file": "Mathlib/Algebra/Polynomial/Expand.lean"
+  },
+  {
+   "id": "f126",
+   "origin_name": "hasseDeriv_coeff",
+   "module": "Mathlib.Algebra.Polynomial.HasseDeriv",
+   "source_file": "Mathlib/Algebra/Polynomial/HasseDeriv.lean"
+  },
+  {
+   "id": "f127",
+   "origin_name": "natDegree_hasseDeriv_le",
+   "module": "Mathlib.Algebra.Polynomial.HasseDeriv",
+   "source_file": "Mathlib/Algebra/Polynomial/HasseDeriv.lean"
+  },
+  {
+   "id": "f128",
+   "origin_name": "trunc_C_mul_T",
+   "module": "Mathlib.Algebra.Polynomial.Laurent",
+   "source_file": "Mathlib/Algebra/Polynomial/Laurent.lean"
+  },
+  {
+   "id": "f129",
+   "origin_name": "exists_T_pow",
+   "module": "Mathlib.Algebra.Polynomial.Laurent",
+   "source_file": "Mathlib/Algebra/Polynomial/Laurent.lean"
+  },
+  {
+   "id": "f130",
+   "origin_name": "monomial_smul_single",
+   "module": "Mathlib.Algebra.Polynomial.Module.Basic",
+   "source_file": "Mathlib/Algebra/Polynomial/Module/Basic.lean"
+  },
+  {
+   "id": "f131",
+   "origin_name": "smul_apply",
+   "module": "Mathlib.Algebra.Polynomial.Module.Basic",
+   "source_file": "Mathlib/Algebra/Polynomial/Module/Basic.lean"
+  },
+  {
+   "id": "f132",
+   "origin_name": "irreducible_of_monic",
+   "module": "Mathlib.Algebra.Polynomial.Monic",
+   "source_file": "Mathlib/Algebra/Polynomial/Monic.lean"
+  },
+  {
+   "id": "f133",
+   "origin_name": "degree_smul_of_smul_regular",
+   "module": "Mathlib.Algebra.Polynomial.Monic",
+   "source_file": "Mathlib/Algebra/Polynomial/Monic.lean"
+  },
+  {
+   "id": "f134",
+   "origin_name": "isUnit_leadingCoeff_mul_right_eq_zero_iff",
+   "module": "Mathlib.Algebra.Polynomial.Monic",
+   "source_file": "Mathlib/Algebra/Polynomial/Monic.lean"
+  },
+  {
+   "id": "f135",
+   "origin_name": "card_nthRoots",
+   "module": "Mathlib.Algebra.Polynomial.Roots",
+   "source_file": "Mathlib/Algebra/Polynomial/Roots.lean"
+  },
+  {
+   "id": "f136",
+   "origin_name": "Monic.irreducible_iff_degree_lt",
+   "module": "Mathlib.Algebra.Polynomial.Roots",
+   "source_file": "Mathlib/Algebra/Polynomial/Roots.lean"
+  },
+  {
+   "id": "f137",
+   "origin_name": "signVariations_neg",
+   "module": "Mathlib.Algebra.Polynomial.RuleOfSigns",
+   "source_file": "Mathlib/Algebra/Polynomial/RuleOfSigns.lean"
+  },
+  {
+   "id": "f138",
+   "origin_name": "roots_countP_pos_le_signVariations",
+   "module": "Mathlib.Algebra.Polynomial.RuleOfSigns",
+   "source_file": "Mathlib/Algebra/Polynomial/RuleOfSigns.lean"
+  },
+  {
+   "id": "f139",
+   "origin_name": "Splits.natDegree_le_one_of_irreducible",
+   "module": "Mathlib.Algebra.Polynomial.Splits",
+   "source_file": "Mathlib/Algebra/Polynomial/Splits.lean"
+  },
+  {
+   "id": "f140",
+   "origin_name": "splits_iff_splits",
+   "module": "Mathlib.Algebra.Polynomial.Splits",
+   "source_file": "Mathlib/Algebra/Polynomial/Splits.lean"
+  },
+  {
+   "id": "f141",
+   "origin_name": "trinomial_natDegree",
+   "module": "Mathlib.Algebra.Polynomial.UnitTrinomial",
+   "source_file": "Mathlib/Algebra/Polynomial/UnitTrinomial.lean"
+  },
+  {
+   "id": "f142",
+   "origin_name": "trinomial_natTrailingDegree",
+   "module": "Mathlib.Algebra.Polynomial.UnitTrinomial",
+   "source_file": "Mathlib/Algebra/Polynomial/UnitTrinomial.lean"
+  },
+  {
+   "id": "f143",
+   "origin_name": "isUnitTrinomial_iff",
+   "module": "Mathlib.Algebra.Polynomial.UnitTrinomial",
+   "source_file": "Mathlib/Algebra/Polynomial/UnitTrinomial.lean"
+  },
+  {
+   "id": "f144",
+   "origin_name": "algebraMap_mem_nonZeroDivisors_iff",
+   "module": "Mathlib.Algebra.QuadraticAlgebra.Basic",
+   "source_file": "Mathlib/Algebra/QuadraticAlgebra/Basic.lean"
+  },
+  {
+   "id": "f145",
+   "origin_name": "norm_mem_nonZeroDivisors_iff",
+   "module": "Mathlib.Algebra.QuadraticAlgebra.Basic",
+   "source_file": "Mathlib/Algebra/QuadraticAlgebra/Basic.lean"
+  },
+  {
+   "id": "f146",
+   "origin_name": "norm_eq_zero_iff_eq_zero",
+   "module": "Mathlib.Algebra.QuadraticAlgebra.Basic",
+   "source_file": "Mathlib/Algebra/QuadraticAlgebra/Basic.lean"
+  },
+  {
+   "id": "f147",
+   "origin_name": "card_sphere_le_rothNumberNat",
+   "module": "Mathlib.Combinatorics.Additive.AP.Three.Behrend",
+   "source_file": "Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean"
+  },
+  {
+   "id": "f148",
+   "origin_name": "exists_large_sphere",
+   "module": "Mathlib.Combinatorics.Additive.AP.Three.Behrend",
+   "source_file": "Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean"
+  },
+  {
+   "id": "f149",
+   "origin_name": "le_sqrt_log",
+   "module": "Mathlib.Combinatorics.Additive.AP.Three.Behrend",
+   "source_file": "Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean"
+  },
+  {
+   "id": "f150",
+   "origin_name": "le_N",
+   "module": "Mathlib.Combinatorics.Additive.AP.Three.Behrend",
+   "source_file": "Mathlib/Combinatorics/Additive/AP/Three/Behrend.lean"
+  },
+  {
+   "id": "f152",
+   "origin_name": "mulRothNumber_map_mul_left",
+   "module": "Mathlib.Combinatorics.Additive.AP.Three.Defs",
+   "source_file": "Mathlib/Combinatorics/Additive/AP/Three/Defs.lean"
+  },
+  {
+   "id": "f153",
+   "origin_name": "ruzsa_triangle_inequality_div_div_div",
+   "module": "Mathlib.Combinatorics.Additive.PluenneckeRuzsa",
+   "source_file": "Mathlib/Combinatorics/Additive/PluenneckeRuzsa.lean"
+  },
+  {
+   "id": "f154",
+   "origin_name": "ruzsa_triangle_inequality_mul_mul_mul",
+   "module": "Mathlib.Combinatorics.Additive.PluenneckeRuzsa",
+   "source_file": "Mathlib/Combinatorics/Additive/PluenneckeRuzsa.lean"
+  },
+  {
+   "id": "f160",
+   "origin_name": "sizeUpTo_index_le",
+   "module": "Mathlib.Combinatorics.Enumerative.Composition",
+   "source_file": "Mathlib/Combinatorics/Enumerative/Composition.lean"
+  },
+  {
+   "id": "f161",
+   "origin_name": "disjoint_range",
+   "module": "Mathlib.Combinatorics.Enumerative.Composition",
+   "source_file": "Mathlib/Combinatorics/Enumerative/Composition.lean"
+  },
+  {
+   "id": "f162",
+   "origin_name": "eq_ones_iff",
+   "module": "Mathlib.Combinatorics.Enumerative.Composition",
+   "source_file": "Mathlib/Combinatorics/Enumerative/Composition.lean"
+  },
+  {
+   "id": "f163",
+   "origin_name": "eq_single_iff_length",
+   "module": "Mathlib.Combinatorics.Enumerative.Composition",
+   "source_file": "Mathlib/Combinatorics/Enumerative/Composition.lean"
+  },
+  {
+   "id": "f164",
+   "origin_name": "mem_boundaries_iff_exists_blocks_sum_take_eq",
+   "module": "Mathlib.Combinatorics.Enumerative.Composition",
+   "source_file": "Mathlib/Combinatorics/Enumerative/Composition.lean"
+  },
+  {
+   "id": "f170",
+   "origin_name": "FP.mul",
+   "module": "Mathlib.Combinatorics.Hindman",
+   "source_file": "Mathlib/Combinatorics/Hindman.lean"
+  },
+  {
+   "id": "f171",
+   "origin_name": "FP.finsetProd",
+   "module": "Mathlib.Combinatorics.Hindman",
+   "source_file": "Mathlib/Combinatorics/Hindman.lean"
+  },
+  {
+   "id": "f176",
+   "origin_name": "IsCircuit.eq_fundCircuit_of_subset",
+   "module": "Mathlib.Combinatorics.Matroid.Circuit",
+   "source_file": "Mathlib/Combinatorics/Matroid/Circuit.lean"
+  },
+  {
+   "id": "f178",
+   "origin_name": "IsBase.compl_closure_sdiff_singleton_isCocircuit",
+   "module": "Mathlib.Combinatorics.Matroid.Circuit",
+   "source_file": "Mathlib/Combinatorics/Matroid/Circuit.lean"
+  },
+  {
+   "id": "f179",
+   "origin_name": "IsCircuit.inter_isCocircuit_ne_singleton",
+   "module": "Mathlib.Combinatorics.Matroid.Circuit",
+   "source_file": "Mathlib/Combinatorics/Matroid/Circuit.lean"
+  },
+  {
+   "id": "f181",
+   "origin_name": "IsNonloop.closure_eq_closure_iff_isCircuit_of_ne",
+   "module": "Mathlib.Combinatorics.Matroid.Loop",
+   "source_file": "Mathlib/Combinatorics/Matroid/Loop.lean"
+  },
+  {
+   "id": "f182",
+   "origin_name": "IsBase.isColoop_iff_forall_notMem_fundCircuit",
+   "module": "Mathlib.Combinatorics.Matroid.Loop",
+   "source_file": "Mathlib/Combinatorics/Matroid/Loop.lean"
+  },
+  {
+   "id": "f183",
+   "origin_name": "IsBasis.contract_eq_contract_delete",
+   "module": "Mathlib.Combinatorics.Matroid.Minor.Contract",
+   "source_file": "Mathlib/Combinatorics/Matroid/Minor/Contract.lean"
+  },
+  {
+   "id": "f184",
+   "origin_name": "IsBasis.contract_isBasis_of_isBasis'",
+   "module": "Mathlib.Combinatorics.Matroid.Minor.Contract",
+   "source_file": "Mathlib/Combinatorics/Matroid/Minor/Contract.lean"
+  },
+  {
+   "id": "f185",
+   "origin_name": "IsCircuit.exists_subset_isCircuit_of_contract",
+   "module": "Mathlib.Combinatorics.Matroid.Minor.Contract",
+   "source_file": "Mathlib/Combinatorics/Matroid/Minor/Contract.lean"
+  },
+  {
+   "id": "f191",
+   "origin_name": "schnirelmannDensity_eq_one_iff",
+   "module": "Mathlib.Combinatorics.Schnirelmann",
+   "source_file": "Mathlib/Combinatorics/Schnirelmann.lean"
+  },
+  {
+   "id": "f192",
+   "origin_name": "schnirelmannDensity_finset",
+   "module": "Mathlib.Combinatorics.Schnirelmann",
+   "source_file": "Mathlib/Combinatorics/Schnirelmann.lean"
+  },
+  {
+   "id": "f195",
+   "origin_name": "slice_union_shadow_falling_succ",
+   "module": "Mathlib.Combinatorics.SetFamily.LYM",
+   "source_file": "Mathlib/Combinatorics/SetFamily/LYM.lean"
+  },
+  {
+   "id": "f196",
+   "origin_name": "_root_.IsAntichain.sperner",
+   "module": "Mathlib.Combinatorics.SetFamily.LYM",
+   "source_file": "Mathlib/Combinatorics/SetFamily/LYM.lean"
+  },
+  {
+   "id": "f197",
+   "origin_name": "IsTree.coe_subgraphOfAdj",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Acyclic",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Acyclic.lean"
+  },
+  {
+   "id": "f198",
+   "origin_name": "reachable_eq_of_maximal_isAcyclic",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Acyclic",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Acyclic.lean"
+  },
+  {
+   "id": "f199",
+   "origin_name": "isTree_iff_connected_and_card",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Acyclic",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Acyclic.lean"
+  },
+  {
+   "id": "f200",
+   "origin_name": "IsTree.minDegree_eq_one_of_nontrivial",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Acyclic",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Acyclic.lean"
+  },
+  {
+   "id": "f201",
+   "origin_name": "IsAcyclic.dist_ne_of_adj",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Acyclic",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Acyclic.lean"
+  },
+  {
+   "id": "f202",
+   "origin_name": "colorable_iff_exists_bdd_nat_coloring",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean"
+  },
+  {
+   "id": "f203",
+   "origin_name": "card_le_chromaticNumber_iff_forall_surjective",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean"
+  },
+  {
+   "id": "f204",
+   "origin_name": "eq_top_of_chromaticNumber_eq_card",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean"
+  },
+  {
+   "id": "f205",
+   "origin_name": "CompleteBipartiteGraph.chromaticNumber",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean"
+  },
+  {
+   "id": "f206",
+   "origin_name": "reachable_deleteEdges_iff_exists_walk",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Connectivity/Connected.lean"
+  },
+  {
+   "id": "f207",
+   "origin_name": "Connected.connected_delete_edge_of_not_isBridge",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Connectivity/Connected.lean"
+  },
+  {
+   "id": "f208",
+   "origin_name": "isEdgeReachable_add_one",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Connectivity.EdgeConnectivity",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Connectivity/EdgeConnectivity.lean"
+  },
+  {
+   "id": "f209",
+   "origin_name": "exists_adj_isEdgeReachable_two",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Connectivity.EdgeConnectivity",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Connectivity/EdgeConnectivity.lean"
+  },
+  {
+   "id": "f210",
+   "origin_name": "eccent_le_one_iff",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Diam",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Diam.lean"
+  },
+  {
+   "id": "f211",
+   "origin_name": "ediam_le_two_mul_radius",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Diam",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Diam.lean"
+  },
+  {
+   "id": "f213",
+   "origin_name": "mul_card_edgeFinset_turanGraph_le",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Extremal.Turan",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Extremal/Turan.lean"
+  },
+  {
+   "id": "f214",
+   "origin_name": "linearIndependent_lapMatrix_ker_basis_aux",
+   "module": "Mathlib.Combinatorics.SimpleGraph.LapMatrix",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/LapMatrix.lean"
+  },
+  {
+   "id": "f215",
+   "origin_name": "top_le_span_range_lapMatrix_ker_basis_aux",
+   "module": "Mathlib.Combinatorics.SimpleGraph.LapMatrix",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/LapMatrix.lean"
+  },
+  {
+   "id": "f216",
+   "origin_name": "edist_triangle",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Metric",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Metric.lean"
+  },
+  {
+   "id": "f217",
+   "origin_name": "edist_eq_two_iff",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Metric",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Metric.lean"
+  },
+  {
+   "id": "f218",
+   "origin_name": "two_lt_edist_iff",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Metric",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Metric.lean"
+  },
+  {
+   "id": "f219",
+   "origin_name": "IsTrail.length_le_card_edgeFinset",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Paths",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Paths.lean"
+  },
+  {
+   "id": "f220",
+   "origin_name": "isCycle_iff_isPath_tail_and_le_length",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Paths",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Paths.lean"
+  },
+  {
+   "id": "f223",
+   "origin_name": "disjoint_verts_iff_disjoint",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Subgraph",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Subgraph.lean"
+  },
+  {
+   "id": "f224",
+   "origin_name": "map_le_iff_le_comap",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Subgraph",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Subgraph.lean"
+  },
+  {
+   "id": "f225",
+   "origin_name": "eq_singletonSubgraph_iff_verts_eq",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Subgraph",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Subgraph.lean"
+  },
+  {
+   "id": "f226",
+   "origin_name": "deleteEdges_coe_eq",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Subgraph",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Subgraph.lean"
+  },
+  {
+   "id": "f227",
+   "origin_name": "getVert_reverse",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Walk.Operations",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Walk/Operations.lean"
+  },
+  {
+   "id": "f228",
+   "origin_name": "ext_getVert_le_length",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Walk.Operations",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Walk/Operations.lean"
+  },
+  {
+   "id": "f229",
+   "origin_name": "isSubwalk_nil_iff",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Walk.Subwalks",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Walk/Subwalks.lean"
+  },
+  {
+   "id": "f230",
+   "origin_name": "isSubwalk_iff_support_isInfix",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Walk.Subwalks",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Walk/Subwalks.lean"
+  },
+  {
+   "id": "f231",
+   "origin_name": "isSubwalk_iff_darts_isInfix",
+   "module": "Mathlib.Combinatorics.SimpleGraph.Walk.Subwalks",
+   "source_file": "Mathlib/Combinatorics/SimpleGraph/Walk/Subwalks.lean"
+  },
+  {
+   "id": "f232",
+   "origin_name": "mul_inv",
+   "module": "Mathlib.Data.ENNReal.Inv",
+   "source_file": "Mathlib/Data/ENNReal/Inv.lean"
+  },
+  {
+   "id": "f233",
+   "origin_name": "le_div_iff_mul_le",
+   "module": "Mathlib.Data.ENNReal.Inv",
+   "source_file": "Mathlib/Data/ENNReal/Inv.lean"
+  },
+  {
+   "id": "f234",
+   "origin_name": "Ioo_zero_top_eq_iUnion_Ico_zpow",
+   "module": "Mathlib.Data.ENNReal.Inv",
+   "source_file": "Mathlib/Data/ENNReal/Inv.lean"
+  },
+  {
+   "id": "f236",
+   "origin_name": "ofReal_iInf",
+   "module": "Mathlib.Data.ENNReal.Operations",
+   "source_file": "Mathlib/Data/ENNReal/Operations.lean"
+  },
+  {
+   "id": "f237",
+   "origin_name": "sub_iSup",
+   "module": "Mathlib.Data.ENNReal.Operations",
+   "source_file": "Mathlib/Data/ENNReal/Operations.lean"
+  },
+  {
+   "id": "f238",
+   "origin_name": "sSup_eq_top_of_infinite",
+   "module": "Mathlib.Data.ENat.Lattice",
+   "source_file": "Mathlib/Data/ENat/Lattice.lean"
+  },
+  {
+   "id": "f239",
+   "origin_name": "sub_iSup",
+   "module": "Mathlib.Data.ENat.Lattice",
+   "source_file": "Mathlib/Data/ENat/Lattice.lean"
+  },
+  {
+   "id": "f240",
+   "origin_name": "epow_add",
+   "module": "Mathlib.Data.ENat.Pow",
+   "source_file": "Mathlib/Data/ENat/Pow.lean"
+  },
+  {
+   "id": "f241",
+   "origin_name": "mul_epow",
+   "module": "Mathlib.Data.ENat.Pow",
+   "source_file": "Mathlib/Data/ENat/Pow.lean"
+  },
+  {
+   "id": "f242",
+   "origin_name": "epow_mul",
+   "module": "Mathlib.Data.ENat.Pow",
+   "source_file": "Mathlib/Data/ENat/Pow.lean"
+  },
+  {
+   "id": "f249",
+   "origin_name": "le_sub_iff_add_le",
+   "module": "Mathlib.Data.EReal.Operations",
+   "source_file": "Mathlib/Data/EReal/Operations.lean"
+  },
+  {
+   "id": "f250",
+   "origin_name": "mul_pos_iff",
+   "module": "Mathlib.Data.EReal.Operations",
+   "source_file": "Mathlib/Data/EReal/Operations.lean"
+  },
+  {
+   "id": "f251",
+   "origin_name": "neg_mul",
+   "module": "Mathlib.Data.EReal.Operations",
+   "source_file": "Mathlib/Data/EReal/Operations.lean"
+  },
+  {
+   "id": "f252",
+   "origin_name": "mul_eq_top",
+   "module": "Mathlib.Data.EReal.Operations",
+   "source_file": "Mathlib/Data/EReal/Operations.lean"
+  },
+  {
+   "id": "f253",
+   "origin_name": "toENNReal_mul",
+   "module": "Mathlib.Data.EReal.Operations",
+   "source_file": "Mathlib/Data/EReal/Operations.lean"
+  },
+  {
+   "id": "f254",
+   "origin_name": "exists_ne_and_ne_of_two_lt",
+   "module": "Mathlib.Data.Fin.Basic",
+   "source_file": "Mathlib/Data/Fin/Basic.lean"
+  },
+  {
+   "id": "f256",
+   "origin_name": "append_snoc",
+   "module": "Mathlib.Data.Fin.Tuple.Basic",
+   "source_file": "Mathlib/Data/Fin/Tuple/Basic.lean"
+  },
+  {
+   "id": "f258",
+   "origin_name": "vecAlt1_vecAppend",
+   "module": "Mathlib.Data.Fin.VecNotation",
+   "source_file": "Mathlib/Data/Fin/VecNotation.lean"
+  },
+  {
+   "id": "f259",
+   "origin_name": "cons_swap",
+   "module": "Mathlib.Data.Fin.VecNotation",
+   "source_file": "Mathlib/Data/Fin/VecNotation.lean"
+  },
+  {
+   "id": "f265",
+   "origin_name": "lt_zpow_succ_log_self",
+   "module": "Mathlib.Data.Int.Log",
+   "source_file": "Mathlib/Data/Int/Log.lean"
+  },
+  {
+   "id": "f266",
+   "origin_name": "log_mono_right",
+   "module": "Mathlib.Data.Int.Log",
+   "source_file": "Mathlib/Data/Int/Log.lean"
+  },
+  {
+   "id": "f272",
+   "origin_name": "length_digits",
+   "module": "Mathlib.Data.Nat.Digits.Lemmas",
+   "source_file": "Mathlib/Data/Nat/Digits/Lemmas.lean"
+  },
+  {
+   "id": "f273",
+   "origin_name": "getLast_digit_ne_zero",
+   "module": "Mathlib.Data.Nat.Digits.Lemmas",
+   "source_file": "Mathlib/Data/Nat/Digits/Lemmas.lean"
+  },
+  {
+   "id": "f274",
+   "origin_name": "digits_append_digits",
+   "module": "Mathlib.Data.Nat.Digits.Lemmas",
+   "source_file": "Mathlib/Data/Nat/Digits/Lemmas.lean"
+  },
+  {
+   "id": "f275",
+   "origin_name": "sub_one_mul_sum_log_div_pow_eq_sub_sum_digits",
+   "module": "Mathlib.Data.Nat.Digits.Lemmas",
+   "source_file": "Mathlib/Data/Nat/Digits/Lemmas.lean"
+  },
+  {
+   "id": "f276",
+   "origin_name": "digits_two_eq_bits",
+   "module": "Mathlib.Data.Nat.Digits.Lemmas",
+   "source_file": "Mathlib/Data/Nat/Digits/Lemmas.lean"
+  },
+  {
+   "id": "f277",
+   "origin_name": "getD_digits",
+   "module": "Mathlib.Data.Nat.Digits.Lemmas",
+   "source_file": "Mathlib/Data/Nat/Digits/Lemmas.lean"
+  },
+  {
+   "id": "f278",
+   "origin_name": "sum_fixedLengthDigits_sum",
+   "module": "Mathlib.Data.Nat.Digits.Lemmas",
+   "source_file": "Mathlib/Data/Nat/Digits/Lemmas.lean"
+  },
+  {
+   "id": "f279",
+   "origin_name": "ordCompl_eq_self_iff_zero_or_not_dvd",
+   "module": "Mathlib.Data.Nat.Factorization.Basic",
+   "source_file": "Mathlib/Data/Nat/Factorization/Basic.lean"
+  },
+  {
+   "id": "f281",
+   "origin_name": "ordCompl_dvd_ordCompl_iff_dvd",
+   "module": "Mathlib.Data.Nat.Factorization.Basic",
+   "source_file": "Mathlib/Data/Nat/Factorization/Basic.lean"
+  },
+  {
+   "id": "f282",
+   "origin_name": "dvd_iff_prime_pow_dvd_dvd",
+   "module": "Mathlib.Data.Nat.Factorization.Basic",
+   "source_file": "Mathlib/Data/Nat/Factorization/Basic.lean"
+  },
+  {
+   "id": "f283",
+   "origin_name": "factorization_gcd",
+   "module": "Mathlib.Data.Nat.Factorization.Basic",
+   "source_file": "Mathlib/Data/Nat/Factorization/Basic.lean"
+  },
+  {
+   "id": "f284",
+   "origin_name": "prod_pow_prime_padicValNat",
+   "module": "Mathlib.Data.Nat.Factorization.Basic",
+   "source_file": "Mathlib/Data/Nat/Factorization/Basic.lean"
+  },
+  {
+   "id": "f303",
+   "origin_name": "gcd_eq",
+   "module": "Mathlib.Data.PNat.Xgcd",
+   "source_file": "Mathlib/Data/PNat/Xgcd.lean"
+  },
+  {
+   "id": "f304",
+   "origin_name": "liftP_iff",
+   "module": "Mathlib.Data.QPF.Multivariate.Basic",
+   "source_file": "Mathlib/Data/QPF/Multivariate/Basic.lean"
+  },
+  {
+   "id": "f305",
+   "origin_name": "liftP_iff_of_isUniform",
+   "module": "Mathlib.Data.QPF.Multivariate.Basic",
+   "source_file": "Mathlib/Data/QPF/Multivariate/Basic.lean"
+  },
+  {
+   "id": "f306",
+   "origin_name": "suppPreservation_iff_liftpPreservation",
+   "module": "Mathlib.Data.QPF.Multivariate.Basic",
+   "source_file": "Mathlib/Data/QPF/Multivariate/Basic.lean"
+  },
+  {
+   "id": "f307",
+   "origin_name": "recF_eq_of_wEquiv",
+   "module": "Mathlib.Data.QPF.Multivariate.Constructions.Fix",
+   "source_file": "Mathlib/Data/QPF/Multivariate/Constructions/Fix.lean"
+  },
+  {
+   "id": "f308",
+   "origin_name": "wEquiv_map",
+   "module": "Mathlib.Data.QPF.Multivariate.Constructions.Fix",
+   "source_file": "Mathlib/Data/QPF/Multivariate/Constructions/Fix.lean"
+  },
+  {
+   "id": "f309",
+   "origin_name": "Fix.rec_eq",
+   "module": "Mathlib.Data.QPF.Multivariate.Constructions.Fix",
+   "source_file": "Mathlib/Data/QPF/Multivariate/Constructions/Fix.lean"
+  },
+  {
+   "id": "f310",
+   "origin_name": "Fix.dest_mk",
+   "module": "Mathlib.Data.QPF.Multivariate.Constructions.Fix",
+   "source_file": "Mathlib/Data/QPF/Multivariate/Constructions/Fix.lean"
+  },
+  {
+   "id": "f311",
+   "origin_name": "Fix.ind",
+   "module": "Mathlib.Data.QPF.Multivariate.Constructions.Fix",
+   "source_file": "Mathlib/Data/QPF/Multivariate/Constructions/Fix.lean"
+  },
+  {
+   "id": "f312",
+   "origin_name": "liftp_iff",
+   "module": "Mathlib.Data.QPF.Univariate.Basic",
+   "source_file": "Mathlib/Data/QPF/Univariate/Basic.lean"
+  },
+  {
+   "id": "f313",
+   "origin_name": "liftp_iff'",
+   "module": "Mathlib.Data.QPF.Univariate.Basic",
+   "source_file": "Mathlib/Data/QPF/Univariate/Basic.lean"
+  },
+  {
+   "id": "f315",
+   "origin_name": "mem_supp",
+   "module": "Mathlib.Data.QPF.Univariate.Basic",
+   "source_file": "Mathlib/Data/QPF/Univariate/Basic.lean"
+  },
+  {
+   "id": "f316",
+   "origin_name": "liftp_iff_of_isUniform",
+   "module": "Mathlib.Data.QPF.Univariate.Basic",
+   "source_file": "Mathlib/Data/QPF/Univariate/Basic.lean"
+  },
+  {
+   "id": "f317",
+   "origin_name": "suppPreservation_iff_liftpPreservation",
+   "module": "Mathlib.Data.QPF.Univariate.Basic",
+   "source_file": "Mathlib/Data/QPF/Univariate/Basic.lean"
+  },
+  {
+   "id": "f318",
+   "origin_name": "num_den_mk",
+   "module": "Mathlib.Data.Rat.Lemmas",
+   "source_file": "Mathlib/Data/Rat/Lemmas.lean"
+  },
+  {
+   "id": "f319",
+   "origin_name": "mul_num_den'",
+   "module": "Mathlib.Data.Rat.Lemmas",
+   "source_file": "Mathlib/Data/Rat/Lemmas.lean"
+  },
+  {
+   "id": "f320",
+   "origin_name": "le_mk_of_forall_le",
+   "module": "Mathlib.Data.Real.Basic",
+   "source_file": "Mathlib/Data/Real/Basic.lean"
+  },
+  {
+   "id": "f321",
+   "origin_name": "mul_add_one_le_add_one_pow",
+   "module": "Mathlib.Data.Real.Basic",
+   "source_file": "Mathlib/Data/Real/Basic.lean"
+  },
+  {
+   "id": "f322",
+   "origin_name": "holderTriple_coe_iff",
+   "module": "Mathlib.Data.Real.ConjExponents",
+   "source_file": "Mathlib/Data/Real/ConjExponents.lean"
+  },
+  {
+   "id": "f323",
+   "origin_name": "conjExponent",
+   "module": "Mathlib.Data.Real.ConjExponents",
+   "source_file": "Mathlib/Data/Real/ConjExponents.lean"
+  },
+  {
+   "id": "f324",
+   "origin_name": "length_take_of_le_length",
+   "module": "Mathlib.Data.Seq.Basic",
+   "source_file": "Mathlib/Data/Seq/Basic.lean"
+  },
+  {
+   "id": "f325",
+   "origin_name": "append_assoc",
+   "module": "Mathlib.Data.Seq.Basic",
+   "source_file": "Mathlib/Data/Seq/Basic.lean"
+  },
+  {
+   "id": "f326",
+   "origin_name": "map_append",
+   "module": "Mathlib.Data.Seq.Basic",
+   "source_file": "Mathlib/Data/Seq/Basic.lean"
+  },
+  {
+   "id": "f327",
+   "origin_name": "drop_length'",
+   "module": "Mathlib.Data.Seq.Basic",
+   "source_file": "Mathlib/Data/Seq/Basic.lean"
+  },
+  {
+   "id": "f328",
+   "origin_name": "Pairwise.cons",
+   "module": "Mathlib.Data.Seq.Basic",
+   "source_file": "Mathlib/Data/Seq/Basic.lean"
+  },
+  {
+   "id": "f329",
+   "origin_name": "bind_assoc",
+   "module": "Mathlib.Data.Seq.Basic",
+   "source_file": "Mathlib/Data/Seq/Basic.lean"
+  },
+  {
+   "id": "f330",
+   "origin_name": "destruct_eq_think",
+   "module": "Mathlib.Data.Seq.Computation",
+   "source_file": "Mathlib/Data/Seq/Computation.lean"
+  },
+  {
+   "id": "f331",
+   "origin_name": "corec_eq",
+   "module": "Mathlib.Data.Seq.Computation",
+   "source_file": "Mathlib/Data/Seq/Computation.lean"
+  },
+  {
+   "id": "f332",
+   "origin_name": "eq_thinkN",
+   "module": "Mathlib.Data.Seq.Computation",
+   "source_file": "Mathlib/Data/Seq/Computation.lean"
+  },
+  {
+   "id": "f333",
+   "origin_name": "ret_bind",
+   "module": "Mathlib.Data.Seq.Computation",
+   "source_file": "Mathlib/Data/Seq/Computation.lean"
+  },
+  {
+   "id": "f334",
+   "origin_name": "destruct_eq_cons",
+   "module": "Mathlib.Data.Seq.Defs",
+   "source_file": "Mathlib/Data/Seq/Defs.lean"
+  },
+  {
+   "id": "f335",
+   "origin_name": "corec_eq",
+   "module": "Mathlib.Data.Seq.Defs",
+   "source_file": "Mathlib/Data/Seq/Defs.lean"
+  },
+  {
+   "id": "f342",
+   "origin_name": "finite_memPartition",
+   "module": "Mathlib.Data.Set.MemPartition",
+   "source_file": "Mathlib/Data/Set/MemPartition.lean"
+  },
+  {
+   "id": "f344",
+   "origin_name": "destruct_flatten",
+   "module": "Mathlib.Data.WSeq.Basic",
+   "source_file": "Mathlib/Data/WSeq/Basic.lean"
+  },
+  {
+   "id": "f345",
+   "origin_name": "mem_rec_on",
+   "module": "Mathlib.Data.WSeq.Basic",
+   "source_file": "Mathlib/Data/WSeq/Basic.lean"
+  },
+  {
+   "id": "f346",
+   "origin_name": "mem_of_mem_tail",
+   "module": "Mathlib.Data.WSeq.Basic",
+   "source_file": "Mathlib/Data/WSeq/Basic.lean"
+  },
+  {
+   "id": "f347",
+   "origin_name": "get?_mem",
+   "module": "Mathlib.Data.WSeq.Basic",
+   "source_file": "Mathlib/Data/WSeq/Basic.lean"
+  },
+  {
+   "id": "f348",
+   "origin_name": "destruct_map",
+   "module": "Mathlib.Data.WSeq.Basic",
+   "source_file": "Mathlib/Data/WSeq/Basic.lean"
+  },
+  {
+   "id": "f349",
+   "origin_name": "destruct_append",
+   "module": "Mathlib.Data.WSeq.Basic",
+   "source_file": "Mathlib/Data/WSeq/Basic.lean"
+  },
+  {
+   "id": "f350",
+   "origin_name": "destruct_join",
+   "module": "Mathlib.Data.WSeq.Basic",
+   "source_file": "Mathlib/Data/WSeq/Basic.lean"
+  },
+  {
+   "id": "f351",
+   "origin_name": "map_join",
+   "module": "Mathlib.Data.WSeq.Basic",
+   "source_file": "Mathlib/Data/WSeq/Basic.lean"
+  },
+  {
+   "id": "f352",
+   "origin_name": "tail_congr",
+   "module": "Mathlib.Data.WSeq.Relation",
+   "source_file": "Mathlib/Data/WSeq/Relation.lean"
+  },
+  {
+   "id": "f353",
+   "origin_name": "join_map_ret",
+   "module": "Mathlib.Data.WSeq.Relation",
+   "source_file": "Mathlib/Data/WSeq/Relation.lean"
+  },
+  {
+   "id": "f354",
+   "origin_name": "cast_add_eq_ite",
+   "module": "Mathlib.Data.ZMod.Basic",
+   "source_file": "Mathlib/Data/ZMod/Basic.lean"
+  },
+  {
+   "id": "f355",
+   "origin_name": "cast_one",
+   "module": "Mathlib.Data.ZMod.Basic",
+   "source_file": "Mathlib/Data/ZMod/Basic.lean"
+  },
+  {
+   "id": "f356",
+   "origin_name": "cast_sub_one",
+   "module": "Mathlib.Data.ZMod.Basic",
+   "source_file": "Mathlib/Data/ZMod/Basic.lean"
+  },
+  {
+   "id": "f357",
+   "origin_name": "mul_inv_eq_gcd",
+   "module": "Mathlib.Data.ZMod.Basic",
+   "source_file": "Mathlib/Data/ZMod/Basic.lean"
+  },
+  {
+   "id": "f358",
+   "origin_name": "val_pow",
+   "module": "Mathlib.Data.ZMod.Basic",
+   "source_file": "Mathlib/Data/ZMod/Basic.lean"
+  },
+  {
+   "id": "f359",
+   "origin_name": "natAbs_min_of_le_div_two",
+   "module": "Mathlib.Data.ZMod.Basic",
+   "source_file": "Mathlib/Data/ZMod/Basic.lean"
+  },
+  {
+   "id": "f362",
+   "origin_name": "exists_left_transversal_of_le",
+   "module": "Mathlib.GroupTheory.Complement",
+   "source_file": "Mathlib/GroupTheory/Complement.lean"
+  },
+  {
+   "id": "f363",
+   "origin_name": "exists_right_transversal_of_le",
+   "module": "Mathlib.GroupTheory.Complement",
+   "source_file": "Mathlib/GroupTheory/Complement.lean"
+  },
+  {
+   "id": "f364",
+   "origin_name": "equiv_fst_eq_iff_leftCosetEquivalence",
+   "module": "Mathlib.GroupTheory.Complement",
+   "source_file": "Mathlib/GroupTheory/Complement.lean"
+  },
+  {
+   "id": "f365",
+   "origin_name": "equiv_snd_eq_iff_rightCosetEquivalence",
+   "module": "Mathlib.GroupTheory.Complement",
+   "source_file": "Mathlib/GroupTheory/Complement.lean"
+  },
+  {
+   "id": "f366",
+   "origin_name": "prod_smul",
+   "module": "Mathlib.GroupTheory.CoprodI",
+   "source_file": "Mathlib/GroupTheory/CoprodI.lean"
+  },
+  {
+   "id": "f367",
+   "origin_name": "lift_word_prod_nontrivial_of_head_card",
+   "module": "Mathlib.GroupTheory.CoprodI",
+   "source_file": "Mathlib/GroupTheory/CoprodI.lean"
+  },
+  {
+   "id": "f368",
+   "origin_name": "leftCoset_eq_iff",
+   "module": "Mathlib.GroupTheory.Coset.Basic",
+   "source_file": "Mathlib/GroupTheory/Coset/Basic.lean"
+  },
+  {
+   "id": "f369",
+   "origin_name": "rightCoset_eq_iff",
+   "module": "Mathlib.GroupTheory.Coset.Basic",
+   "source_file": "Mathlib/GroupTheory/Coset/Basic.lean"
+  },
+  {
+   "id": "f370",
+   "origin_name": "exists_finiteIndex_of_leftCoset_cover",
+   "module": "Mathlib.GroupTheory.CosetCover",
+   "source_file": "Mathlib/GroupTheory/CosetCover.lean"
+  },
+  {
+   "id": "f371",
+   "origin_name": "exists_index_le_card_of_leftCoset_cover",
+   "module": "Mathlib.GroupTheory.CosetCover",
+   "source_file": "Mathlib/GroupTheory/CosetCover.lean"
+  },
+  {
+   "id": "f376",
+   "origin_name": "exponent_eq_prime_iff",
+   "module": "Mathlib.GroupTheory.Exponent",
+   "source_file": "Mathlib/GroupTheory/Exponent.lean"
+  },
+  {
+   "id": "f377",
+   "origin_name": "exponent_eq_iSup_orderOf",
+   "module": "Mathlib.GroupTheory.Exponent",
+   "source_file": "Mathlib/GroupTheory/Exponent.lean"
+  },
+  {
+   "id": "f378",
+   "origin_name": "monoidHom_mulEquiv_of_hasEnoughRootsOfUnity",
+   "module": "Mathlib.GroupTheory.FiniteAbelian.Duality",
+   "source_file": "Mathlib/GroupTheory/FiniteAbelian/Duality.lean"
+  },
+  {
+   "id": "f379",
+   "origin_name": "_root_.MonoidHom.restrict_surjective",
+   "module": "Mathlib.GroupTheory.FiniteAbelian.Duality",
+   "source_file": "Mathlib/GroupTheory/FiniteAbelian/Duality.lean"
+  },
+  {
+   "id": "f381",
+   "origin_name": "isCyclicallyReduced",
+   "module": "Mathlib.GroupTheory.FreeGroup.CyclicallyReduced",
+   "source_file": "Mathlib/GroupTheory/FreeGroup/CyclicallyReduced.lean"
+  },
+  {
+   "id": "f382",
+   "origin_name": "conj_conjugator_reduceCyclically",
+   "module": "Mathlib.GroupTheory.FreeGroup.CyclicallyReduced",
+   "source_file": "Mathlib/GroupTheory/FreeGroup/CyclicallyReduced.lean"
+  },
+  {
+   "id": "f383",
+   "origin_name": "IsBlock.of_subgroup_of_conjugate",
+   "module": "Mathlib.GroupTheory.GroupAction.Blocks",
+   "source_file": "Mathlib/GroupTheory/GroupAction/Blocks.lean"
+  },
+  {
+   "id": "f384",
+   "origin_name": "smul_orbit_eq_orbit_smul",
+   "module": "Mathlib.GroupTheory.GroupAction.Blocks",
+   "source_file": "Mathlib/GroupTheory/GroupAction/Blocks.lean"
+  },
+  {
+   "id": "f387",
+   "origin_name": "fixingSubgroup_map_conj_eq",
+   "module": "Mathlib.GroupTheory.GroupAction.SubMulAction.OfFixingSubgroup",
+   "source_file": "Mathlib/GroupTheory/GroupAction/SubMulAction/OfFixingSubgroup.lean"
+  },
+  {
+   "id": "f388",
+   "origin_name": "map_ofFixingSubgroupUnion_bijective",
+   "module": "Mathlib.GroupTheory.GroupAction.SubMulAction.OfFixingSubgroup",
+   "source_file": "Mathlib/GroupTheory/GroupAction/SubMulAction/OfFixingSubgroup.lean"
+  },
+  {
+   "id": "f394",
+   "origin_name": "nilpotent_iff_finite_descending_central_series",
+   "module": "Mathlib.GroupTheory.Nilpotent",
+   "source_file": "Mathlib/GroupTheory/Nilpotent.lean"
+  },
+  {
+   "id": "f395",
+   "origin_name": "isNilpotent_iff_lowerCentralSeries",
+   "module": "Mathlib.GroupTheory.Nilpotent",
+   "source_file": "Mathlib/GroupTheory/Nilpotent.lean"
+  },
+  {
+   "id": "f396",
+   "origin_name": "noncommPiCoprod_mulSingle",
+   "module": "Mathlib.GroupTheory.NoncommPiCoprod",
+   "source_file": "Mathlib/GroupTheory/NoncommPiCoprod.lean"
+  },
+  {
+   "id": "f397",
+   "origin_name": "noncommPiCoprod_mrange",
+   "module": "Mathlib.GroupTheory.NoncommPiCoprod",
+   "source_file": "Mathlib/GroupTheory/NoncommPiCoprod.lean"
+  },
+  {
+   "id": "f398",
+   "origin_name": "orderOf_eq_of_pow_and_pow_div_prime",
+   "module": "Mathlib.GroupTheory.OrderOfElement",
+   "source_file": "Mathlib/GroupTheory/OrderOfElement.lean"
+  },
+  {
+   "id": "f399",
+   "origin_name": "infinite_not_isOfFinOrder",
+   "module": "Mathlib.GroupTheory.OrderOfElement",
+   "source_file": "Mathlib/GroupTheory/OrderOfElement.lean"
+  },
+  {
+   "id": "f400",
+   "origin_name": "infinite_not_isOfFinOrder",
+   "module": "Mathlib.GroupTheory.OrderOfElement",
+   "source_file": "Mathlib/GroupTheory/OrderOfElement.lean"
+  },
+  {
+   "id": "f401",
+   "origin_name": "finite_powers",
+   "module": "Mathlib.GroupTheory.OrderOfElement",
+   "source_file": "Mathlib/GroupTheory/OrderOfElement.lean"
+  },
+  {
+   "id": "f402",
+   "origin_name": "eq_of_num_factor_eq",
+   "module": "Mathlib.GroupTheory.OreLocalization.Basic",
+   "source_file": "Mathlib/GroupTheory/OreLocalization/Basic.lean"
+  },
+  {
+   "id": "f403",
+   "origin_name": "mul_smul",
+   "module": "Mathlib.GroupTheory.OreLocalization.Basic",
+   "source_file": "Mathlib/GroupTheory/OreLocalization/Basic.lean"
+  },
+  {
+   "id": "f407",
+   "origin_name": "ofPermHomFun_commute_zpow_apply",
+   "module": "Mathlib.GroupTheory.Perm.Centralizer",
+   "source_file": "Mathlib/GroupTheory/Perm/Centralizer.lean"
+  },
+  {
+   "id": "f408",
+   "origin_name": "toCentralizer_equivariant",
+   "module": "Mathlib.GroupTheory.Perm.Centralizer",
+   "source_file": "Mathlib/GroupTheory/Perm/Centralizer.lean"
+  },
+  {
+   "id": "f409",
+   "origin_name": "cycleType_kerParam_apply_apply",
+   "module": "Mathlib.GroupTheory.Perm.Centralizer",
+   "source_file": "Mathlib/GroupTheory/Perm/Centralizer.lean"
+  },
+  {
+   "id": "f412",
+   "origin_name": "isCycle_formPerm",
+   "module": "Mathlib.GroupTheory.Perm.Cycle.Concrete",
+   "source_file": "Mathlib/GroupTheory/Perm/Cycle/Concrete.lean"
+  },
+  {
+   "id": "f413",
+   "origin_name": "cycleType_formPerm",
+   "module": "Mathlib.GroupTheory.Perm.Cycle.Concrete",
+   "source_file": "Mathlib/GroupTheory/Perm/Cycle/Concrete.lean"
+  },
+  {
+   "id": "f414",
+   "origin_name": "toList_formPerm_nontrivial",
+   "module": "Mathlib.GroupTheory.Perm.Cycle.Concrete",
+   "source_file": "Mathlib/GroupTheory/Perm/Cycle/Concrete.lean"
+  },
+  {
+   "id": "f415",
+   "origin_name": "formPerm_toList",
+   "module": "Mathlib.GroupTheory.Perm.Cycle.Concrete",
+   "source_file": "Mathlib/GroupTheory/Perm/Cycle/Concrete.lean"
+  },
+  {
+   "id": "f416",
+   "origin_name": "mem_toCycle_iff_support",
+   "module": "Mathlib.GroupTheory.Perm.Cycle.Concrete",
+   "source_file": "Mathlib/GroupTheory/Perm/Cycle/Concrete.lean"
+  },
+  {
+   "id": "f417",
+   "origin_name": "IsCycle.existsUnique_cycle",
+   "module": "Mathlib.GroupTheory.Perm.Cycle.Concrete",
+   "source_file": "Mathlib/GroupTheory/Perm/Cycle/Concrete.lean"
+  },
+  {
+   "id": "f418",
+   "origin_name": "cycle_is_cycleOf",
+   "module": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+   "source_file": "Mathlib/GroupTheory/Perm/Cycle/Factors.lean"
+  },
+  {
+   "id": "f419",
+   "origin_name": "mem_cycleFactorsFinset_conj",
+   "module": "Mathlib.GroupTheory.Perm.Cycle.Factors",
+   "source_file": "Mathlib/GroupTheory/Perm/Cycle/Factors.lean"
+  },
+  {
+   "id": "f423",
+   "origin_name": "finRotate_succ_eq_decomposeFin",
+   "module": "Mathlib.GroupTheory.Perm.Fin",
+   "source_file": "Mathlib/GroupTheory/Perm/Fin.lean"
+  },
+  {
+   "id": "f424",
+   "origin_name": "isCycle_finRotate",
+   "module": "Mathlib.GroupTheory.Perm.Fin",
+   "source_file": "Mathlib/GroupTheory/Perm/Fin.lean"
+  },
+  {
+   "id": "f425",
+   "origin_name": "coe_cycleRange_of_le",
+   "module": "Mathlib.GroupTheory.Perm.Fin",
+   "source_file": "Mathlib/GroupTheory/Perm/Fin.lean"
+  },
+  {
+   "id": "f426",
+   "origin_name": "cycleIcc_of_gt",
+   "module": "Mathlib.GroupTheory.Perm.Fin",
+   "source_file": "Mathlib/GroupTheory/Perm/Fin.lean"
+  },
+  {
+   "id": "f427",
+   "origin_name": "cycleIcc.trans",
+   "module": "Mathlib.GroupTheory.Perm.Fin",
+   "source_file": "Mathlib/GroupTheory/Perm/Fin.lean"
+  },
+  {
+   "id": "f428",
+   "origin_name": "formPerm_apply_mem_of_mem",
+   "module": "Mathlib.GroupTheory.Perm.List",
+   "source_file": "Mathlib/GroupTheory/Perm/List.lean"
+  },
+  {
+   "id": "f429",
+   "origin_name": "formPerm_apply_lt_getElem",
+   "module": "Mathlib.GroupTheory.Perm.List",
+   "source_file": "Mathlib/GroupTheory/Perm/List.lean"
+  },
+  {
+   "id": "f430",
+   "origin_name": "support_formPerm_of_nodup'",
+   "module": "Mathlib.GroupTheory.Perm.List",
+   "source_file": "Mathlib/GroupTheory/Perm/List.lean"
+  },
+  {
+   "id": "f431",
+   "origin_name": "formPerm_pow_length_eq_one_of_nodup",
+   "module": "Mathlib.GroupTheory.Perm.List",
+   "source_file": "Mathlib/GroupTheory/Perm/List.lean"
+  },
+  {
+   "id": "f432",
+   "origin_name": "mclosure_swap_castSucc_succ",
+   "module": "Mathlib.GroupTheory.Perm.Sign",
+   "source_file": "Mathlib/GroupTheory/Perm/Sign.lean"
+  },
+  {
+   "id": "f433",
+   "origin_name": "signAux_mul",
+   "module": "Mathlib.GroupTheory.Perm.Sign",
+   "source_file": "Mathlib/GroupTheory/Perm/Sign.lean"
+  },
+  {
+   "id": "f434",
+   "origin_name": "sign_sumCongr",
+   "module": "Mathlib.GroupTheory.Perm.Sign",
+   "source_file": "Mathlib/GroupTheory/Perm/Sign.lean"
+  },
+  {
+   "id": "f435",
+   "origin_name": "support_swap_mul_swap",
+   "module": "Mathlib.GroupTheory.Perm.Support",
+   "source_file": "Mathlib/GroupTheory/Perm/Support.lean"
+  },
+  {
+   "id": "f436",
+   "origin_name": "eq_on_support_mem_disjoint",
+   "module": "Mathlib.GroupTheory.Perm.Support",
+   "source_file": "Mathlib/GroupTheory/Perm/Support.lean"
+  },
+  {
+   "id": "f437",
+   "origin_name": "support_extend_domain",
+   "module": "Mathlib.GroupTheory.Perm.Support",
+   "source_file": "Mathlib/GroupTheory/Perm/Support.lean"
+  },
+  {
+   "id": "f438",
+   "origin_name": "Equiv.Perm.fin_5_not_solvable",
+   "module": "Mathlib.GroupTheory.Solvable",
+   "source_file": "Mathlib/GroupTheory/Solvable.lean"
+  },
+  {
+   "id": "f439",
+   "origin_name": "isThreeCycle_sq_of_three_mem_cycleType_five",
+   "module": "Mathlib.GroupTheory.SpecificGroups.Alternating",
+   "source_file": "Mathlib/GroupTheory/SpecificGroups/Alternating.lean"
+  },
+  {
+   "id": "f440",
+   "origin_name": "eq_alternatingGroup_of_index_eq_two",
+   "module": "Mathlib.GroupTheory.SpecificGroups.Alternating",
+   "source_file": "Mathlib/GroupTheory/SpecificGroups/Alternating.lean"
+  },
+  {
+   "id": "f441",
+   "origin_name": "odd_of_centralizer_le_alternatingGroup",
+   "module": "Mathlib.GroupTheory.SpecificGroups.Alternating.Centralizer",
+   "source_file": "Mathlib/GroupTheory/SpecificGroups/Alternating/Centralizer.lean"
+  },
+  {
+   "id": "f442",
+   "origin_name": "card_le_of_centralizer_le_alternating",
+   "module": "Mathlib.GroupTheory.SpecificGroups.Alternating.Centralizer",
+   "source_file": "Mathlib/GroupTheory/SpecificGroups/Alternating/Centralizer.lean"
+  },
+  {
+   "id": "f445",
+   "origin_name": "not_dvd_index_aux",
+   "module": "Mathlib.GroupTheory.Sylow",
+   "source_file": "Mathlib/GroupTheory/Sylow.lean"
+  },
+  {
+   "id": "f446",
+   "origin_name": "mapSurjective_surjective",
+   "module": "Mathlib.GroupTheory.Sylow",
+   "source_file": "Mathlib/GroupTheory/Sylow.lean"
+  },
+  {
+   "id": "f447",
+   "origin_name": "_root_.Group.card_dvd_prod_orderOf",
+   "module": "Mathlib.GroupTheory.Sylow",
+   "source_file": "Mathlib/GroupTheory/Sylow.lean"
+  },
+  {
+   "id": "f448",
+   "origin_name": "cutExpand_le_invImage_lex",
+   "module": "Mathlib.Logic.Hydra",
+   "source_file": "Mathlib/Logic/Hydra.lean"
+  },
+  {
+   "id": "f449",
+   "origin_name": "cutExpand_fibration",
+   "module": "Mathlib.Logic.Hydra",
+   "source_file": "Mathlib/Logic/Hydra.lean"
+  },
+  {
+   "id": "f450",
+   "origin_name": "IsAtom.le_iSup",
+   "module": "Mathlib.Order.Atoms",
+   "source_file": "Mathlib/Order/Atoms.lean"
+  },
+  {
+   "id": "f451",
+   "origin_name": "Tendsto.const_mul_atTop'",
+   "module": "Mathlib.Order.Filter.AtTopBot.Archimedean",
+   "source_file": "Mathlib/Order/Filter/AtTopBot/Archimedean.lean"
+  },
+  {
+   "id": "f452",
+   "origin_name": "Tendsto.atTop_mul_const'",
+   "module": "Mathlib.Order.Filter.AtTopBot.Archimedean",
+   "source_file": "Mathlib/Order/Filter/AtTopBot/Archimedean.lean"
+  },
+  {
+   "id": "f453",
+   "origin_name": "map_isLUB",
+   "module": "Mathlib.Order.IsNormal",
+   "source_file": "Mathlib/Order/IsNormal.lean"
+  },
+  {
+   "id": "f454",
+   "origin_name": "of_succ_lt",
+   "module": "Mathlib.Order.IsNormal",
+   "source_file": "Mathlib/Order/IsNormal.lean"
+  },
+  {
+   "id": "f455",
+   "origin_name": "ext_iff",
+   "module": "Mathlib.Order.IsNormal",
+   "source_file": "Mathlib/Order/IsNormal.lean"
+  },
+  {
+   "id": "f456",
+   "origin_name": "dirSupClosed_range",
+   "module": "Mathlib.Order.IsNormal",
+   "source_file": "Mathlib/Order/IsNormal.lean"
+  },
+  {
+   "id": "f457",
+   "origin_name": "sInf_upward_closed_eq_succ_iff",
+   "module": "Mathlib.Order.Lattice.Nat",
+   "source_file": "Mathlib/Order/Lattice/Nat.lean"
+  },
+  {
+   "id": "f458",
+   "origin_name": "sInf_add",
+   "module": "Mathlib.Order.Lattice.Nat",
+   "source_file": "Mathlib/Order/Lattice/Nat.lean"
+  },
+  {
+   "id": "f459",
+   "origin_name": "sInf_add'",
+   "module": "Mathlib.Order.Lattice.Nat",
+   "source_file": "Mathlib/Order/Lattice/Nat.lean"
+  },
+  {
+   "id": "f462",
+   "origin_name": "le_total_of_codirected",
+   "module": "Mathlib.Order.SuccPred.Archimedean",
+   "source_file": "Mathlib/Order/SuccPred/Archimedean.lean"
+  },
+  {
+   "id": "f463",
+   "origin_name": "monotoneOn_of_le_succ",
+   "module": "Mathlib.Order.SuccPred.Archimedean",
+   "source_file": "Mathlib/Order/SuccPred/Archimedean.lean"
+  },
+  {
+   "id": "f464",
+   "origin_name": "strictMonoOn_of_lt_succ",
+   "module": "Mathlib.Order.SuccPred.Archimedean",
+   "source_file": "Mathlib/Order/SuccPred/Archimedean.lean"
+  },
+  {
+   "id": "f465",
+   "origin_name": "monotoneOn_of_pred_le",
+   "module": "Mathlib.Order.SuccPred.Archimedean",
+   "source_file": "Mathlib/Order/SuccPred/Archimedean.lean"
+  },
+  {
+   "id": "f466",
+   "origin_name": "strictMonoOn_of_pred_lt",
+   "module": "Mathlib.Order.SuccPred.Archimedean",
+   "source_file": "Mathlib/Order/SuccPred/Archimedean.lean"
+  },
+  {
+   "id": "f467",
+   "origin_name": "wellFoundedOn_iff",
+   "module": "Mathlib.Order.WellFoundedSet",
+   "source_file": "Mathlib/Order/WellFoundedSet.lean"
+  },
+  {
+   "id": "f468",
+   "origin_name": "wellFoundedOn_iff_no_descending_seq",
+   "module": "Mathlib.Order.WellFoundedSet",
+   "source_file": "Mathlib/Order/WellFoundedSet.lean"
+  },
+  {
+   "id": "f469",
+   "origin_name": "fiberProdLex",
+   "module": "Mathlib.Order.WellFoundedSet",
+   "source_file": "Mathlib/Order/WellFoundedSet.lean"
+  }
+ ],
+ "kept_original_ids": {
+  "m04": "f097",
+  "m01": "f014",
+  "m02": "f080",
+  "m03": "f086",
+  "m05": "f110",
+  "m06": "f112",
+  "m07": "f119",
+  "m08": "f151",
+  "m09": "f155",
+  "m10": "f177",
+  "m11": "f180",
+  "m12": "f212",
+  "m13": "f235",
+  "m14": "f255",
+  "m15": "f257",
+  "m16": "f280",
+  "m17": "f302",
+  "m18": "f314",
+  "m19": "f341",
+  "m20": "f380"
+ },
+ "screening_total": 492,
+ "screening_successes": [
+  "c48",
+  "f097"
+ ]
+}

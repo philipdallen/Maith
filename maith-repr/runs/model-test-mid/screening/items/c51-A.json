@@ -1,0 +1,203 @@
+{
+  "lemma": "c51",
+  "group": "Lattice",
+  "file": "MaithRepr/MidBench/AlgebraGroupSubgroupLattice.lean",
+  "statement": "theorem c51_plain {ι} [hι : Nonempty ι] {K : ι → Subgroup G} (hK : Directed (· ≤ ·) K)\n    {x : G} : x ∈ (iSup K : Subgroup G) ↔ ∃ i, x ∈ K i := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Algebra/Group/Subgroup/Lattice.lean\nnamespace Subgroup\nopen Function\nopen scoped Int\nopen Set\nvariable {G : Type*} [Group G]\nvariable (H K : Subgroup G)\nvariable {k : Set G}\n```\n\nTheorem statement:\n```lean\ntheorem c51_plain {ι} [hι : Nonempty ι] {K : ι → Subgroup G} (hK : Directed (· ≤ ·) K)\n    {x : G} : x ∈ (iSup K : Subgroup G) ↔ ∃ i, x ∈ K i := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "0e164a33f397b20c795d43badf04d16f36293b0e9c7e71d1a365389ac4fe1c00",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "constructor\n· intro hx\n  rw [Subgroup.mem_iSup] at hx\n  exact hx\n· rintro ⟨i, hi⟩\n  exact Subgroup.mem_iSup_of_mem i hi",
+  "final_proof_chars": 113,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 44,
+      "reply": "```lean\n  rw [Subgroup.mem_iSup_of_directed hK]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [Subgroup.mem_iSup_of_directed hK]",
+      "proof_info": {
+        "chars": 37,
+        "lines": 1,
+        "names": 1,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [601/601] Building MaithRepr.ModelTestCheck (1.2s)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nwarning: MaithRepr/ModelTestCheck.lean:12:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:26:8: declaration uses `sorry`\nerror: MaithRepr/ModelTestCheck.lean:44:6: Unknown constant `Subgroup.mem_iSup_of_directed`\nerror: MaithRepr/ModelTestCheck.lean:43:58: unsolved goals\nG : Type u_1\ninst✝ : Group G\nι : Sort u_2\nhι : Nonempty ι\nK : ι → Subgroup G\nhK : Directed (fun x1 x2 => x1 ≤ x2) K\nx : G\n⊢ x ∈ iSup K ↔ ∃ i, x ∈ K i\nwarning: MaithRepr/ModelTestCheck.lean:59:8: declaration uses `sorry`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 2015,
+        "check_file": "import MaithRepr.MidSrc.AlgebraGroupSubgroupLattice\n\n\nnamespace Subgroup\nsection\nopen Function\nopen scoped Int\nopen Set\nvariable {G : Type*} [Group G]\nvariable (H K : Subgroup G)\nvariable {k : Set G}\ntheorem c49_plain {x y : G} : y ∈ closure ({x} : Set G) ↔ ∃ n : ℤ, x ^ n = y := by\n  sorry\n\nend\nend Subgroup\n\nnamespace Subgroup\nsection\nopen Function\nopen scoped Int\nopen Set\nvariable {G : Type*} [Group G]\nvariable (H K : Subgroup G)\nvariable {k : Set G}\ntheorem c50_plain {ι} {p : ι → Prop} {K : ι → Subgroup G} {i : ι} (hp : p i)\n    (hK : DirectedOn ((· ≤ ·) on K) {i | p i})\n    {x : G} : x ∈ (⨆ i, ⨆ (_h : p i), K i) ↔ ∃ i, p i ∧ x ∈ K i := by\n  sorry\n\nend\nend Subgroup\n\nnamespace Subgroup\nsection\nopen Function\nopen scoped Int\nopen Set\nvariable {G : Type*} [Group G]\nvariable (H K : Subgroup G)\nvariable {k : Set G}\ntheorem c51_plain {ι} [hι : Nonempty ι] {K : ι → Subgroup G} (hK : Directed (· ≤ ·) K)\n    {x : G} : x ∈ (iSup K : Subgroup G) ↔ ∃ i, x ∈ K i := by\n  rw [Subgroup.mem_iSup_of_directed hK]\n\nend\nend Subgroup\n\nnamespace Subgroup\nsection\nopen Function\nopen scoped Int\nopen Set\nvariable {G : Type*} [Group G]\nvariable (H K : Subgroup G)\nvariable {k : Set G}\nvariable {C : Type*} [CommGroup C] {s t : Subgroup C} {x : C}\nvariable {P : C → Prop}\ntheorem c52_plain {s t : Subgroup G} [ht : t.Normal] {x : G} :\n    x ∈ s ⊔ t ↔ ∃ y ∈ s, ∃ z ∈ t, y * z = x := by\n  sorry\n\nend\nend Subgroup\n\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:44:6: Unknown constant `Subgroup.mem_iSup_of_directed`\n\nerror: MaithRepr/ModelTestCheck.lean:43:58: unsolved goals\nG : Type u_1\ninst✝ : Group G\nι : Sort u_2\nhι : Nonempty ι\nK : ι → Subgroup G\nhK : Directed (fun x1 x2 => x1 ≤ x2) K\nx : G\n⊢ x ∈ iSup K ↔ ∃ i, x ∈ K i\n\nerror: build failed"
+    },
+    {
+      "phase": "repair",
+      "call_index": 45,
+      "reply": "```lean\n  constructor\n  · intro hx\n    rw [Subgroup.mem_iSup] at hx\n    exact hx\n  · rintro ⟨i, hi⟩\n    exact Subgroup.mem_iSup_of_mem i hi\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "constructor\n· intro hx\n  rw [Subgroup.mem_iSup] at hx\n  exact hx\n· rintro ⟨i, hi⟩\n  exact Subgroup.mem_iSup_of_mem i hi",
+      "proof_info": {
+        "chars": 113,
+        "lines": 6,
+        "names": 2,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [601/601] Building MaithRepr.ModelTestCheck (1.2s)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nwarning: MaithRepr/ModelTestCheck.lean:12:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck.lean:26:8: declaration uses `sorry`\nerror: MaithRepr/ModelTestCheck.lean:46:8: Unknown constant `Subgroup.mem_iSup`\nwarning: MaithRepr/ModelTestCheck.lean:64:8: declaration uses `sorry`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 2014,
+        "check_file": "import MaithRepr.MidSrc.AlgebraGroupSubgroupLattice\n\n\nnamespace Subgroup\nsection\nopen Function\nopen scoped Int\nopen Set\nvariable {G : Type*} [Group G]\nvariable (H K : Subgroup G)\nvariable {k : Set G}\ntheorem c49_plain {x y : G} : y ∈ closure ({x} : Set G) ↔ ∃ n : ℤ, x ^ n = y := by\n  sorry\n\nend\nend Subgroup\n\nnamespace Subgroup\nsection\nopen Function\nopen scoped Int\nopen Set\nvariable {G : Type*} [Group G]\nvariable (H K : Subgroup G)\nvariable {k : Set G}\ntheorem c50_plain {ι} {p : ι → Prop} {K : ι → Subgroup G} {i : ι} (hp : p i)\n    (hK : DirectedOn ((· ≤ ·) on K) {i | p i})\n    {x : G} : x ∈ (⨆ i, ⨆ (_h : p i), K i) ↔ ∃ i, p i ∧ x ∈ K i := by\n  sorry\n\nend\nend Subgroup\n\nnamespace Subgroup\nsection\nopen Function\nopen scoped Int\nopen Set\nvariable {G : Type*} [Group G]\nvariable (H K : Subgroup G)\nvariable {k : Set G}\ntheorem c51_plain {ι} [hι : Nonempty ι] {K : ι → Subgroup G} (hK : Directed (· ≤ ·) K)\n    {x : G} : x ∈ (iSup K : Subgroup G) ↔ ∃ i, x ∈ K i := by\n  constructor\n  · intro hx\n    rw [Subgroup.mem_iSup] at hx\n    exact hx\n  · rintro ⟨i, hi⟩\n    exact Subgroup.mem_iSup_of_mem i hi\n\nend\nend Subgroup\n\nnamespace Subgroup\nsection\nopen Function\nopen scoped Int\nopen Set\nvariable {G : Type*} [Group G]\nvariable (H K : Subgroup G)\nvariable {k : Set G}\nvariable {C : Type*} [CommGroup C] {s t : Subgroup C} {x : C}\nvariable {P : C → Prop}\ntheorem c52_plain {s t : Subgroup G} [ht : t.Normal] {x : G} :\n    x ∈ s ⊔ t ↔ ∃ y ∈ s, ∃ z ∈ t, y * z = x := by\n  sorry\n\nend\nend Subgroup\n\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:46:8: Unknown constant `Subgroup.mem_iSup`\n\nerror: build failed"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 44,
+      "lemma": "c51",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T02:15:04+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Algebra/Group/Subgroup/Lattice.lean\nnamespace Subgroup\nopen Function\nopen scoped Int\nopen Set\nvariable {G : Type*} [Group G]\nvariable (H K : Subgroup G)\nvariable {k : Set G}\n```\n\nTheorem statement:\n```lean\ntheorem c51_plain {ι} [hι : Nonempty ι] {K : ι → Subgroup G} (hK : Directed (· ≤ ·) K)\n    {x : G} : x ∈ (iSup K : Subgroup G) ↔ ∃ i, x ∈ K i := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  rw [Subgroup.mem_iSup_of_directed hK]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 21,
+        "prompt_tokens": 491,
+        "total_tokens": 512,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 5.4292e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 5.4292e-05,
+          "upstream_inference_prompt_cost": 4.8118e-05,
+          "upstream_inference_completions_cost": 6.174e-06
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 569,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 45,
+      "lemma": "c51",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T02:15:07+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Algebra/Group/Subgroup/Lattice.lean\nnamespace Subgroup\nopen Function\nopen scoped Int\nopen Set\nvariable {G : Type*} [Group G]\nvariable (H K : Subgroup G)\nvariable {k : Set G}\n```\n\nTheorem statement:\n```lean\ntheorem c51_plain {ι} [hι : Nonempty ι] {K : ι → Subgroup G} (hK : Directed (· ≤ ·) K)\n    {x : G} : x ∈ (iSup K : Subgroup G) ↔ ∃ i, x ∈ K i := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  rw [Subgroup.mem_iSup_of_directed hK]\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\nerror: MaithRepr/ModelTestCheck.lean:44:6: Unknown constant `Subgroup.mem_iSup_of_directed`\n\nerror: MaithRepr/ModelTestCheck.lean:43:58: unsolved goals\nG : Type u_1\ninst✝ : Group G\nι : Sort u_2\nhι : Nonempty ι\nK : ι → Subgroup G\nhK : Directed (fun x1 x2 => x1 ≤ x2) K\nx : G\n⊢ x ∈ iSup K ↔ ∃ i, x ∈ K i\n\nerror: build failed\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  constructor\n  · intro hx\n    rw [Subgroup.mem_iSup] at hx\n    exact hx\n  · rintro ⟨i, hi⟩\n    exact Subgroup.mem_iSup_of_mem i hi\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 706,
+        "total_tokens": 764,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 384,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 4.973696e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.973696e-05,
+          "upstream_inference_prompt_cost": 3.268496e-05,
+          "upstream_inference_completions_cost": 1.7052e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 466,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T02:15:09+00:00"
+}

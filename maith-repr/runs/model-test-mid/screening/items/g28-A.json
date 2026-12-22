@@ -1,0 +1,203 @@
+{
+  "lemma": "g28",
+  "group": "Bitwise",
+  "file": "MaithRepr/Extra2Bench/DataIntBitwise.lean",
+  "statement": "theorem g28_plain : (bitwise fun a b => a && not b) = ldiff := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Int/Bitwise.lean\nnamespace Int\n```\n\nTheorem statement:\n```lean\ntheorem g28_plain : (bitwise fun a b => a && not b) = ldiff := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "7e279a2f67151a95da8b55ac948121e21002c83ea0a4da22122bbcabbb14a1db",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "ext n x\ncases n <;> cases x <;> simp [bitwise, ldiff, Nat.ldiff]",
+  "final_proof_chars": 64,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 13,
+      "reply": "```lean\n  ext n\n  simp [bitwise, ldiff]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "ext n\nsimp [bitwise, ldiff]",
+      "proof_info": {
+        "chars": 27,
+        "lines": 2,
+        "names": 0,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [573/573] Building MaithRepr.ModelTestCheck_18579 (1.5s)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck_18579.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck_18579.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck_18579.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck_18579.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck_18579.setup.json --json\nwarning: MaithRepr/ModelTestCheck_18579.lean:6:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck_18579.lean:14:8: declaration uses `sorry`\nerror: MaithRepr/ModelTestCheck_18579.lean:22:63: unsolved goals\nn x✝ : ℤ\n⊢ (match n, x✝ with\n    | ofNat m, ofNat n => natBitwise (fun a b => a && !b) m n\n    | ofNat m, -[n+1] => natBitwise (fun x y => x && y) m n\n    | -[m+1], ofNat n => natBitwise (fun x y => !x && !y) m n\n    | -[m+1], -[n+1] => natBitwise (fun x y => !x && y) m n) =\n    match n, x✝ with\n    | ofNat m, ofNat n => ↑(m.ldiff n)\n    | ofNat m, -[n+1] => ↑(m &&& n)\n    | -[m+1], ofNat n => -[m ||| n+1]\n    | -[m+1], -[n+1] => ↑(n.ldiff m)\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck_18579\nerror: build failed\n",
+        "build_ms": 2780,
+        "check_file": "import MaithRepr.Extra2Src.DataIntBitwise\n\n\nnamespace Int\nsection\ntheorem g26_plain : bitwise or = lor := by\n  sorry\n\nend\nend Int\n\nnamespace Int\nsection\ntheorem g27_plain : bitwise and = land := by\n  sorry\n\nend\nend Int\n\nnamespace Int\nsection\ntheorem g28_plain : (bitwise fun a b => a && not b) = ldiff := by\n  ext n\n  simp [bitwise, ldiff]\n\nend\nend Int\n\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck_18579.lean:22:63: unsolved goals\nn x✝ : ℤ\n⊢ (match n, x✝ with\n    | ofNat m, ofNat n => natBitwise (fun a b => a && !b) m n\n    | ofNat m, -[n+1] => natBitwise (fun x y => x && y) m n\n    | -[m+1], ofNat n => natBitwise (fun x y => !x && !y) m n\n    | -[m+1], -[n+1] => natBitwise (fun x y => !x && y) m n) =\n    match n, x✝ with\n    | ofNat m, ofNat n => ↑(m.ldiff n)\n    | ofNat m, -[n+1] => ↑(m &&& n)\n    | -[m+1], ofNat n => -[m ||| n+1]\n    | -[m+1], -[n+1] => ↑(n.ldiff m)\n\nerror: build failed"
+    },
+    {
+      "phase": "repair",
+      "call_index": 14,
+      "reply": "```lean\n  ext n x\n  cases n <;> cases x <;> simp [bitwise, ldiff, Nat.ldiff]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "ext n x\ncases n <;> cases x <;> simp [bitwise, ldiff, Nat.ldiff]",
+      "proof_info": {
+        "chars": 64,
+        "lines": 2,
+        "names": 1,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [573/573] Building MaithRepr.ModelTestCheck_18579 (1.7s)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck_18579.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck_18579.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck_18579.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck_18579.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck_18579.setup.json --json\nwarning: MaithRepr/ModelTestCheck_18579.lean:6:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck_18579.lean:14:8: declaration uses `sorry`\nerror: MaithRepr/ModelTestCheck_18579.lean:22:63: unsolved goals\ncase ofNat.ofNat\na✝¹ a✝ : ℕ\n⊢ natBitwise (fun a b => a && !b) a✝¹ a✝ = ↑(Nat.bitwise (fun a b => a && !b) a✝¹ a✝)\n\ncase ofNat.negSucc\na✝¹ a✝ : ℕ\n⊢ natBitwise (fun x y => x && y) a✝¹ a✝ = ↑(a✝¹ &&& a✝)\n\ncase negSucc.ofNat\na✝¹ a✝ : ℕ\n⊢ natBitwise (fun x y => !x && !y) a✝¹ a✝ = -[a✝¹ ||| a✝+1]\n\ncase negSucc.negSucc\na✝¹ a✝ : ℕ\n⊢ natBitwise (fun x y => !x && y) a✝¹ a✝ = ↑(Nat.bitwise (fun a b => a && !b) a✝ a✝¹)\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck_18579\nerror: build failed\n",
+        "build_ms": 2854,
+        "check_file": "import MaithRepr.Extra2Src.DataIntBitwise\n\n\nnamespace Int\nsection\ntheorem g26_plain : bitwise or = lor := by\n  sorry\n\nend\nend Int\n\nnamespace Int\nsection\ntheorem g27_plain : bitwise and = land := by\n  sorry\n\nend\nend Int\n\nnamespace Int\nsection\ntheorem g28_plain : (bitwise fun a b => a && not b) = ldiff := by\n  ext n x\n  cases n <;> cases x <;> simp [bitwise, ldiff, Nat.ldiff]\n\nend\nend Int\n\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck_18579.lean:22:63: unsolved goals\ncase ofNat.ofNat\na✝¹ a✝ : ℕ\n⊢ natBitwise (fun a b => a && !b) a✝¹ a✝ = ↑(Nat.bitwise (fun a b => a && !b) a✝¹ a✝)\n\ncase ofNat.negSucc\na✝¹ a✝ : ℕ\n⊢ natBitwise (fun x y => x && y) a✝¹ a✝ = ↑(a✝¹ &&& a✝)\n\ncase negSucc.ofNat\na✝¹ a✝ : ℕ\n⊢ natBitwise (fun x y => !x && !y) a✝¹ a✝ = -[a✝¹ ||| a✝+1]\n\ncase negSucc.negSucc\na✝¹ a✝ : ℕ\n⊢ natBitwise (fun x y => !x && y) a✝¹ a✝ = ↑(Nat.bitwise (fun a b => a && !b) a✝ a✝¹)\n\nerror: build failed"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 13,
+      "lemma": "g28",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T02:32:37+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Int/Bitwise.lean\nnamespace Int\n```\n\nTheorem statement:\n```lean\ntheorem g28_plain : (bitwise fun a b => a && not b) = ldiff := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  ext n\n  simp [bitwise, ldiff]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 409,
+        "total_tokens": 427,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 4.5374e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.5374e-05,
+          "upstream_inference_prompt_cost": 4.0082e-05,
+          "upstream_inference_completions_cost": 5.292e-06
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 362,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 14,
+      "lemma": "g28",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T02:32:41+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Int/Bitwise.lean\nnamespace Int\n```\n\nTheorem statement:\n```lean\ntheorem g28_plain : (bitwise fun a b => a && not b) = ldiff := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  ext n\n  simp [bitwise, ldiff]\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\nerror: MaithRepr/ModelTestCheck_18579.lean:22:63: unsolved goals\nn x✝ : ℤ\n⊢ (match n, x✝ with\n    | ofNat m, ofNat n => natBitwise (fun a b => a && !b) m n\n    | ofNat m, -[n+1] => natBitwise (fun x y => x && y) m n\n    | -[m+1], ofNat n => natBitwise (fun x y => !x && !y) m n\n    | -[m+1], -[n+1] => natBitwise (fun x y => !x && y) m n) =\n    match n, x✝ with\n    | ofNat m, ofNat n => ↑(m.ldiff n)\n    | ofNat m, -[n+1] => ↑(m &&& n)\n    | -[m+1], ofNat n => -[m ||| n+1]\n    | -[m+1], -[n+1] => ↑(n.ldiff m)\n\nerror: build failed\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  ext n x\n  cases n <;> cases x <;> simp [bitwise, ldiff, Nat.ldiff]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 744,
+        "total_tokens": 778,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 384,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 4.640496e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.640496e-05,
+          "upstream_inference_prompt_cost": 3.640896e-05,
+          "upstream_inference_completions_cost": 9.996e-06
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 450,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T02:32:44+00:00"
+}

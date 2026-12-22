@@ -1,0 +1,203 @@
+{
+  "lemma": "g59",
+  "group": "NonemptyFinLinOrd",
+  "file": "MaithRepr/Extra2Bench/OrderCategoryNonemptyFinLinOrd.lean",
+  "statement": "theorem g59_plain {A B : NonemptyFinLinOrd.{u}} (f : A ⟶ B) :\n    Mono f ↔ Function.Injective f := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Category/NonemptyFinLinOrd.lean\nnamespace NonemptyFinLinOrd\nopen CategoryTheory CategoryTheory.Limits\nuniverse u v\n```\n\nTheorem statement:\n```lean\ntheorem g59_plain {A B : NonemptyFinLinOrd.{u}} (f : A ⟶ B) :\n    Mono f ↔ Function.Injective f := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "1f505422cb73b0796e3abf720d0e3f4b4b2328f9496cdf18c702179667cca2c4",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "apply hf\n    ext a\n    exact hxy\n  have := congrArg (fun g : A ⟶ B => g x) h\n  simpa using this\n· intro hf\n  constructor\n  intro g h hgh\n  ext a\n  apply hf\n  have := congrArg (fun k : A ⟶ B => k a) hgh\n  simpa using this",
+  "final_proof_chars": 196,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 29,
+      "reply": "```lean\n  constructor\n  · intro hf\n    intro x y hxy\n    have h : (⟨fun _ => x, map_rel_iff'.mpr (by simp)⟩ : A ⟶ B) = ⟨fun _ => y, map_rel_iff'.mpr (by simp)⟩ := by\n      apply hf\n      ext a\n      simp [hxy]\n    have := congrArg (fun g : A ⟶ B => g x) h\n    simpa using this\n  · intro hf\n    constructor\n    intro g h hgh\n    ext a\n    apply hf\n    have := congrArg (fun k : A ⟶ B => k a) hgh\n    simpa using this\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "apply hf\n    ext a\n    simp [hxy]\n  have := congrArg (fun g : A ⟶ B => g x) h\n  simpa using this\n· intro hf\n  constructor\n  intro g h hgh\n  ext a\n  apply hf\n  have := congrArg (fun k : A ⟶ B => k a) hgh\n  simpa using this",
+      "proof_info": {
+        "chars": 197,
+        "lines": 12,
+        "names": 0,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [876/876] Building MaithRepr.ModelTestCheck_18578 (1.5s)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck_18578.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck_18578.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck_18578.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck_18578.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck_18578.setup.json --json\nerror: MaithRepr/ModelTestCheck_18578.lean:10:8: Unknown identifier `hf`\nerror: MaithRepr/ModelTestCheck_18578.lean:13:4: unexpected token 'have'; expected command\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck_18578\nerror: build failed\n",
+        "build_ms": 2458,
+        "check_file": "import MaithRepr.Extra2Src.OrderCategoryNonemptyFinLinOrd\n\nuniverse u v\n\nnamespace NonemptyFinLinOrd\nsection\nopen CategoryTheory CategoryTheory.Limits\ntheorem g59_plain {A B : NonemptyFinLinOrd.{u}} (f : A ⟶ B) :\n    Mono f ↔ Function.Injective f := by\n  apply hf\n      ext a\n      simp [hxy]\n    have := congrArg (fun g : A ⟶ B => g x) h\n    simpa using this\n  · intro hf\n    constructor\n    intro g h hgh\n    ext a\n    apply hf\n    have := congrArg (fun k : A ⟶ B => k a) hgh\n    simpa using this\n\nend\nend NonemptyFinLinOrd\n\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck_18578.lean:10:8: Unknown identifier `hf`\n\nerror: MaithRepr/ModelTestCheck_18578.lean:13:4: unexpected token 'have'; expected command\n\nerror: build failed"
+    },
+    {
+      "phase": "repair",
+      "call_index": 30,
+      "reply": "```lean\n  constructor\n  · intro hf x y hxy\n    have h : (⟨fun _ => x, by intro a b hab; simp⟩ : A ⟶ B) = ⟨fun _ => y, by intro a b hab; simp⟩ := by\n      apply hf\n      ext a\n      exact hxy\n    have := congrArg (fun g : A ⟶ B => g x) h\n    simpa using this\n  · intro hf\n    constructor\n    intro g h hgh\n    ext a\n    apply hf\n    have := congrArg (fun k : A ⟶ B => k a) hgh\n    simpa using this\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "apply hf\n    ext a\n    exact hxy\n  have := congrArg (fun g : A ⟶ B => g x) h\n  simpa using this\n· intro hf\n  constructor\n  intro g h hgh\n  ext a\n  apply hf\n  have := congrArg (fun k : A ⟶ B => k a) hgh\n  simpa using this",
+      "proof_info": {
+        "chars": 196,
+        "lines": 12,
+        "names": 0,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [876/876] Building MaithRepr.ModelTestCheck_18578 (1.6s)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck_18578.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck_18578.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck_18578.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck_18578.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck_18578.setup.json --json\nerror: MaithRepr/ModelTestCheck_18578.lean:10:8: Unknown identifier `hf`\nerror: MaithRepr/ModelTestCheck_18578.lean:13:4: unexpected token 'have'; expected command\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck_18578\nerror: build failed\n",
+        "build_ms": 2699,
+        "check_file": "import MaithRepr.Extra2Src.OrderCategoryNonemptyFinLinOrd\n\nuniverse u v\n\nnamespace NonemptyFinLinOrd\nsection\nopen CategoryTheory CategoryTheory.Limits\ntheorem g59_plain {A B : NonemptyFinLinOrd.{u}} (f : A ⟶ B) :\n    Mono f ↔ Function.Injective f := by\n  apply hf\n      ext a\n      exact hxy\n    have := congrArg (fun g : A ⟶ B => g x) h\n    simpa using this\n  · intro hf\n    constructor\n    intro g h hgh\n    ext a\n    apply hf\n    have := congrArg (fun k : A ⟶ B => k a) hgh\n    simpa using this\n\nend\nend NonemptyFinLinOrd\n\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck_18578.lean:10:8: Unknown identifier `hf`\n\nerror: MaithRepr/ModelTestCheck_18578.lean:13:4: unexpected token 'have'; expected command\n\nerror: build failed"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 29,
+      "lemma": "g59",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T02:33:36+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Category/NonemptyFinLinOrd.lean\nnamespace NonemptyFinLinOrd\nopen CategoryTheory CategoryTheory.Limits\nuniverse u v\n```\n\nTheorem statement:\n```lean\ntheorem g59_plain {A B : NonemptyFinLinOrd.{u}} (f : A ⟶ B) :\n    Mono f ↔ Function.Injective f := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  constructor\n  · intro hf\n    intro x y hxy\n    have h : (⟨fun _ => x, map_rel_iff'.mpr (by simp)⟩ : A ⟶ B) = ⟨fun _ => y, map_rel_iff'.mpr (by simp)⟩ := by\n      apply hf\n      ext a\n      simp [hxy]\n    have := congrArg (fun g : A ⟶ B => g x) h\n    simpa using this\n  · intro hf\n    constructor\n    intro g h hgh\n    ext a\n    apply hf\n    have := congrArg (fun k : A ⟶ B => k a) hgh\n    simpa using this\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 165,
+        "prompt_tokens": 443,
+        "total_tokens": 608,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 9.1924e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 9.1924e-05,
+          "upstream_inference_prompt_cost": 4.3414e-05,
+          "upstream_inference_completions_cost": 4.851e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1108,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 30,
+      "lemma": "g59",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T02:33:40+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Category/NonemptyFinLinOrd.lean\nnamespace NonemptyFinLinOrd\nopen CategoryTheory CategoryTheory.Limits\nuniverse u v\n```\n\nTheorem statement:\n```lean\ntheorem g59_plain {A B : NonemptyFinLinOrd.{u}} (f : A ⟶ B) :\n    Mono f ↔ Function.Injective f := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  constructor\n  · intro hf\n    intro x y hxy\n    have h : (⟨fun _ => x, map_rel_iff'.mpr (by simp)⟩ : A ⟶ B) = ⟨fun _ => y, map_rel_iff'.mpr (by simp)⟩ := by\n      apply hf\n      ext a\n      simp [hxy]\n    have := congrArg (fun g : A ⟶ B => g x) h\n    simpa using this\n  · intro hf\n    constructor\n    intro g h hgh\n    ext a\n    apply hf\n    have := congrArg (fun k : A ⟶ B => k a) hgh\n    simpa using this\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\nerror: MaithRepr/ModelTestCheck_18578.lean:10:8: Unknown identifier `hf`\n\nerror: MaithRepr/ModelTestCheck_18578.lean:13:4: unexpected token 'have'; expected command\n\nerror: build failed\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  constructor\n  · intro hf x y hxy\n    have h : (⟨fun _ => x, by intro a b hab; simp⟩ : A ⟶ B) = ⟨fun _ => y, by intro a b hab; simp⟩ := by\n      apply hf\n      ext a\n      exact hxy\n    have := congrArg (fun g : A ⟶ B => g x) h\n    simpa using this\n  · intro hf\n    constructor\n    intro g h hgh\n    ext a\n    apply hf\n    have := congrArg (fun k : A ⟶ B => k a) hgh\n    simpa using this\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 153,
+        "prompt_tokens": 729,
+        "total_tokens": 882,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 512,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 6.775328e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 6.775328e-05,
+          "upstream_inference_prompt_cost": 2.277128e-05,
+          "upstream_inference_completions_cost": 4.4982e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 818,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T02:33:42+00:00"
+}

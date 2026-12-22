@@ -258,7 +258,7 @@ def compile_proof(lemma: dict, proof: str, timeout: int = 180) -> dict:
         env = os.environ.copy()
         env["PATH"] = str(Path.home() / ".elan" / "bin") + ":" + env.get("PATH", "")
         proc = subprocess.run(
-            ["lake", "build", TMP_MODULE_NAME],
+            ["lake", "env", "lean", str(TMP_MODULE)],
             cwd=ROOT,
             env=env,
             capture_output=True,

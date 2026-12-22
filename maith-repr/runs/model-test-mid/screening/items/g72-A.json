@@ -1,0 +1,203 @@
+{
+  "lemma": "g72",
+  "group": "KrullDimension",
+  "file": "MaithRepr/Extra2Bench/OrderKrullDimension.lean",
+  "statement": "theorem g72_plain [NoMaxOrder α] (a : α) : coheight a = ⊤ := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/KrullDimension.lean\nnamespace Order\nvariable {α : Type*} [Preorder α]\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\n```\n\nTheorem statement:\n```lean\ntheorem g72_plain [NoMaxOrder α] (a : α) : coheight a = ⊤ := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "ecf0ed8b0529a43584341500dfa6087112254442bf8f4bc98858699123a1e263",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "rw [head_lt_head_iff]\n  exact hc\nexact not_lt_of_ge h1 (lt_of_lt_of_le h4 h2)",
+  "final_proof_chars": 75,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 35,
+      "reply": "```lean\n  rw [coheight_eq_iSup_head_eq]\n  apply le_antisymm le_top\n  rw [le_iSup_iff]\n  intro b\n  by_contra h\n  push_neg at h\n  obtain ⟨c, hc⟩ := exists_gt a\n  have h1 : head (a) ≤ b := h a\n  have h2 : head c ≤ b := h c\n  have h3 : a < c := hc\n  have h4 : head a < head c := by\n    rw [head_eq_iff]\n    exact h3\n  exact not_lt_of_ge h1 (lt_of_lt_of_le h4 h2)\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [head_eq_iff]\n  exact h3\nexact not_lt_of_ge h1 (lt_of_lt_of_le h4 h2)",
+      "proof_info": {
+        "chars": 70,
+        "lines": 3,
+        "names": 3,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [875/875] Building MaithRepr.ModelTestCheck_18579 (1.8s)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck_18579.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck_18579.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck_18579.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck_18579.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck_18579.setup.json --json\nwarning: MaithRepr/ModelTestCheck_18579.lean:11:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck_18579.lean:24:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck_18579.lean:37:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck_18579.lean:52:8: declaration uses `sorry`\nerror: MaithRepr/ModelTestCheck_18579.lean:67:6: Unknown identifier `head_eq_iff`\nerror: MaithRepr/ModelTestCheck_18579.lean:66:61: unsolved goals\nα : Type u_1\ninst✝¹ : Preorder α\ninst✝ : NoMaxOrder α\na : α\n⊢ coheight a = ⊤\nerror: MaithRepr/ModelTestCheck_18579.lean:68:4: unexpected identifier; expected command\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck_18579\nerror: build failed\n",
+        "build_ms": 2864,
+        "check_file": "import MaithRepr.Extra2Src.OrderKrullDimension\n\n\nnamespace Order\nsection\nvariable {α β : Type*}\nvariable [Preorder α] [Preorder β]\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\ntheorem g68_plain {a b : α} (hab : a < b) : height a + 1 ≤ height b := by\n  sorry\n\nend\nend Order\n\nnamespace Order\nsection\nvariable {α β : Type*}\nvariable [Preorder α] [Preorder β]\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\ntheorem g69_plain {a b : α} (hab : b < a) : coheight a + 1 ≤ coheight b := by\n  sorry\n\nend\nend Order\n\nnamespace Order\nsection\nvariable {α β : Type*}\nvariable [Preorder α] [Preorder β]\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\ntheorem g70_plain (x : α) : height x = ⨆ y < x, height y + 1 := by\n  sorry\n\nend\nend Order\n\nnamespace Order\nsection\nvariable {α β : Type*}\nvariable [Preorder α] [Preorder β]\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\ntheorem g71_plain (x : α) : (height x : ℕ∞) = krullDim (Set.Iic x) := by\n  sorry\n\nend\nend Order\n\nnamespace Order\nsection\nvariable {α : Type*} [Preorder α]\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\ntheorem g72_plain [NoMaxOrder α] (a : α) : coheight a = ⊤ := by\n  rw [head_eq_iff]\n    exact h3\n  exact not_lt_of_ge h1 (lt_of_lt_of_le h4 h2)\n\nend\nend Order\n\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck_18579.lean:67:6: Unknown identifier `head_eq_iff`\n\nerror: MaithRepr/ModelTestCheck_18579.lean:66:61: unsolved goals\nα : Type u_1\ninst✝¹ : Preorder α\ninst✝ : NoMaxOrder α\na : α\n⊢ coheight a = ⊤\n\nerror: MaithRepr/ModelTestCheck_18579.lean:68:4: unexpected identifier; expected command\n\nerror: build failed"
+    },
+    {
+      "phase": "repair",
+      "call_index": 36,
+      "reply": "```lean\n  rw [coheight_eq_iSup_head_eq]\n  apply le_antisymm le_top\n  rw [le_iSup_iff]\n  intro b\n  by_contra h\n  push_neg at h\n  obtain ⟨c, hc⟩ := exists_gt a\n  have h1 : head a ≤ b := h a\n  have h2 : head c ≤ b := h c\n  have h4 : head a < head c := by\n    rw [head_lt_head_iff]\n    exact hc\n  exact not_lt_of_ge h1 (lt_of_lt_of_le h4 h2)\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [head_lt_head_iff]\n  exact hc\nexact not_lt_of_ge h1 (lt_of_lt_of_le h4 h2)",
+      "proof_info": {
+        "chars": 75,
+        "lines": 3,
+        "names": 3,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [875/875] Building MaithRepr.ModelTestCheck_18579 (1.4s)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck_18579.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck_18579.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck_18579.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck_18579.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck_18579.setup.json --json\nwarning: MaithRepr/ModelTestCheck_18579.lean:11:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck_18579.lean:24:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck_18579.lean:37:8: declaration uses `sorry`\nwarning: MaithRepr/ModelTestCheck_18579.lean:52:8: declaration uses `sorry`\nerror: MaithRepr/ModelTestCheck_18579.lean:67:6: Unknown identifier `head_lt_head_iff`\nerror: MaithRepr/ModelTestCheck_18579.lean:66:61: unsolved goals\nα : Type u_1\ninst✝¹ : Preorder α\ninst✝ : NoMaxOrder α\na : α\n⊢ coheight a = ⊤\nerror: MaithRepr/ModelTestCheck_18579.lean:68:4: unexpected identifier; expected command\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck_18579\nerror: build failed\n",
+        "build_ms": 2438,
+        "check_file": "import MaithRepr.Extra2Src.OrderKrullDimension\n\n\nnamespace Order\nsection\nvariable {α β : Type*}\nvariable [Preorder α] [Preorder β]\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\ntheorem g68_plain {a b : α} (hab : a < b) : height a + 1 ≤ height b := by\n  sorry\n\nend\nend Order\n\nnamespace Order\nsection\nvariable {α β : Type*}\nvariable [Preorder α] [Preorder β]\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\ntheorem g69_plain {a b : α} (hab : b < a) : coheight a + 1 ≤ coheight b := by\n  sorry\n\nend\nend Order\n\nnamespace Order\nsection\nvariable {α β : Type*}\nvariable [Preorder α] [Preorder β]\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\ntheorem g70_plain (x : α) : height x = ⨆ y < x, height y + 1 := by\n  sorry\n\nend\nend Order\n\nnamespace Order\nsection\nvariable {α β : Type*}\nvariable [Preorder α] [Preorder β]\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\ntheorem g71_plain (x : α) : (height x : ℕ∞) = krullDim (Set.Iic x) := by\n  sorry\n\nend\nend Order\n\nnamespace Order\nsection\nvariable {α : Type*} [Preorder α]\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\ntheorem g72_plain [NoMaxOrder α] (a : α) : coheight a = ⊤ := by\n  rw [head_lt_head_iff]\n    exact hc\n  exact not_lt_of_ge h1 (lt_of_lt_of_le h4 h2)\n\nend\nend Order\n\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck_18579.lean:67:6: Unknown identifier `head_lt_head_iff`\n\nerror: MaithRepr/ModelTestCheck_18579.lean:66:61: unsolved goals\nα : Type u_1\ninst✝¹ : Preorder α\ninst✝ : NoMaxOrder α\na : α\n⊢ coheight a = ⊤\n\nerror: MaithRepr/ModelTestCheck_18579.lean:68:4: unexpected identifier; expected command\n\nerror: build failed"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 35,
+      "lemma": "g72",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T02:34:06+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/KrullDimension.lean\nnamespace Order\nvariable {α : Type*} [Preorder α]\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\n```\n\nTheorem statement:\n```lean\ntheorem g72_plain [NoMaxOrder α] (a : α) : coheight a = ⊤ := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  rw [coheight_eq_iSup_head_eq]\n  apply le_antisymm le_top\n  rw [le_iSup_iff]\n  intro b\n  by_contra h\n  push_neg at h\n  obtain ⟨c, hc⟩ := exists_gt a\n  have h1 : head (a) ≤ b := h a\n  have h2 : head c ≤ b := h c\n  have h3 : a < c := hc\n  have h4 : head a < head c := by\n    rw [head_eq_iff]\n    exact h3\n  exact not_lt_of_ge h1 (lt_of_lt_of_le h4 h2)\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 158,
+        "prompt_tokens": 486,
+        "total_tokens": 644,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 9.408e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 9.408e-05,
+          "upstream_inference_prompt_cost": 4.7628e-05,
+          "upstream_inference_completions_cost": 4.6452e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1458,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 36,
+      "lemma": "g72",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T02:34:10+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/KrullDimension.lean\nnamespace Order\nvariable {α : Type*} [Preorder α]\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\nset_option backward.isDefEq.respectTransparency false in\n```\n\nTheorem statement:\n```lean\ntheorem g72_plain [NoMaxOrder α] (a : α) : coheight a = ⊤ := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  rw [coheight_eq_iSup_head_eq]\n  apply le_antisymm le_top\n  rw [le_iSup_iff]\n  intro b\n  by_contra h\n  push_neg at h\n  obtain ⟨c, hc⟩ := exists_gt a\n  have h1 : head (a) ≤ b := h a\n  have h2 : head c ≤ b := h c\n  have h3 : a < c := hc\n  have h4 : head a < head c := by\n    rw [head_eq_iff]\n    exact h3\n  exact not_lt_of_ge h1 (lt_of_lt_of_le h4 h2)\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\nerror: MaithRepr/ModelTestCheck_18579.lean:67:6: Unknown identifier `head_eq_iff`\n\nerror: MaithRepr/ModelTestCheck_18579.lean:66:61: unsolved goals\nα : Type u_1\ninst✝¹ : Preorder α\ninst✝ : NoMaxOrder α\na : α\n⊢ coheight a = ⊤\n\nerror: MaithRepr/ModelTestCheck_18579.lean:68:4: unexpected identifier; expected command\n\nerror: build failed\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  rw [coheight_eq_iSup_head_eq]\n  apply le_antisymm le_top\n  rw [le_iSup_iff]\n  intro b\n  by_contra h\n  push_neg at h\n  obtain ⟨c, hc⟩ := exists_gt a\n  have h1 : head a ≤ b := h a\n  have h2 : head c ≤ b := h c\n  have h4 : head a < head c := by\n    rw [head_lt_head_iff]\n    exact hc\n  exact not_lt_of_ge h1 (lt_of_lt_of_le h4 h2)\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 146,
+        "prompt_tokens": 828,
+        "total_tokens": 974,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 512,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 7.539728e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.539728e-05,
+          "upstream_inference_prompt_cost": 3.247328e-05,
+          "upstream_inference_completions_cost": 4.2924e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 882,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T02:34:12+00:00"
+}

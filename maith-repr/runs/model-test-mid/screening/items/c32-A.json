@@ -1,0 +1,203 @@
+{
+  "lemma": "c32",
+  "group": "ChineseRemainder",
+  "file": "MaithRepr/MidBench/DataNatChineseRemainder.lean",
+  "statement": "theorem c32_plain (l : List ι)\n    (co : l.Pairwise (Coprime on s)) (hs : ∀ i ∈ l, s i ≠ 0) :\n    chineseRemainderOfList a s l co < (l.map s).prod := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Nat/ChineseRemainder.lean\nnamespace Nat\nopen scoped Function -- required for scoped `on` notation\nvariable {ι : Type*}\nvariable (a s : ι → ℕ)\nset_option linter.style.whitespace false in -- manual alignment is not recognised\n```\n\nTheorem statement:\n```lean\ntheorem c32_plain (l : List ι)\n    (co : l.Pairwise (Coprime on s)) (hs : ∀ i ∈ l, s i ≠ 0) :\n    chineseRemainderOfList a s l co < (l.map s).prod := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "30f90140705caa7fa25b15b4dcfcf02af43cef81e41976d1b8beb281f8855e80",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "apply ih co.2\n  intro j hj\n  exact hs j (by simp [hj])\nhave hmod : chineseRemainderOfList a s l co.2 % (l.map s).prod\n    = chineseRemainderOfList a s l co.2 := Nat.mod_eq_of_lt hlt\nrw [hmod]\nexact Nat.chineseRemainder_lt_mul _ _ hsi hcop",
+  "final_proof_chars": 230,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 7,
+      "reply": "```lean\n  induction l with\n  | nil => simp [chineseRemainderOfList]\n  | cons i l ih =>\n    simp only [List.map_cons, List.prod_cons]\n    rw [chineseRemainderOfList_cons]\n    have hsi : s i ≠ 0 := hs i (by simp)\n    have hcop : (s i).Coprime (l.map s).prod := by\n      rw [List.pairwise_cons] at co\n      exact Nat.coprime_prod_right_iff.mpr (fun j hj => co.1 j hj)\n    have hlt : chineseRemainderOfList a s l co.2 < (l.map s).prod := by\n      apply ih co.2\n      intro j hj\n      exact hs j (by simp [hj])\n    have hmod : chineseRemainderOfList a s l co.2 % (l.map s).prod\n        = chineseRemainderOfList a s l co.2 := Nat.mod_eq_of_lt hlt\n    rw [hmod]\n    exact Nat.chineseRemainder_lt_mul _ _ hsi hcop\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "apply ih co.2\n  intro j hj\n  exact hs j (by simp [hj])\nhave hmod : chineseRemainderOfList a s l co.2 % (l.map s).prod\n    = chineseRemainderOfList a s l co.2 := Nat.mod_eq_of_lt hlt\nrw [hmod]\nexact Nat.chineseRemainder_lt_mul _ _ hsi hcop",
+      "proof_info": {
+        "chars": 230,
+        "lines": 7,
+        "names": 8,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [704/704] Building MaithRepr.ModelTestCheck (1.2s)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nwarning: MaithRepr/ModelTestCheck.lean:8:8: declaration uses `sorry`\nerror: MaithRepr/ModelTestCheck.lean:24:8: Unknown identifier `ih`\nerror: MaithRepr/ModelTestCheck.lean:27:2: No goals to be solved\nwarning: MaithRepr/ModelTestCheck.lean:41:8: declaration uses `sorry`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 2023,
+        "check_file": "import MaithRepr.MidSrc.DataNatChineseRemainder\n\n\nnamespace Nat\nsection\nopen scoped Function -- required for scoped `on` notation\nvariable {ι : Type*}\ntheorem c31_plain {a b} {l : List ℕ} (co : l.Pairwise Coprime) :\n    a ≡ b [MOD l.prod] ↔ ∀ i, a ≡ b [MOD l.get i] := by\n  sorry\n\nend\nend Nat\n\nnamespace Nat\nsection\nopen scoped Function -- required for scoped `on` notation\nvariable {ι : Type*}\nvariable (a s : ι → ℕ)\nset_option linter.style.whitespace false in -- manual alignment is not recognised\ntheorem c32_plain (l : List ι)\n    (co : l.Pairwise (Coprime on s)) (hs : ∀ i ∈ l, s i ≠ 0) :\n    chineseRemainderOfList a s l co < (l.map s).prod := by\n  apply ih co.2\n    intro j hj\n    exact hs j (by simp [hj])\n  have hmod : chineseRemainderOfList a s l co.2 % (l.map s).prod\n      = chineseRemainderOfList a s l co.2 := Nat.mod_eq_of_lt hlt\n  rw [hmod]\n  exact Nat.chineseRemainder_lt_mul _ _ hsi hcop\n\nend\nend Nat\n\nnamespace Nat\nsection\nopen scoped Function -- required for scoped `on` notation\nvariable {ι : Type*}\nvariable (a s : ι → ℕ)\nset_option linter.style.whitespace false in -- manual alignment is not recognised\ntheorem c33_plain (l : List ι)\n    (co : l.Pairwise (Coprime on s)) {z} (hz : ∀ i ∈ l, z ≡ a i [MOD s i]) :\n    z ≡ chineseRemainderOfList a s l co [MOD (l.map s).prod] := by\n  sorry\n\nend\nend Nat\n\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:24:8: Unknown identifier `ih`\n\nerror: MaithRepr/ModelTestCheck.lean:27:2: No goals to be solved\n\nerror: build failed"
+    },
+    {
+      "phase": "repair",
+      "call_index": 8,
+      "reply": "```lean\n  induction l with\n  | nil => simp [chineseRemainderOfList]\n  | cons i l ih =>\n    simp only [List.map_cons, List.prod_cons]\n    rw [chineseRemainderOfList_cons]\n    have hsi : s i ≠ 0 := hs i (by simp)\n    have hcop : (s i).Coprime (l.map s).prod := by\n      rw [List.pairwise_cons] at co\n      exact Nat.coprime_prod_right_iff.mpr (fun j hj => co.1 j hj)\n    have hlt : chineseRemainderOfList a s l co.2 < (l.map s).prod := by\n      apply ih co.2\n      intro j hj\n      exact hs j (by simp [hj])\n    have hmod : chineseRemainderOfList a s l co.2 % (l.map s).prod\n        = chineseRemainderOfList a s l co.2 := Nat.mod_eq_of_lt hlt\n    rw [hmod]\n    exact Nat.chineseRemainder_lt_mul _ _ hsi hcop\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "apply ih co.2\n  intro j hj\n  exact hs j (by simp [hj])\nhave hmod : chineseRemainderOfList a s l co.2 % (l.map s).prod\n    = chineseRemainderOfList a s l co.2 := Nat.mod_eq_of_lt hlt\nrw [hmod]\nexact Nat.chineseRemainder_lt_mul _ _ hsi hcop",
+      "proof_info": {
+        "chars": 230,
+        "lines": 7,
+        "names": 8,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "✖ [704/704] Building MaithRepr.ModelTestCheck (1.2s)\ntrace: .> LEAN_PATH=/workspace/project/maith-repr/.lake/packages/Cli/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/batteries/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/Qq/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/aesop/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/plausible/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/project/maith-repr/.lake/build/lib/lean /home/openhands/.elan/toolchains/leanprover--lean4---v4.31.0/bin/lean /workspace/project/maith-repr/MaithRepr/ModelTestCheck.lean -o /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.olean -i /workspace/project/maith-repr/.lake/build/lib/lean/MaithRepr/ModelTestCheck.ilean -c /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.c --setup /workspace/project/maith-repr/.lake/build/ir/MaithRepr/ModelTestCheck.setup.json --json\nwarning: MaithRepr/ModelTestCheck.lean:8:8: declaration uses `sorry`\nerror: MaithRepr/ModelTestCheck.lean:24:8: Unknown identifier `ih`\nerror: MaithRepr/ModelTestCheck.lean:27:2: No goals to be solved\nwarning: MaithRepr/ModelTestCheck.lean:41:8: declaration uses `sorry`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- MaithRepr.ModelTestCheck\nerror: build failed\n",
+        "build_ms": 2036,
+        "check_file": "import MaithRepr.MidSrc.DataNatChineseRemainder\n\n\nnamespace Nat\nsection\nopen scoped Function -- required for scoped `on` notation\nvariable {ι : Type*}\ntheorem c31_plain {a b} {l : List ℕ} (co : l.Pairwise Coprime) :\n    a ≡ b [MOD l.prod] ↔ ∀ i, a ≡ b [MOD l.get i] := by\n  sorry\n\nend\nend Nat\n\nnamespace Nat\nsection\nopen scoped Function -- required for scoped `on` notation\nvariable {ι : Type*}\nvariable (a s : ι → ℕ)\nset_option linter.style.whitespace false in -- manual alignment is not recognised\ntheorem c32_plain (l : List ι)\n    (co : l.Pairwise (Coprime on s)) (hs : ∀ i ∈ l, s i ≠ 0) :\n    chineseRemainderOfList a s l co < (l.map s).prod := by\n  apply ih co.2\n    intro j hj\n    exact hs j (by simp [hj])\n  have hmod : chineseRemainderOfList a s l co.2 % (l.map s).prod\n      = chineseRemainderOfList a s l co.2 := Nat.mod_eq_of_lt hlt\n  rw [hmod]\n  exact Nat.chineseRemainder_lt_mul _ _ hsi hcop\n\nend\nend Nat\n\nnamespace Nat\nsection\nopen scoped Function -- required for scoped `on` notation\nvariable {ι : Type*}\nvariable (a s : ι → ℕ)\nset_option linter.style.whitespace false in -- manual alignment is not recognised\ntheorem c33_plain (l : List ι)\n    (co : l.Pairwise (Coprime on s)) {z} (hz : ∀ i ∈ l, z ≡ a i [MOD s i]) :\n    z ≡ chineseRemainderOfList a s l co [MOD (l.map s).prod] := by\n  sorry\n\nend\nend Nat\n\n"
+      },
+      "success": false,
+      "checker_error": "error: MaithRepr/ModelTestCheck.lean:24:8: Unknown identifier `ih`\n\nerror: MaithRepr/ModelTestCheck.lean:27:2: No goals to be solved\n\nerror: build failed"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 7,
+      "lemma": "c32",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T02:13:04+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Nat/ChineseRemainder.lean\nnamespace Nat\nopen scoped Function -- required for scoped `on` notation\nvariable {ι : Type*}\nvariable (a s : ι → ℕ)\nset_option linter.style.whitespace false in -- manual alignment is not recognised\n```\n\nTheorem statement:\n```lean\ntheorem c32_plain (l : List ι)\n    (co : l.Pairwise (Coprime on s)) (hs : ∀ i ∈ l, s i ≠ 0) :\n    chineseRemainderOfList a s l co < (l.map s).prod := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  induction l with\n  | nil => simp [chineseRemainderOfList]\n  | cons i l ih =>\n    simp only [List.map_cons, List.prod_cons]\n    rw [chineseRemainderOfList_cons]\n    have hsi : s i ≠ 0 := hs i (by simp)\n    have hcop : (s i).Coprime (l.map s).prod := by\n      rw [List.pairwise_cons] at co\n      exact Nat.coprime_prod_right_iff.mpr (fun j hj => co.1 j hj)\n    have hlt : chineseRemainderOfList a s l co.2 < (l.map s).prod := by\n      apply ih co.2\n      intro j hj\n      exact hs j (by simp [hj])\n    have hmod : chineseRemainderOfList a s l co.2 % (l.map s).prod\n        = chineseRemainderOfList a s l co.2 := Nat.mod_eq_of_lt hlt\n    rw [hmod]\n    exact Nat.chineseRemainder_lt_mul _ _ hsi hcop\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 262,
+        "prompt_tokens": 497,
+        "total_tokens": 759,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.000125734,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.000125734,
+          "upstream_inference_prompt_cost": 4.8706e-05,
+          "upstream_inference_completions_cost": 7.7028e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1873,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 8,
+      "lemma": "c32",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T02:13:07+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Nat/ChineseRemainder.lean\nnamespace Nat\nopen scoped Function -- required for scoped `on` notation\nvariable {ι : Type*}\nvariable (a s : ι → ℕ)\nset_option linter.style.whitespace false in -- manual alignment is not recognised\n```\n\nTheorem statement:\n```lean\ntheorem c32_plain (l : List ι)\n    (co : l.Pairwise (Coprime on s)) (hs : ∀ i ∈ l, s i ≠ 0) :\n    chineseRemainderOfList a s l co < (l.map s).prod := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  induction l with\n  | nil => simp [chineseRemainderOfList]\n  | cons i l ih =>\n    simp only [List.map_cons, List.prod_cons]\n    rw [chineseRemainderOfList_cons]\n    have hsi : s i ≠ 0 := hs i (by simp)\n    have hcop : (s i).Coprime (l.map s).prod := by\n      rw [List.pairwise_cons] at co\n      exact Nat.coprime_prod_right_iff.mpr (fun j hj => co.1 j hj)\n    have hlt : chineseRemainderOfList a s l co.2 < (l.map s).prod := by\n      apply ih co.2\n      intro j hj\n      exact hs j (by simp [hj])\n    have hmod : chineseRemainderOfList a s l co.2 % (l.map s).prod\n        = chineseRemainderOfList a s l co.2 := Nat.mod_eq_of_lt hlt\n    rw [hmod]\n    exact Nat.chineseRemainder_lt_mul _ _ hsi hcop\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\nerror: MaithRepr/ModelTestCheck.lean:24:8: Unknown identifier `ih`\n\nerror: MaithRepr/ModelTestCheck.lean:27:2: No goals to be solved\n\nerror: build failed\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  induction l with\n  | nil => simp [chineseRemainderOfList]\n  | cons i l ih =>\n    simp only [List.map_cons, List.prod_cons]\n    rw [chineseRemainderOfList_cons]\n    have hsi : s i ≠ 0 := hs i (by simp)\n    have hcop : (s i).Coprime (l.map s).prod := by\n      rw [List.pairwise_cons] at co\n      exact Nat.coprime_prod_right_iff.mpr (fun j hj => co.1 j hj)\n    have hlt : chineseRemainderOfList a s l co.2 < (l.map s).prod := by\n      apply ih co.2\n      intro j hj\n      exact hs j (by simp [hj])\n    have hmod : chineseRemainderOfList a s l co.2 % (l.map s).prod\n        = chineseRemainderOfList a s l co.2 := Nat.mod_eq_of_lt hlt\n    rw [hmod]\n    exact Nat.chineseRemainder_lt_mul _ _ hsi hcop\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 262,
+        "prompt_tokens": 872,
+        "total_tokens": 1134,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 640,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.0001016456,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.0001016456,
+          "upstream_inference_prompt_cost": 2.46176e-05,
+          "upstream_inference_completions_cost": 7.7028e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1261,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T02:13:09+00:00"
+}

@@ -1,0 +1,112 @@
+{
+  "lemma": "f362",
+  "group": "Complement",
+  "file": "MaithRepr/FastBench/GroupTheoryComplement.lean",
+  "statement": "theorem f362_plain {H' H : Subgroup G} (h : H' ≤ H) :\n    ∃ S : Set G, S * H' = H ∧ Nat.card S * Nat.card H' = Nat.card H := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/GroupTheory/Complement.lean\nnamespace Subgroup\nopen Function Set\nopen scoped Pointwise\nvariable {G : Type*} [Group G] (H K : Subgroup G) (S T : Set G)\nvariable {H K S T}\nset_option linter.docPrime false in\n```\n\nTheorem statement:\n```lean\ntheorem f362_plain {H' H : Subgroup G} (h : H' ≤ H) :\n    ∃ S : Set G, S * H' = H ∧ Nat.card S * Nat.card H' = Nat.card H := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "0cf637947249990bbed9e2a5878cac31553d9dc8bdc9a7927bbb9cc9ad17c1e0",
+  "one_shot_success": false,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 0,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card]\n  exact (Subgroup.card_mul_card_quotient H' H h).symm\nrw [hcard, Nat.mul_comm]",
+  "final_proof_chars": 136,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1,
+      "reply": "```lean\n  classical\n  letI : Fintype H := Fintype.ofFinite H\n  letI : Fintype H' := Fintype.ofFinite H'\n  refine ⟨(H : Set G) / (H' : Set G), ?_, ?_⟩\n  · ext x\n    constructor\n    · rintro ⟨y, hy, z, hz, rfl⟩\n      exact H.mul_mem hy (h hz)\n    · intro hx\n      exact ⟨x, hx, 1, H'.one_mem, by simp⟩\n  · rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card]\n    have hcard : Nat.card H = Nat.card H' * Nat.card ((H : Set G) / (H' : Set G)) := by\n      rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card]\n      exact (Subgroup.card_mul_card_quotient H' H h).symm\n    rw [hcard, Nat.mul_comm]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card]\n  exact (Subgroup.card_mul_card_quotient H' H h).symm\nrw [hcard, Nat.mul_comm]",
+      "proof_info": {
+        "chars": 136,
+        "lines": 3,
+        "names": 4,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 0,
+        "compiler_output": "",
+        "build_ms": 0,
+        "check_file": null
+      },
+      "success": false,
+      "checker_error": ""
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1,
+      "lemma": "f362",
+      "condition": "A",
+      "phase": "initial",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/GroupTheory/Complement.lean\nnamespace Subgroup\nopen Function Set\nopen scoped Pointwise\nvariable {G : Type*} [Group G] (H K : Subgroup G) (S T : Set G)\nvariable {H K S T}\nset_option linter.docPrime false in\n```\n\nTheorem statement:\n```lean\ntheorem f362_plain {H' H : Subgroup G} (h : H' ≤ H) :\n    ∃ S : Set G, S * H' = H ∧ Nat.card S * Nat.card H' = Nat.card H := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  classical\n  letI : Fintype H := Fintype.ofFinite H\n  letI : Fintype H' := Fintype.ofFinite H'\n  refine ⟨(H : Set G) / (H' : Set G), ?_, ?_⟩\n  · ext x\n    constructor\n    · rintro ⟨y, hy, z, hz, rfl⟩\n      exact H.mul_mem hy (h hz)\n    · intro hx\n      exact ⟨x, hx, 1, H'.one_mem, by simp⟩\n  · rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card]\n    have hcard : Nat.card H = Nat.card H' * Nat.card ((H : Set G) / (H' : Set G)) := by\n      rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card]\n      exact (Subgroup.card_mul_card_quotient H' H h).symm\n    rw [hcard, Nat.mul_comm]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 243,
+        "prompt_tokens": 487,
+        "total_tokens": 730,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.000119168,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.000119168,
+          "upstream_inference_prompt_cost": 4.7726e-05,
+          "upstream_inference_completions_cost": 7.1442e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1298,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T02:52:49+00:00",
+  "_batch_compiled": true,
+  "_screening_note": "Batch pre-check not accepted; shadow validation failed."
+}

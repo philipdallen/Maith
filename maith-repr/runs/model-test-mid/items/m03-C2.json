@@ -1,0 +1,203 @@
+{
+  "lemma": "m03",
+  "group": "SpanRank",
+  "file": "MaithRepr/MidFinalBench/AlgebraModuleSpanRank.lean",
+  "statement": "theorem m03_plain (p : Submodule R M) : p.spanRank.toENat =\n    (⨅ (s : Set M) (_ : span R s = p), s.encard) := by",
+  "condition": "C2",
+  "condition_name": "representation layer + one-line cheat sheet",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\nnamespace Submodule\nopen Cardinal\nuniverse u v\nvariable {R : Type*} {M : Type u} [Semiring R] [AddCommMonoid M] [Module R M]\n```\n\nTheorem statement:\n```lean\ntheorem m03_plain (p : Submodule R M) : p.spanRank.toENat =\n    (⨅ (s : Set M) (_ : span R s = p), s.encard) := by\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nOne-line cheat sheet (five MaithRepr constructs): `steps [h1, ← h2, h3]` (rewrite chain), `calc_block | h1 | h2` (vertical rewrite chain), `close_from [h1, h2, lemma]` (close from named facts), `unfold_norm [d1, d2]` (unfold and simplify), `finish [h1, h2]` (try a fixed battery of closers).\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "500bb75a82c9c4b921b4c25e05235f6867b8621e5488fcc3fec5fffb4852b307",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "rw [spanRank]\napply le_antisymm\n· refine le_iInf fun s => ?_\n  refine le_iInf fun hs => ?_\n  rw [hs]\n  exact lift_span_encard_le s\n· refine le_iInf fun s => ?_\n  refine le_iInf fun hs => ?_\n  rw [← hs]\n  exact lift_span_encard_le s",
+  "final_proof_chars": 219,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 3,
+      "reply": "```lean\n  rw [spanRank]\n  apply le_antisymm\n  · -- the infimum is a lower bound for the spanRank\n    refine le_iInf fun s => ?_\n    refine le_iInf fun hs => ?_\n    rw [hs]\n    exact (lift_span_encard_le s).trans_eq rfl\n  · -- spanRank is a lower bound for the infimum\n    refine le_iInf fun s => ?_\n    refine le_iInf fun hs => ?_\n    rw [← hs]\n    exact lift_span_encard_le s\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [spanRank]\napply le_antisymm\n· -- the infimum is a lower bound for the spanRank\n  refine le_iInf fun s => ?_\n  refine le_iInf fun hs => ?_\n  rw [hs]\n  exact (lift_span_encard_le s).trans_eq rfl\n· -- spanRank is a lower bound for the infimum\n  refine le_iInf fun s => ?_\n  refine le_iInf fun hs => ?_\n  rw [← hs]\n  exact lift_span_encard_le s",
+      "proof_info": {
+        "chars": 328,
+        "lines": 12,
+        "names": 12,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43457.lean:16:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  span R s\nin the target expression\n  toENat (⨅ s, #↑↑s) ≤ s.encard\n\ncase a\nR : Type u_1\nM : Type u\ninst✝² : Semiring R\ninst✝¹ : AddCommMonoid M\ninst✝ : Module R M\np : Submodule R M\ns : Set M\nhs : span R s = p\n⊢ toENat (⨅ s, #↑↑s) ≤ s.encard\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43457.lean:19:4: error: Type mismatch\n  le_iInf fun s => ?m.62\nhas type\n  ?m.60 ≤ iInf ?m.59\nbut is expected to have type\n  ⨅ s, ⨅ (_ : span R s = p), s.encard ≤ toENat (⨅ s, #↑↑s)\n",
+        "build_ms": 6084,
+        "check_file": "import MaithRepr.MidFinalSrc.AlgebraModuleSpanRank\n\nuniverse u v\n\nnamespace Submodule\nsection\nopen Cardinal\nvariable {R : Type*} {M : Type u} [Semiring R] [AddCommMonoid M] [Module R M]\ntheorem m03_plain (p : Submodule R M) : p.spanRank.toENat =\n    (⨅ (s : Set M) (_ : span R s = p), s.encard) := by\n  rw [spanRank]\n  apply le_antisymm\n  · -- the infimum is a lower bound for the spanRank\n    refine le_iInf fun s => ?_\n    refine le_iInf fun hs => ?_\n    rw [hs]\n    exact (lift_span_encard_le s).trans_eq rfl\n  · -- spanRank is a lower bound for the infimum\n    refine le_iInf fun s => ?_\n    refine le_iInf fun hs => ?_\n    rw [← hs]\n    exact lift_span_encard_le s\n\nend\nend Submodule\n\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43457.lean:16:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  span R s\nin the target expression\n  toENat (⨅ s, #↑↑s) ≤ s.encard\n\ncase a\nR : Type u_1\nM : Type u\ninst✝² : Semiring R\ninst✝¹ : AddCommMonoid M\ninst✝ : Module R M\np : Submodule R M\ns : Set M\nhs : span R s = p\n⊢ toENat (⨅ s, #↑↑s) ≤ s.encard\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43457.lean:19:4: error: Type mismatch\n  le_iInf fun s => ?m.62\nhas type\n  ?m.60 ≤ iInf ?m.59\nbut is expected to have type\n  ⨅ s, ⨅ (_ : span R s = p), s.encard ≤ toENat (⨅ s, #↑↑s)"
+    },
+    {
+      "phase": "repair",
+      "call_index": 4,
+      "reply": "```lean\n  rw [spanRank]\n  apply le_antisymm\n  · refine le_iInf fun s => ?_\n    refine le_iInf fun hs => ?_\n    rw [hs]\n    exact lift_span_encard_le s\n  · refine le_iInf fun s => ?_\n    refine le_iInf fun hs => ?_\n    rw [← hs]\n    exact lift_span_encard_le s\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [spanRank]\napply le_antisymm\n· refine le_iInf fun s => ?_\n  refine le_iInf fun hs => ?_\n  rw [hs]\n  exact lift_span_encard_le s\n· refine le_iInf fun s => ?_\n  refine le_iInf fun hs => ?_\n  rw [← hs]\n  exact lift_span_encard_le s",
+      "proof_info": {
+        "chars": 219,
+        "lines": 10,
+        "names": 11,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43457.lean:15:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  span R s\nin the target expression\n  toENat (⨅ s, #↑↑s) ≤ s.encard\n\ncase a\nR : Type u_1\nM : Type u\ninst✝² : Semiring R\ninst✝¹ : AddCommMonoid M\ninst✝ : Module R M\np : Submodule R M\ns : Set M\nhs : span R s = p\n⊢ toENat (⨅ s, #↑↑s) ≤ s.encard\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43457.lean:17:4: error: Type mismatch\n  le_iInf fun s => ?m.62\nhas type\n  ?m.60 ≤ iInf ?m.59\nbut is expected to have type\n  ⨅ s, ⨅ (_ : span R s = p), s.encard ≤ toENat (⨅ s, #↑↑s)\n",
+        "build_ms": 6317,
+        "check_file": "import MaithRepr.MidFinalSrc.AlgebraModuleSpanRank\n\nuniverse u v\n\nnamespace Submodule\nsection\nopen Cardinal\nvariable {R : Type*} {M : Type u} [Semiring R] [AddCommMonoid M] [Module R M]\ntheorem m03_plain (p : Submodule R M) : p.spanRank.toENat =\n    (⨅ (s : Set M) (_ : span R s = p), s.encard) := by\n  rw [spanRank]\n  apply le_antisymm\n  · refine le_iInf fun s => ?_\n    refine le_iInf fun hs => ?_\n    rw [hs]\n    exact lift_span_encard_le s\n  · refine le_iInf fun s => ?_\n    refine le_iInf fun hs => ?_\n    rw [← hs]\n    exact lift_span_encard_le s\n\nend\nend Submodule\n\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43457.lean:15:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  span R s\nin the target expression\n  toENat (⨅ s, #↑↑s) ≤ s.encard\n\ncase a\nR : Type u_1\nM : Type u\ninst✝² : Semiring R\ninst✝¹ : AddCommMonoid M\ninst✝ : Module R M\np : Submodule R M\ns : Set M\nhs : span R s = p\n⊢ toENat (⨅ s, #↑↑s) ≤ s.encard\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43457.lean:17:4: error: Type mismatch\n  le_iInf fun s => ?m.62\nhas type\n  ?m.60 ≤ iInf ?m.59\nbut is expected to have type\n  ⨅ s, ⨅ (_ : span R s = p), s.encard ≤ toENat (⨅ s, #↑↑s)"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 3,
+      "lemma": "m03",
+      "condition": "C2",
+      "phase": "initial",
+      "started_at": "2026-12-22T03:18:17+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\nnamespace Submodule\nopen Cardinal\nuniverse u v\nvariable {R : Type*} {M : Type u} [Semiring R] [AddCommMonoid M] [Module R M]\n```\n\nTheorem statement:\n```lean\ntheorem m03_plain (p : Submodule R M) : p.spanRank.toENat =\n    (⨅ (s : Set M) (_ : span R s = p), s.encard) := by\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nOne-line cheat sheet (five MaithRepr constructs): `steps [h1, ← h2, h3]` (rewrite chain), `calc_block | h1 | h2` (vertical rewrite chain), `close_from [h1, h2, lemma]` (close from named facts), `unfold_norm [d1, d2]` (unfold and simplify), `finish [h1, h2]` (try a fixed battery of closers).\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  rw [spanRank]\n  apply le_antisymm\n  · -- the infimum is a lower bound for the spanRank\n    refine le_iInf fun s => ?_\n    refine le_iInf fun hs => ?_\n    rw [hs]\n    exact (lift_span_encard_le s).trans_eq rfl\n  · -- spanRank is a lower bound for the infimum\n    refine le_iInf fun s => ?_\n    refine le_iInf fun hs => ?_\n    rw [← hs]\n    exact lift_span_encard_le s\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 130,
+        "prompt_tokens": 862,
+        "total_tokens": 992,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 256,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 9.836064e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 9.836064e-05,
+          "upstream_inference_prompt_cost": 6.014064e-05,
+          "upstream_inference_completions_cost": 3.822e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1172,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 4,
+      "lemma": "m03",
+      "condition": "C2",
+      "phase": "repair",
+      "started_at": "2026-12-22T03:18:27+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\nnamespace Submodule\nopen Cardinal\nuniverse u v\nvariable {R : Type*} {M : Type u} [Semiring R] [AddCommMonoid M] [Module R M]\n```\n\nTheorem statement:\n```lean\ntheorem m03_plain (p : Submodule R M) : p.spanRank.toENat =\n    (⨅ (s : Set M) (_ : span R s = p), s.encard) := by\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nOne-line cheat sheet (five MaithRepr constructs): `steps [h1, ← h2, h3]` (rewrite chain), `calc_block | h1 | h2` (vertical rewrite chain), `close_from [h1, h2, lemma]` (close from named facts), `unfold_norm [d1, d2]` (unfold and simplify), `finish [h1, h2]` (try a fixed battery of closers).\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  rw [spanRank]\n  apply le_antisymm\n  · -- the infimum is a lower bound for the spanRank\n    refine le_iInf fun s => ?_\n    refine le_iInf fun hs => ?_\n    rw [hs]\n    exact (lift_span_encard_le s).trans_eq rfl\n  · -- spanRank is a lower bound for the infimum\n    refine le_iInf fun s => ?_\n    refine le_iInf fun hs => ?_\n    rw [← hs]\n    exact lift_span_encard_le s\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43457.lean:16:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  span R s\nin the target expression\n  toENat (⨅ s, #↑↑s) ≤ s.encard\n\ncase a\nR : Type u_1\nM : Type u\ninst✝² : Semiring R\ninst✝¹ : AddCommMonoid M\ninst✝ : Module R M\np : Submodule R M\ns : Set M\nhs : span R s = p\n⊢ toENat (⨅ s, #↑↑s) ≤ s.encard\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43457.lean:19:4: error: Type mismatch\n  le_iInf fun s => ?m.62\nhas type\n  ?m.60 ≤ iInf ?m.59\nbut is expected to have type\n  ⨅ s, ⨅ (_ : span R s = p), s.encard ≤ toENat (⨅ s, #↑↑s)\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  rw [spanRank]\n  apply le_antisymm\n  · refine le_iInf fun s => ?_\n    refine le_iInf fun hs => ?_\n    rw [hs]\n    exact lift_span_encard_le s\n  · refine le_iInf fun s => ?_\n    refine le_iInf fun hs => ?_\n    rw [← hs]\n    exact lift_span_encard_le s\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 97,
+        "prompt_tokens": 1322,
+        "total_tokens": 1419,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 896,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 7.290024e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.290024e-05,
+          "upstream_inference_prompt_cost": 4.438224e-05,
+          "upstream_inference_completions_cost": 2.8518e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 3547,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T03:18:33+00:00"
+}

@@ -1,0 +1,112 @@
+{
+  "lemma": "f363",
+  "group": "Complement",
+  "file": "MaithRepr/FastBench/GroupTheoryComplement.lean",
+  "statement": "theorem f363_plain {H' H : Subgroup G} (h : H' ≤ H) :\n    ∃ S : Set G, H' * S = H ∧ Nat.card H' * Nat.card S = Nat.card H := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/GroupTheory/Complement.lean\nnamespace Subgroup\nopen Function Set\nopen scoped Pointwise\nvariable {G : Type*} [Group G] (H K : Subgroup G) (S T : Set G)\nvariable {H K S T}\nset_option linter.docPrime false in\n```\n\nTheorem statement:\n```lean\ntheorem f363_plain {H' H : Subgroup G} (h : H' ≤ H) :\n    ∃ S : Set G, H' * S = H ∧ Nat.card H' * Nat.card S = Nat.card H := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "2e881198078a8881a7c66b0b1a1d82f653c8377e5116bd8a048e6871ca4979a5",
+  "one_shot_success": false,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 0,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "have := H'.mul_mem h3 (H'.inv_mem (h d.2))\n        simpa using this\n      exact absurd h4 hb'\n    · intro x\n      have hxH : (x : G) ∈ H := x.2\n      by_cases hx' : (x : G) ∈ H'\n      · refine ⟨⟨⟨x, hx'⟩, ⟨1, ?_⟩⟩, ?_⟩\n        · exact ⟨H.one_mem, by simp⟩\n        · simp\n      · refine ⟨⟨⟨1, H'.one_mem⟩, ⟨x, ?_⟩⟩, ?_⟩\n        · exact ⟨hxH, hx'⟩\n        · simp\nrw [hcard]\nexact (Nat.mul_comm _ _).symm",
+  "final_proof_chars": 327,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1,
+      "reply": "```lean\n  classical\n  refine ⟨(H : Set G) \\ (H' : Set G), ?_, ?_⟩\n  · ext x\n    constructor\n    · rintro ⟨y, hy, z, hz, rfl⟩\n      exact H.mul_mem hy (by\n        rcases hz with ⟨hzH, hzH'⟩\n        exact hzH)\n    · intro hx\n      by_cases hx' : x ∈ H'\n      · refine ⟨x, hx', 1, ?_, by simp⟩\n        exact ⟨H.one_mem, by simp⟩\n      · refine ⟨1, H.one_mem, x, ?_, by simp⟩\n        exact ⟨hx, hx'⟩\n  · have hcard : Nat.card (H : Set G) = Nat.card H' * Nat.card ((H : Set G) \\ (H' : Set G)) := by\n      rw [← Nat.card_prod]\n      refine Nat.card_congr ?_\n      refine Equiv.ofBijective (fun p : H' × ((H : Set G) \\ (H' : Set G)) => (⟨p.1.1 * p.2.1, ?_⟩ : H)) ?_\n      · exact H.mul_mem (h p.1.2) p.2.2.1\n      · constructor\n        · rintro ⟨a, b⟩ ⟨c, d⟩ heq\n          simp only [Subtype.mk.injEq, Subtype.coe_mk] at heq\n          have hb : (b : G) ∈ (H : Set G) \\ (H' : Set G) := b.2\n          have hd : (d : G) ∈ (H : Set G) \\ (H' : Set G) := d.2\n          have hb' : (b : G) ∉ H' := hb.2\n          have hd' : (d : G) ∉ H' := hd.2\n          have h1 : (a : G)⁻¹ * (c : G) = (b : G) * (d : G)⁻¹ := by\n            rw [← heq]\n            group\n          have h2 : (a : G)⁻¹ * (c : G) ∈ H' := H'.mul_mem (H'.inv_mem (h a.2)) (h c.2)\n          have h3 : (b : G) * (d : G)⁻¹ ∈ H' := by\n            rw [← h1]\n            exact h2\n          have h4 : (b : G) ∈ H' := by\n            have := H'.mul_mem h3 (H'.inv_mem (h d.2))\n            simpa using this\n          exact absurd h4 hb'\n        · intro x\n          have hxH : (x : G) ∈ H := x.2\n          by_cases hx' : (x : G) ∈ H'\n          · refine ⟨⟨⟨x, hx'⟩, ⟨1, ?_⟩⟩, ?_⟩\n            · exact ⟨H.one_mem, by simp⟩\n            · simp\n          · refine ⟨⟨⟨1, H'.one_mem⟩, ⟨x, ?_⟩⟩, ?_⟩\n            · exact ⟨hxH, hx'⟩\n            · simp\n    rw [hcard]\n    exact (Nat.mul_comm _ _).symm\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "have := H'.mul_mem h3 (H'.inv_mem (h d.2))\n        simpa using this\n      exact absurd h4 hb'\n    · intro x\n      have hxH : (x : G) ∈ H := x.2\n      by_cases hx' : (x : G) ∈ H'\n      · refine ⟨⟨⟨x, hx'⟩, ⟨1, ?_⟩⟩, ?_⟩\n        · exact ⟨H.one_mem, by simp⟩\n        · simp\n      · refine ⟨⟨⟨1, H'.one_mem⟩, ⟨x, ?_⟩⟩, ?_⟩\n        · exact ⟨hxH, hx'⟩\n        · simp\nrw [hcard]\nexact (Nat.mul_comm _ _).symm",
+      "proof_info": {
+        "chars": 327,
+        "lines": 14,
+        "names": 14,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 0,
+        "compiler_output": "",
+        "build_ms": 0,
+        "check_file": null
+      },
+      "success": false,
+      "checker_error": ""
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1,
+      "lemma": "f363",
+      "condition": "A",
+      "phase": "initial",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/GroupTheory/Complement.lean\nnamespace Subgroup\nopen Function Set\nopen scoped Pointwise\nvariable {G : Type*} [Group G] (H K : Subgroup G) (S T : Set G)\nvariable {H K S T}\nset_option linter.docPrime false in\n```\n\nTheorem statement:\n```lean\ntheorem f363_plain {H' H : Subgroup G} (h : H' ≤ H) :\n    ∃ S : Set G, H' * S = H ∧ Nat.card H' * Nat.card S = Nat.card H := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  classical\n  refine ⟨(H : Set G) \\ (H' : Set G), ?_, ?_⟩\n  · ext x\n    constructor\n    · rintro ⟨y, hy, z, hz, rfl⟩\n      exact H.mul_mem hy (by\n        rcases hz with ⟨hzH, hzH'⟩\n        exact hzH)\n    · intro hx\n      by_cases hx' : x ∈ H'\n      · refine ⟨x, hx', 1, ?_, by simp⟩\n        exact ⟨H.one_mem, by simp⟩\n      · refine ⟨1, H.one_mem, x, ?_, by simp⟩\n        exact ⟨hx, hx'⟩\n  · have hcard : Nat.card (H : Set G) = Nat.card H' * Nat.card ((H : Set G) \\ (H' : Set G)) := by\n      rw [← Nat.card_prod]\n      refine Nat.card_congr ?_\n      refine Equiv.ofBijective (fun p : H' × ((H : Set G) \\ (H' : Set G)) => (⟨p.1.1 * p.2.1, ?_⟩ : H)) ?_\n      · exact H.mul_mem (h p.1.2) p.2.2.1\n      · constructor\n        · rintro ⟨a, b⟩ ⟨c, d⟩ heq\n          simp only [Subtype.mk.injEq, Subtype.coe_mk] at heq\n          have hb : (b : G) ∈ (H : Set G) \\ (H' : Set G) := b.2\n          have hd : (d : G) ∈ (H : Set G) \\ (H' : Set G) := d.2\n          have hb' : (b : G) ∉ H' := hb.2\n          have hd' : (d : G) ∉ H' := hd.2\n          have h1 : (a : G)⁻¹ * (c : G) = (b : G) * (d : G)⁻¹ := by\n            rw [← heq]\n            group\n          have h2 : (a : G)⁻¹ * (c : G) ∈ H' := H'.mul_mem (H'.inv_mem (h a.2)) (h c.2)\n          have h3 : (b : G) * (d : G)⁻¹ ∈ H' := by\n            rw [← h1]\n            exact h2\n          have h4 : (b : G) ∈ H' := by\n            have := H'.mul_mem h3 (H'.inv_mem (h d.2))\n            simpa using this\n          exact absurd h4 hb'\n        · intro x\n          have hxH : (x : G) ∈ H := x.2\n          by_cases hx' : (x : G) ∈ H'\n          · refine ⟨⟨⟨x, hx'⟩, ⟨1, ?_⟩⟩, ?_⟩\n            · exact ⟨H.one_mem, by simp⟩\n            · simp\n          · refine ⟨⟨⟨1, H'.one_mem⟩, ⟨x, ?_⟩⟩, ?_⟩\n            · exact ⟨hxH, hx'⟩\n            · simp\n    rw [hcard]\n    exact (Nat.mul_comm _ _).symm\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 776,
+        "prompt_tokens": 487,
+        "total_tokens": 1263,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.00027587,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.00027587,
+          "upstream_inference_prompt_cost": 4.7726e-05,
+          "upstream_inference_completions_cost": 0.000228144
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 4599,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T02:52:49+00:00",
+  "_batch_compiled": true,
+  "_screening_note": "Batch pre-check not accepted; shadow validation failed."
+}

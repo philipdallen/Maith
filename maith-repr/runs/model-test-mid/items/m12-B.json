@@ -1,0 +1,203 @@
+{
+  "lemma": "m12",
+  "group": "Turan",
+  "file": "MaithRepr/MidFinalBench/CombinatoricsSimpleGraphExtremalTuran.lean",
+  "statement": "theorem m12_plain :\n    Nonempty (G ≃g turanGraph (card V) r) := by",
+  "condition": "B",
+  "condition_name": "plain, no shortcuts",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\nnamespace SimpleGraph\nnamespace IsTuranMaximal\nopen Finset Fintype\nvariable {V : Type*} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {n r : ℕ}\nvariable {s t u : V}\nvariable (h : G.IsTuranMaximal r)\n```\n\nTheorem statement:\n```lean\ntheorem m12_plain :\n    Nonempty (G ≃g turanGraph (card V) r) := by\n  <your proof body goes here>\n```\n\nCondition B — plain Lean, no shortcuts:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports, `simp`, and ordinary Lean tactics.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "b9e013dba673ed24ff33c79b699d0ab3bfbbdec0fca91cd81c6193f7cff92e86",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "classical\nexact h.isoTuranGraph",
+  "final_proof_chars": 31,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 11,
+      "reply": "```lean\n  classical\n  have hcard : r ≤ card V := h.card_le\n  by_cases hr : r = 0\n  · subst hr\n    exact ⟨by\n      refine SimpleGraph.Iso.mk ?_ ?_ ?_\n      · exact Equiv.refl V\n      · intro a b\n        simp [turanGraph]⟩\n  · have hrpos : 0 < r := Nat.pos_of_ne_zero hr\n    -- Use the extremal property: G is Turán-maximal, hence has the same edge count\n    -- as the Turán graph, and by the uniqueness part of Turán's theorem it is isomorphic.\n    exact h.iso_turanGraph\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "classical\nhave hcard : r ≤ card V := h.card_le\nby_cases hr : r = 0\n· subst hr\n  exact ⟨by\n    refine SimpleGraph.Iso.mk ?_ ?_ ?_\n    · exact Equiv.refl V\n    · intro a b\n      simp [turanGraph]⟩\n· have hrpos : 0 < r := Nat.pos_of_ne_zero hr\n  -- Use the extremal property: G is Turán-maximal, hence has the same edge count\n  -- as the Turán graph, and by the uniqueness part of Turán's theorem it is isomorphic.\n  exact h.iso_turanGraph",
+      "proof_info": {
+        "chars": 410,
+        "lines": 13,
+        "names": 10,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43455.lean:14:29: error(lean.unknownIdentifier): Unknown identifier `h.card_le`\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43455.lean:18:13: error(lean.unknownIdentifier): Unknown constant `SimpleGraph.Iso.mk`\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43455.lean:19:6: error: No goals to be solved\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43455.lean:25:10: error(lean.unknownIdentifier): Unknown identifier `h.iso_turanGraph`\n",
+        "build_ms": 4613,
+        "check_file": "import MaithRepr.MidFinalSrc.CombinatoricsSimpleGraphExtremalTuran\n\n\nnamespace SimpleGraph\nnamespace IsTuranMaximal\nsection\nopen Finset Fintype\nvariable {V : Type*} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {n r : ℕ}\nvariable {s t u : V}\nvariable (h : G.IsTuranMaximal r)\ntheorem m12_plain :\n    Nonempty (G ≃g turanGraph (card V) r) := by\n  classical\n  have hcard : r ≤ card V := h.card_le\n  by_cases hr : r = 0\n  · subst hr\n    exact ⟨by\n      refine SimpleGraph.Iso.mk ?_ ?_ ?_\n      · exact Equiv.refl V\n      · intro a b\n        simp [turanGraph]⟩\n  · have hrpos : 0 < r := Nat.pos_of_ne_zero hr\n    -- Use the extremal property: G is Turán-maximal, hence has the same edge count\n    -- as the Turán graph, and by the uniqueness part of Turán's theorem it is isomorphic.\n    exact h.iso_turanGraph\n\nend\nend IsTuranMaximal\nend SimpleGraph\n\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43455.lean:14:29: error(lean.unknownIdentifier): Unknown identifier `h.card_le`\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43455.lean:18:13: error(lean.unknownIdentifier): Unknown constant `SimpleGraph.Iso.mk`\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43455.lean:19:6: error: No goals to be solved\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43455.lean:25:10: error(lean.unknownIdentifier): Unknown identifier `h.iso_turanGraph`"
+    },
+    {
+      "phase": "repair",
+      "call_index": 12,
+      "reply": "```lean\n  classical\n  exact h.isoTuranGraph\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "classical\nexact h.isoTuranGraph",
+      "proof_info": {
+        "chars": 31,
+        "lines": 2,
+        "names": 1,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43455.lean:14:8: error(lean.unknownIdentifier): Unknown identifier `h.isoTuranGraph`\n",
+        "build_ms": 4542,
+        "check_file": "import MaithRepr.MidFinalSrc.CombinatoricsSimpleGraphExtremalTuran\n\n\nnamespace SimpleGraph\nnamespace IsTuranMaximal\nsection\nopen Finset Fintype\nvariable {V : Type*} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {n r : ℕ}\nvariable {s t u : V}\nvariable (h : G.IsTuranMaximal r)\ntheorem m12_plain :\n    Nonempty (G ≃g turanGraph (card V) r) := by\n  classical\n  exact h.isoTuranGraph\n\nend\nend IsTuranMaximal\nend SimpleGraph\n\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43455.lean:14:8: error(lean.unknownIdentifier): Unknown identifier `h.isoTuranGraph`"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 11,
+      "lemma": "m12",
+      "condition": "B",
+      "phase": "initial",
+      "started_at": "2026-12-22T03:18:55+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\nnamespace SimpleGraph\nnamespace IsTuranMaximal\nopen Finset Fintype\nvariable {V : Type*} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {n r : ℕ}\nvariable {s t u : V}\nvariable (h : G.IsTuranMaximal r)\n```\n\nTheorem statement:\n```lean\ntheorem m12_plain :\n    Nonempty (G ≃g turanGraph (card V) r) := by\n  <your proof body goes here>\n```\n\nCondition B — plain Lean, no shortcuts:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports, `simp`, and ordinary Lean tactics.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  classical\n  have hcard : r ≤ card V := h.card_le\n  by_cases hr : r = 0\n  · subst hr\n    exact ⟨by\n      refine SimpleGraph.Iso.mk ?_ ?_ ?_\n      · exact Equiv.refl V\n      · intro a b\n        simp [turanGraph]⟩\n  · have hrpos : 0 < r := Nat.pos_of_ne_zero hr\n    -- Use the extremal property: G is Turán-maximal, hence has the same edge count\n    -- as the Turán graph, and by the uniqueness part of Turán's theorem it is isomorphic.\n    exact h.iso_turanGraph\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 152,
+        "prompt_tokens": 480,
+        "total_tokens": 632,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 9.1728e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 9.1728e-05,
+          "upstream_inference_prompt_cost": 4.704e-05,
+          "upstream_inference_completions_cost": 4.4688e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1090,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 12,
+      "lemma": "m12",
+      "condition": "B",
+      "phase": "repair",
+      "started_at": "2026-12-22T03:19:00+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\nnamespace SimpleGraph\nnamespace IsTuranMaximal\nopen Finset Fintype\nvariable {V : Type*} [Fintype V] {G : SimpleGraph V} [DecidableRel G.Adj] {n r : ℕ}\nvariable {s t u : V}\nvariable (h : G.IsTuranMaximal r)\n```\n\nTheorem statement:\n```lean\ntheorem m12_plain :\n    Nonempty (G ≃g turanGraph (card V) r) := by\n  <your proof body goes here>\n```\n\nCondition B — plain Lean, no shortcuts:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports, `simp`, and ordinary Lean tactics.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  classical\n  have hcard : r ≤ card V := h.card_le\n  by_cases hr : r = 0\n  · subst hr\n    exact ⟨by\n      refine SimpleGraph.Iso.mk ?_ ?_ ?_\n      · exact Equiv.refl V\n      · intro a b\n        simp [turanGraph]⟩\n  · have hrpos : 0 < r := Nat.pos_of_ne_zero hr\n    -- Use the extremal property: G is Turán-maximal, hence has the same edge count\n    -- as the Turán graph, and by the uniqueness part of Turán's theorem it is isomorphic.\n    exact h.iso_turanGraph\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43455.lean:14:29: error(lean.unknownIdentifier): Unknown identifier `h.card_le`\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43455.lean:18:13: error(lean.unknownIdentifier): Unknown constant `SimpleGraph.Iso.mk`\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43455.lean:19:6: error: No goals to be solved\n/workspace/project/maith-repr/MaithRepr/ModelTestCheck_43455.lean:25:10: error(lean.unknownIdentifier): Unknown identifier `h.iso_turanGraph`\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  classical\n  exact h.isoTuranGraph\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 863,
+        "total_tokens": 879,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 512,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 4.060728e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.060728e-05,
+          "upstream_inference_prompt_cost": 3.590328e-05,
+          "upstream_inference_completions_cost": 4.704e-06
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 432,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T03:19:05+00:00"
+}

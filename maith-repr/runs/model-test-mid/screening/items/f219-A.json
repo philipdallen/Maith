@@ -1,0 +1,112 @@
+{
+  "lemma": "f219",
+  "group": "Paths",
+  "file": "MaithRepr/FastBench/CombinatoricsSimpleGraphPaths.lean",
+  "statement": "theorem f219_plain [Fintype G.edgeSet] {u v : V}\n    {w : G.Walk u v} (h : w.IsTrail) : w.length ≤ G.edgeFinset.card := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/SimpleGraph/Paths.lean\nnamespace SimpleGraph\nnamespace Walk\nopen Function\nuniverse u v w\nvariable {V : Type u} {V' : Type v}\nvariable (G : SimpleGraph V) (G' : SimpleGraph V')\nvariable {G G'} {u u' v w : V} {p : G.Walk u v} {f : G →g G'}\n```\n\nTheorem statement:\n```lean\ntheorem f219_plain [Fintype G.edgeSet] {u v : V}\n    {w : G.Walk u v} (h : w.IsTrail) : w.length ≤ G.edgeFinset.card := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "56a2a16d748707e18687b88f19dec4a6ae8d77fccbee3fdb5a42d1dc2282ea3f",
+  "one_shot_success": false,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 0,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "rw [List.toFinset_card_of_nodup (hnodup.tail), List.length_tail, hlen]\ncalc w.length = w.support.tail.toFinset.card := hcard.symm\n  _ ≤ G.edgeFinset.card := Finset.card_le_card hsub",
+  "final_proof_chars": 179,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1,
+      "reply": "```lean\n  have hnodup : w.support.Nodup := h.support_nodup\n  have hlen : w.length = w.support.length - 1 := by\n    rw [← List.length_tail, w.support_tail]\n  have hsub : w.support.tail.toFinset ⊆ G.edgeFinset := by\n    intro e he\n    simp only [List.mem_toFinset, List.mem_tail] at he\n    obtain ⟨i, hi, rfl⟩ := List.getElem_mem he\n    exact G.mem_edgeFinset.mpr (w.edges.getElem_mem i)\n  have hcard : w.support.tail.toFinset.card = w.length := by\n    rw [List.toFinset_card_of_nodup (hnodup.tail), List.length_tail, hlen]\n  calc w.length = w.support.tail.toFinset.card := hcard.symm\n    _ ≤ G.edgeFinset.card := Finset.card_le_card hsub\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [List.toFinset_card_of_nodup (hnodup.tail), List.length_tail, hlen]\ncalc w.length = w.support.tail.toFinset.card := hcard.symm\n  _ ≤ G.edgeFinset.card := Finset.card_le_card hsub",
+      "proof_info": {
+        "chars": 179,
+        "lines": 3,
+        "names": 9,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 0,
+        "compiler_output": "",
+        "build_ms": 0,
+        "check_file": null
+      },
+      "success": false,
+      "checker_error": ""
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1,
+      "lemma": "f219",
+      "condition": "A",
+      "phase": "initial",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/SimpleGraph/Paths.lean\nnamespace SimpleGraph\nnamespace Walk\nopen Function\nuniverse u v w\nvariable {V : Type u} {V' : Type v}\nvariable (G : SimpleGraph V) (G' : SimpleGraph V')\nvariable {G G'} {u u' v w : V} {p : G.Walk u v} {f : G →g G'}\n```\n\nTheorem statement:\n```lean\ntheorem f219_plain [Fintype G.edgeSet] {u v : V}\n    {w : G.Walk u v} (h : w.IsTrail) : w.length ≤ G.edgeFinset.card := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  have hnodup : w.support.Nodup := h.support_nodup\n  have hlen : w.length = w.support.length - 1 := by\n    rw [← List.length_tail, w.support_tail]\n  have hsub : w.support.tail.toFinset ⊆ G.edgeFinset := by\n    intro e he\n    simp only [List.mem_toFinset, List.mem_tail] at he\n    obtain ⟨i, hi, rfl⟩ := List.getElem_mem he\n    exact G.mem_edgeFinset.mpr (w.edges.getElem_mem i)\n  have hcard : w.support.tail.toFinset.card = w.length := by\n    rw [List.toFinset_card_of_nodup (hnodup.tail), List.length_tail, hlen]\n  calc w.length = w.support.tail.toFinset.card := hcard.symm\n    _ ≤ G.edgeFinset.card := Finset.card_le_card hsub\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 229,
+        "prompt_tokens": 514,
+        "total_tokens": 743,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.000117698,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.000117698,
+          "upstream_inference_prompt_cost": 5.0372e-05,
+          "upstream_inference_completions_cost": 6.7326e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1283,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T02:52:49+00:00",
+  "_batch_compiled": true,
+  "_screening_note": "Batch pre-check not accepted; shadow validation failed."
+}

@@ -1,0 +1,112 @@
+{
+  "lemma": "f109",
+  "group": "Group",
+  "file": "MaithRepr/FastBench/AlgebraOrderIntervalSetGroup.lean",
+  "statement": "theorem f109_plain :\n    Pairwise (Disjoint on fun n : ℤ => Ico (a * b ^ n) (a * b ^ (n + 1))) := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Algebra/Order/Interval/Set/Group.lean\nnamespace Set\nopen scoped Function -- required for scoped `on` notation\nvariable {α : Type*}\nvariable [CommGroup α] [PartialOrder α] [IsOrderedMonoid α] (a b : α)\n```\n\nTheorem statement:\n```lean\ntheorem f109_plain :\n    Pairwise (Disjoint on fun n : ℤ => Ico (a * b ^ n) (a * b ^ (n + 1))) := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "70cbffc43af6e6ca4582154ec9798bf6b4899b20ff99c21401465c41f81b0dc2",
+  "one_shot_success": false,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 0,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "exact mul_le_mul_left' h1 a\nlinarith [hx2.2, hx1.1]",
+  "final_proof_chars": 51,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1,
+      "reply": "```lean\n  intro m n hmn\n  rw [Function.onFun]\n  rcases lt_or_gt_of_ne hmn with h | h\n  · rw [Set.disjoint_left]\n    intro x hx1 hx2\n    simp only [mem_Ico] at hx1 hx2\n    have h1 : b ^ (m + 1) ≤ b ^ n := by\n      rw [← zpow_le_zpow_iff_right (by positivity : (0:α) < b)]\n      exact_mod_cast h\n    have h2 : a * b ^ (m + 1) ≤ a * b ^ n := by\n      exact mul_le_mul_left' h1 a\n    linarith [hx1.2, hx2.1]\n  · rw [Set.disjoint_left]\n    intro x hx1 hx2\n    simp only [mem_Ico] at hx1 hx2\n    have h1 : b ^ (n + 1) ≤ b ^ m := by\n      rw [← zpow_le_zpow_iff_right (by positivity : (0:α) < b)]\n      exact_mod_cast h\n    have h2 : a * b ^ (n + 1) ≤ a * b ^ m := by\n      exact mul_le_mul_left' h1 a\n    linarith [hx2.2, hx1.1]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "exact mul_le_mul_left' h1 a\nlinarith [hx2.2, hx1.1]",
+      "proof_info": {
+        "chars": 51,
+        "lines": 2,
+        "names": 3,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 0,
+        "compiler_output": "",
+        "build_ms": 0,
+        "check_file": null
+      },
+      "success": false,
+      "checker_error": ""
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1,
+      "lemma": "f109",
+      "condition": "A",
+      "phase": "initial",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Algebra/Order/Interval/Set/Group.lean\nnamespace Set\nopen scoped Function -- required for scoped `on` notation\nvariable {α : Type*}\nvariable [CommGroup α] [PartialOrder α] [IsOrderedMonoid α] (a b : α)\n```\n\nTheorem statement:\n```lean\ntheorem f109_plain :\n    Pairwise (Disjoint on fun n : ℤ => Ico (a * b ^ n) (a * b ^ (n + 1))) := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  intro m n hmn\n  rw [Function.onFun]\n  rcases lt_or_gt_of_ne hmn with h | h\n  · rw [Set.disjoint_left]\n    intro x hx1 hx2\n    simp only [mem_Ico] at hx1 hx2\n    have h1 : b ^ (m + 1) ≤ b ^ n := by\n      rw [← zpow_le_zpow_iff_right (by positivity : (0:α) < b)]\n      exact_mod_cast h\n    have h2 : a * b ^ (m + 1) ≤ a * b ^ n := by\n      exact mul_le_mul_left' h1 a\n    linarith [hx1.2, hx2.1]\n  · rw [Set.disjoint_left]\n    intro x hx1 hx2\n    simp only [mem_Ico] at hx1 hx2\n    have h1 : b ^ (n + 1) ≤ b ^ m := by\n      rw [← zpow_le_zpow_iff_right (by positivity : (0:α) < b)]\n      exact_mod_cast h\n    have h2 : a * b ^ (n + 1) ≤ a * b ^ m := by\n      exact mul_le_mul_left' h1 a\n    linarith [hx2.2, hx1.1]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 316,
+        "prompt_tokens": 475,
+        "total_tokens": 791,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.000139454,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.000139454,
+          "upstream_inference_prompt_cost": 4.655e-05,
+          "upstream_inference_completions_cost": 9.2904e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1460,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T02:52:49+00:00",
+  "_batch_compiled": true,
+  "_screening_note": "Batch pre-check not accepted; shadow validation failed."
+}

@@ -1,0 +1,112 @@
+{
+  "lemma": "f465",
+  "group": "Archimedean",
+  "file": "MaithRepr/FastBench/OrderSuccPredArchimedean.lean",
+  "statement": "theorem f465_plain (hs : s.OrdConnected)\n    (hf : ∀ a, ¬ IsMin a → a ∈ s → pred a ∈ s → f (pred a) ≤ f a) : MonotoneOn f s := by",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/SuccPred/Archimedean.lean\nopen Order Function\nvariable {α β : Type*}\nvariable {α β : Type*} [PartialOrder α] [Preorder β]\nvariable [PredOrder α] [IsPredArchimedean α] {s : Set α} {f : α → β}\n```\n\nTheorem statement:\n```lean\ntheorem f465_plain (hs : s.OrdConnected)\n    (hf : ∀ a, ¬ IsMin a → a ∈ s → pred a ∈ s → f (pred a) ≤ f a) : MonotoneOn f s := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "446b678cf5545da1cc8ff1c61736fd30e6beb604bd71a704d376ace7e00fb62c",
+  "one_shot_success": false,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 0,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "rcases eq_or_lt_of_le hz.1 with rfl | hlt\n          · rfl\n          · exact absurd (isMin_iff.2 (fun w hw => by\n              rcases le_iff_eq_or_lt.1 hw with rfl | hw'\n              · rfl\n              · exact absurd hw' (not_lt_of_ge hz.1))) hmin\n        subst this\n        exact hz' le_rfl\n      have hpred := hstep z hz hzmin (hpred_mem z hz hzmin)\n      have hpred_lt : pred z < z := pred_lt (lt_of_le_of_ne hz.1 (Ne.symm (by\n        intro hzx\n        subst hzx\n        exact hz' le_rfl)))\n      have hpred_mem' : pred z ∈ Set.Icc x y := hpred_mem z hz hzmin\n      have := hchain (pred z) hpred_mem'\n      linarith\n    exact hchain y ⟨hxy, le_rfl⟩\n  exact hlt hle\nexact h (hmono a ha b hb hab)",
+  "final_proof_chars": 560,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1,
+      "reply": "```lean\n  intro a ha b hb hab\n  by_contra h\n  push_neg at h\n  have hmono : ∀ x ∈ s, ∀ y ∈ s, x ≤ y → f x ≤ f y := by\n    intro x hx y hy hxy\n    by_contra hxy'\n    push_neg at hxy'\n    have hsub : Set.Icc x y ⊆ s := hs.out hx hy hxy\n    have hstep : ∀ z ∈ Set.Icc x y, ¬ IsMin z → pred z ∈ Set.Icc x y → f (pred z) ≤ f z := by\n      intro z hz hzmin hpred\n      exact hf z hzmin (hsub hz) (hsub hpred)\n    have hle : f x ≤ f y := by\n      by_contra hlt\n      push_neg at hlt\n      have hpred_mem : ∀ z ∈ Set.Icc x y, ¬ IsMin z → pred z ∈ Set.Icc x y := by\n        intro z hz hzmin\n        refine ⟨?_, ?_⟩\n        · rcases eq_or_lt_of_le hz.1 with rfl | hlt'\n          · exact absurd (isMin_iff.2 (fun w hw => by\n              rcases le_iff_eq_or_lt.1 hw with rfl | hw'\n              · rfl\n              · exact absurd hw' (not_lt_of_ge hz.1))) hzmin\n          · exact le_of_lt (pred_lt hlt')\n        · exact le_trans (pred_le z) hz.2\n      have hchain : ∀ z ∈ Set.Icc x y, f x ≤ f z := by\n        intro z hz\n        by_contra hz'\n        push_neg at hz'\n        have hzmin : ¬ IsMin z := by\n          intro hmin\n          have : z = x := by\n            rcases eq_or_lt_of_le hz.1 with rfl | hlt\n            · rfl\n            · exact absurd (isMin_iff.2 (fun w hw => by\n                rcases le_iff_eq_or_lt.1 hw with rfl | hw'\n                · rfl\n                · exact absurd hw' (not_lt_of_ge hz.1))) hmin\n          subst this\n          exact hz' le_rfl\n        have hpred := hstep z hz hzmin (hpred_mem z hz hzmin)\n        have hpred_lt : pred z < z := pred_lt (lt_of_le_of_ne hz.1 (Ne.symm (by\n          intro hzx\n          subst hzx\n          exact hz' le_rfl)))\n        have hpred_mem' : pred z ∈ Set.Icc x y := hpred_mem z hz hzmin\n        have := hchain (pred z) hpred_mem'\n        linarith\n      exact hchain y ⟨hxy, le_rfl⟩\n    exact hlt hle\n  exact h (hmono a ha b hb hab)\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rcases eq_or_lt_of_le hz.1 with rfl | hlt\n          · rfl\n          · exact absurd (isMin_iff.2 (fun w hw => by\n              rcases le_iff_eq_or_lt.1 hw with rfl | hw'\n              · rfl\n              · exact absurd hw' (not_lt_of_ge hz.1))) hmin\n        subst this\n        exact hz' le_rfl\n      have hpred := hstep z hz hzmin (hpred_mem z hz hzmin)\n      have hpred_lt : pred z < z := pred_lt (lt_of_le_of_ne hz.1 (Ne.symm (by\n        intro hzx\n        subst hzx\n        exact hz' le_rfl)))\n      have hpred_mem' : pred z ∈ Set.Icc x y := hpred_mem z hz hzmin\n      have := hchain (pred z) hpred_mem'\n      linarith\n    exact hchain y ⟨hxy, le_rfl⟩\n  exact hlt hle\nexact h (hmono a ha b hb hab)",
+      "proof_info": {
+        "chars": 560,
+        "lines": 19,
+        "names": 19,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 0,
+        "compiler_output": "",
+        "build_ms": 0,
+        "check_file": null
+      },
+      "success": false,
+      "checker_error": ""
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1,
+      "lemma": "f465",
+      "condition": "A",
+      "phase": "initial",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/SuccPred/Archimedean.lean\nopen Order Function\nvariable {α β : Type*}\nvariable {α β : Type*} [PartialOrder α] [Preorder β]\nvariable [PredOrder α] [IsPredArchimedean α] {s : Set α} {f : α → β}\n```\n\nTheorem statement:\n```lean\ntheorem f465_plain (hs : s.OrdConnected)\n    (hf : ∀ a, ¬ IsMin a → a ∈ s → pred a ∈ s → f (pred a) ≤ f a) : MonotoneOn f s := by\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  intro a ha b hb hab\n  by_contra h\n  push_neg at h\n  have hmono : ∀ x ∈ s, ∀ y ∈ s, x ≤ y → f x ≤ f y := by\n    intro x hx y hy hxy\n    by_contra hxy'\n    push_neg at hxy'\n    have hsub : Set.Icc x y ⊆ s := hs.out hx hy hxy\n    have hstep : ∀ z ∈ Set.Icc x y, ¬ IsMin z → pred z ∈ Set.Icc x y → f (pred z) ≤ f z := by\n      intro z hz hzmin hpred\n      exact hf z hzmin (hsub hz) (hsub hpred)\n    have hle : f x ≤ f y := by\n      by_contra hlt\n      push_neg at hlt\n      have hpred_mem : ∀ z ∈ Set.Icc x y, ¬ IsMin z → pred z ∈ Set.Icc x y := by\n        intro z hz hzmin\n        refine ⟨?_, ?_⟩\n        · rcases eq_or_lt_of_le hz.1 with rfl | hlt'\n          · exact absurd (isMin_iff.2 (fun w hw => by\n              rcases le_iff_eq_or_lt.1 hw with rfl | hw'\n              · rfl\n              · exact absurd hw' (not_lt_of_ge hz.1))) hzmin\n          · exact le_of_lt (pred_lt hlt')\n        · exact le_trans (pred_le z) hz.2\n      have hchain : ∀ z ∈ Set.Icc x y, f x ≤ f z := by\n        intro z hz\n        by_contra hz'\n        push_neg at hz'\n        have hzmin : ¬ IsMin z := by\n          intro hmin\n          have : z = x := by\n            rcases eq_or_lt_of_le hz.1 with rfl | hlt\n            · rfl\n            · exact absurd (isMin_iff.2 (fun w hw => by\n                rcases le_iff_eq_or_lt.1 hw with rfl | hw'\n                · rfl\n                · exact absurd hw' (not_lt_of_ge hz.1))) hmin\n          subst this\n          exact hz' le_rfl\n        have hpred := hstep z hz hzmin (hpred_mem z hz hzmin)\n        have hpred_lt : pred z < z := pred_lt (lt_of_le_of_ne hz.1 (Ne.symm (by\n          intro hzx\n          subst hzx\n          exact hz' le_rfl)))\n        have hpred_mem' : pred z ∈ Set.Icc x y := hpred_mem z hz hzmin\n        have := hchain (pred z) hpred_mem'\n        linarith\n      exact hchain y ⟨hxy, le_rfl⟩\n    exact hlt hle\n  exact h (hmono a ha b hb hab)\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 705,
+        "prompt_tokens": 494,
+        "total_tokens": 1199,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.000255682,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.000255682,
+          "upstream_inference_prompt_cost": 4.8412e-05,
+          "upstream_inference_completions_cost": 0.00020727
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 3345,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T02:52:49+00:00",
+  "_batch_compiled": true,
+  "_screening_note": "Batch pre-check not accepted; shadow validation failed."
+}
