@@ -54,6 +54,14 @@ else
   bad "construct checks did not compile"
 fi
 
+step "layer usage control (tests/LayerUsageControl.lean)"
+if python3 tools/mid3_layer_control.py >/tmp/maith_layer_control.log 2>&1; then
+  ok "all five constructs compile with import; no-import copy fails"
+else
+  tail -30 /tmp/maith_layer_control.log
+  bad "layer usage control failed"
+fi
+
 step "diagnostics (tests/Diagnostics.lean must fail with four messages)"
 if lake env lean tests/Diagnostics.lean >/tmp/maith_diag.log 2>&1; then
   bad "Diagnostics.lean compiled; it should fail"

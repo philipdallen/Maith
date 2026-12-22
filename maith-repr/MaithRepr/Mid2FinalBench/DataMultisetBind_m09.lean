@@ -1,4 +1,7 @@
+import MaithRepr.Basic
 import MaithRepr.Mid2FinalSrc.DataMultisetBind
+
+open MaithRepr.R
 
 universe v
 variable {α : Type*} {β : Type v} {γ δ : Type*}

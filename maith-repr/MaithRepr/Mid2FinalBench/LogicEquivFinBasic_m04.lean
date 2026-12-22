@@ -1,4 +1,7 @@
+import MaithRepr.Basic
 import MaithRepr.Mid2FinalSrc.LogicEquivFinBasic
+
+open MaithRepr.R
 
 universe u
 variable {m n : ℕ}

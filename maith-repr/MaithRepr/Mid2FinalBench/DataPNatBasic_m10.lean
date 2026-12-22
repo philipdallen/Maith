@@ -1,4 +1,7 @@
+import MaithRepr.Basic
 import MaithRepr.Mid2FinalSrc.DataPNatBasic
+
+open MaithRepr.R
 
 namespace PNat
 open Nat

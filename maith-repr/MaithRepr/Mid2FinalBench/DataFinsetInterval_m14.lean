@@ -1,4 +1,7 @@
+import MaithRepr.Basic
 import MaithRepr.Mid2FinalSrc.DataFinsetInterval
+
+open MaithRepr.R
 
 variable {α β : Type*}
 namespace Finset

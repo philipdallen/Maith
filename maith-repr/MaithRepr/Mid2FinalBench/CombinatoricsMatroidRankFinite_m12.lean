@@ -1,4 +1,7 @@
+import MaithRepr.Basic
 import MaithRepr.Mid2FinalSrc.CombinatoricsMatroidRankFinite
+
+open MaithRepr.R
 
 variable {α : Type*} {M : Matroid α} {X Y I : Set α} {e : α}
 open Set

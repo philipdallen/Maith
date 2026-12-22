@@ -83,10 +83,10 @@ _tmp_counter = 0
 _tmp_lock = threading.Lock()
 
 
-def compile_proof(lemma: dict, proof: str, timeout: int = 180) -> dict:
+def compile_proof(lemma: dict, proof: str, timeout: int = 180, condition: str | None = None) -> dict:
     global _tmp_counter
     try:
-        check_text = mt.make_check_file(lemma, proof)
+        check_text = mt.make_check_file(lemma, proof, include_layer=condition in ('C', 'C2'))
         tmp_dir = ROOT / 'MaithRepr' / 'Mid2Tmp'
         tmp_dir.mkdir(parents=True, exist_ok=True)
         with _tmp_lock:
@@ -155,7 +155,7 @@ def run_attempt(client, spec, lemma, condition, messages, phase, call_counter):
     compile_result = {'compile_attempted': False, 'compile_success': False, 'compiler_returncode': None,
                       'compiler_output': '', 'build_ms': 0, 'check_file': None}
     if not validation_errors and proof is not None:
-        compile_result = compile_proof(lemma, proof)
+        compile_result = compile_proof(lemma, proof, condition=condition)
     success = bool(reply.get('ok') and proof is not None and not validation_errors and compile_result.get('compile_success'))
     error_text = ('\n'.join(validation_errors) if validation_errors
                   else mt.clean_compiler_error(compile_result.get('compiler_output', '')))
@@ -394,7 +394,7 @@ def run_phase(phase, candidates_path, resume, only, conditions, jobs, limit, out
     # load all items from disk (including prior) in canonical order
     all_items = []
     for l in spec['lemmas']:
-        for c in (COND_ORDER if phase == 'final' else ['A']):
+        for c in conds:
             p = out_dir / 'items' / f"{l['id']}-{c}.json"
             if p.exists():
                 all_items.append(json.loads(p.read_text(encoding='utf-8')))
@@ -405,7 +405,7 @@ def run_phase(phase, candidates_path, resume, only, conditions, jobs, limit, out
             n += 1
             call['call_index'] = n
             att['call_index'] = n
-    summary = write_outputs(out_dir, all_items, spec, COND_ORDER if phase == 'final' else ['A'], phase)
+    summary = write_outputs(out_dir, all_items, spec, conds, phase)
     print('done:', json.dumps(summary['per_condition'], ensure_ascii=False), flush=True)
     return 0
 

@@ -1,4 +1,7 @@
+import MaithRepr.Basic
 import MaithRepr.Mid2FinalSrc.DataNatSqrt
+
+open MaithRepr.R
 
 namespace Nat
 variable {m n a : ℕ}
