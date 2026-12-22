@@ -1,0 +1,203 @@
+{
+  "lemma": "p0841",
+  "group": "List",
+  "file": "MaithRepr/Mid2Bench/DataListInsertIdx_p0841.lean",
+  "statement": "theorem p0841_plain (l : List α) (x : α) (n : ℕ) (hn : n ≤ l.length)\n    (hn' : n < (l.insertIdx n x).length :=\n      (by rwa [length_insertIdx_of_le_length hn, Nat.lt_succ_iff])) :\n    (l.insertIdx n x).get ⟨n, hn'⟩ = x",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/List/InsertIdx.lean\nopen Function\nopen Nat hiding one_pos\nnamespace List\nuniverse u v\nvariable {α : Type u} {β : Type v}\nvariable {a : α}\n```\n\nTheorem statement:\n```lean\ntheorem p0841_plain (l : List α) (x : α) (n : ℕ) (hn : n ≤ l.length)\n    (hn' : n < (l.insertIdx n x).length :=\n      (by rwa [length_insertIdx_of_le_length hn, Nat.lt_succ_iff])) :\n    (l.insertIdx n x).get ⟨n, hn'⟩ = x\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "d07a4b76f19effbe83fc272c02178c2913720cb1b83e9b8b4e88fa479a972d18",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": true,
+  "final_success": true,
+  "edit_count": 1,
+  "accepted_phase": "repair",
+  "accepted_proof": "induction l generalizing n with\n| nil =>\n  simp at hn\n  subst hn\n  simp [List.insertIdx]\n| cons a l ih =>\n  cases n with\n  | zero => simp [List.insertIdx]\n  | succ n =>\n    simp only [List.insertIdx, List.get_cons_succ]\n    apply ih\n    simpa using hn",
+  "accepted_proof_chars": 227,
+  "final_proof": "induction l generalizing n with\n| nil =>\n  simp at hn\n  subst hn\n  simp [List.insertIdx]\n| cons a l ih =>\n  cases n with\n  | zero => simp [List.insertIdx]\n  | succ n =>\n    simp only [List.insertIdx, List.get_cons_succ]\n    apply ih\n    simpa using hn",
+  "final_proof_chars": 227,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1153,
+      "reply": "```lean\n  rw [get_insertIdx]\n  simp [hn]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [get_insertIdx]\nsimp [hn]",
+      "proof_info": {
+        "chars": 28,
+        "lines": 2,
+        "names": 1,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1135.lean:14:6: error(lean.unknownIdentifier): Unknown identifier `get_insertIdx`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1135.lean:13:42: error: unsolved goals\nα : Type u\nl : List α\nx : α\nn : ℕ\nhn : n ≤ l.length\nhn' : n < (l.insertIdx n x).length\n⊢ (l.insertIdx n x).get ⟨n, hn'⟩ = x\n",
+        "build_ms": 2345,
+        "check_file": "import MaithRepr.Mid2Shadow.DataListInsertIdx\n\nopen Function\nopen Nat hiding one_pos\nnamespace List\nuniverse u v\nvariable {α : Type u} {β : Type v}\nvariable {a : α}\n\ntheorem p0841_plain (l : List α) (x : α) (n : ℕ) (hn : n ≤ l.length)\n    (hn' : n < (l.insertIdx n x).length :=\n      (by rwa [length_insertIdx_of_le_length hn, Nat.lt_succ_iff])) :\n    (l.insertIdx n x).get ⟨n, hn'⟩ = x := by\n  rw [get_insertIdx]\n  simp [hn]\nend List\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1135.lean:14:6: error(lean.unknownIdentifier): Unknown identifier `get_insertIdx`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1135.lean:13:42: error: unsolved goals\nα : Type u\nl : List α\nx : α\nn : ℕ\nhn : n ≤ l.length\nhn' : n < (l.insertIdx n x).length\n⊢ (l.insertIdx n x).get ⟨n, hn'⟩ = x"
+    },
+    {
+      "phase": "repair",
+      "call_index": 1154,
+      "reply": "```lean\n  induction l generalizing n with\n  | nil =>\n    simp at hn\n    subst hn\n    simp [List.insertIdx]\n  | cons a l ih =>\n    cases n with\n    | zero => simp [List.insertIdx]\n    | succ n =>\n      simp only [List.insertIdx, List.get_cons_succ]\n      apply ih\n      simpa using hn\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "induction l generalizing n with\n| nil =>\n  simp at hn\n  subst hn\n  simp [List.insertIdx]\n| cons a l ih =>\n  cases n with\n  | zero => simp [List.insertIdx]\n  | succ n =>\n    simp only [List.insertIdx, List.get_cons_succ]\n    apply ih\n    simpa using hn",
+      "proof_info": {
+        "chars": 227,
+        "lines": 12,
+        "names": 4,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": true,
+        "compiler_returncode": 0,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1138.lean:18:10: warning: This simp argument is unused:\n  List.insertIdx\n\nHint: Omit it from the simp argument list.\n  simp ̵[̵L̵i̵s̵t̵.̵i̵n̵s̵e̵r̵t̵I̵d̵x̵]̵\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1138.lean:21:20: warning: This simp argument is unused:\n  List.insertIdx\n\nHint: Omit it from the simp argument list.\n  simp ̵[̵L̵i̵s̵t̵.̵i̵n̵s̵e̵r̵t̵I̵d̵x̵]̵\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1138.lean:23:33: warning: This simp argument is unused:\n  List.get_cons_succ\n\nHint: Omit it from the simp argument list.\n  simp only [List.insertIdx,̵ ̵L̵i̵s̵t̵.̵g̵e̵t̵_̵c̵o̵n̵s̵_̵s̵u̵c̵c̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+        "build_ms": 2384,
+        "check_file": "import MaithRepr.Mid2Shadow.DataListInsertIdx\n\nopen Function\nopen Nat hiding one_pos\nnamespace List\nuniverse u v\nvariable {α : Type u} {β : Type v}\nvariable {a : α}\n\ntheorem p0841_plain (l : List α) (x : α) (n : ℕ) (hn : n ≤ l.length)\n    (hn' : n < (l.insertIdx n x).length :=\n      (by rwa [length_insertIdx_of_le_length hn, Nat.lt_succ_iff])) :\n    (l.insertIdx n x).get ⟨n, hn'⟩ = x := by\n  induction l generalizing n with\n  | nil =>\n    simp at hn\n    subst hn\n    simp [List.insertIdx]\n  | cons a l ih =>\n    cases n with\n    | zero => simp [List.insertIdx]\n    | succ n =>\n      simp only [List.insertIdx, List.get_cons_succ]\n      apply ih\n      simpa using hn\nend List\n"
+      },
+      "success": true,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1138.lean:18:10: warning: This simp argument is unused:\n  List.insertIdx\n\nHint: Omit it from the simp argument list.\n  simp ̵[̵L̵i̵s̵t̵.̵i̵n̵s̵e̵r̵t̵I̵d̵x̵]̵\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1138.lean:21:20: warning: This simp argument is unused:\n  List.insertIdx\n\nHint: Omit it from the simp argument list.\n  simp ̵[̵L̵i̵s̵t̵.̵i̵n̵s̵e̵r̵t̵I̵d̵x̵]̵\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1138.lean:23:33: warning: This simp argument is unused:\n  List.get_cons_succ\n\nHint: Omit it from the simp argument list.\n  simp only [List.insertIdx,̵ ̵L̵i̵s̵t̵.̵g̵e̵t̵_̵c̵o̵n̵s̵_̵s̵u̵c̵c̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1153,
+      "lemma": "p0841",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:21:58+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/List/InsertIdx.lean\nopen Function\nopen Nat hiding one_pos\nnamespace List\nuniverse u v\nvariable {α : Type u} {β : Type v}\nvariable {a : α}\n```\n\nTheorem statement:\n```lean\ntheorem p0841_plain (l : List α) (x : α) (n : ℕ) (hn : n ≤ l.length)\n    (hn' : n < (l.insertIdx n x).length :=\n      (by rwa [length_insertIdx_of_le_length hn, Nat.lt_succ_iff])) :\n    (l.insertIdx n x).get ⟨n, hn'⟩ = x\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  rw [get_insertIdx]\n  simp [hn]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 507,
+        "total_tokens": 525,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 5.4978e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 5.4978e-05,
+          "upstream_inference_prompt_cost": 4.9686e-05,
+          "upstream_inference_completions_cost": 5.292e-06
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 500,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 1154,
+      "lemma": "p0841",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:22:01+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/List/InsertIdx.lean\nopen Function\nopen Nat hiding one_pos\nnamespace List\nuniverse u v\nvariable {α : Type u} {β : Type v}\nvariable {a : α}\n```\n\nTheorem statement:\n```lean\ntheorem p0841_plain (l : List α) (x : α) (n : ℕ) (hn : n ≤ l.length)\n    (hn' : n < (l.insertIdx n x).length :=\n      (by rwa [length_insertIdx_of_le_length hn, Nat.lt_succ_iff])) :\n    (l.insertIdx n x).get ⟨n, hn'⟩ = x\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  rw [get_insertIdx]\n  simp [hn]\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1135.lean:14:6: error(lean.unknownIdentifier): Unknown identifier `get_insertIdx`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1135.lean:13:42: error: unsolved goals\nα : Type u\nl : List α\nx : α\nn : ℕ\nhn : n ≤ l.length\nhn' : n < (l.insertIdx n x).length\n⊢ (l.insertIdx n x).get ⟨n, hn'⟩ = x\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  induction l generalizing n with\n  | nil =>\n    simp at hn\n    subst hn\n    simp [List.insertIdx]\n  | cons a l ih =>\n    cases n with\n    | zero => simp [List.insertIdx]\n    | succ n =>\n      simp only [List.insertIdx, List.get_cons_succ]\n      apply ih\n      simpa using hn\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 85,
+        "prompt_tokens": 749,
+        "total_tokens": 834,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 512,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 4.972128e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.972128e-05,
+          "upstream_inference_prompt_cost": 2.473128e-05,
+          "upstream_inference_completions_cost": 2.499e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 685,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:22:03+00:00"
+}

@@ -1,0 +1,203 @@
+{
+  "lemma": "p0169",
+  "group": "Filter",
+  "file": "MaithRepr/Mid2Bench/OrderFilterPartial_p0169.lean",
+  "statement": "theorem p0169_plain (l₁ : Filter α) (l₂ : Filter β) (f : α → β) :\n    Tendsto f l₁ l₂ ↔ RTendsto (Function.graph f) l₁ l₂",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Filter/Partial.lean\nuniverse u v w\nnamespace Filter\nvariable {α : Type u} {β : Type v} {γ : Type w}\nopen Filter\n```\n\nTheorem statement:\n```lean\ntheorem p0169_plain (l₁ : Filter α) (l₂ : Filter β) (f : α → β) :\n    Tendsto f l₁ l₂ ↔ RTendsto (Function.graph f) l₁ l₂\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "496f5115e8a7530b1d5113a5f4428cf58f1902f9d3978e8874e5e383d3fbd29b",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "constructor\n· intro h s hs\n  rw [RTendsto, mem_map]\n  exact h hs\n· intro h s hs\n  rw [RTendsto, mem_map] at h\n  exact h hs",
+  "final_proof_chars": 114,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 212,
+      "reply": "```lean\nconstructor\n· intro h s hs\n  rcases mem_map.1 hs with ⟨t, ht, hts⟩\n  refine mem_of_superset (inter_mem ht (mem_principal_self _)) ?_\n  rintro ⟨a, b⟩ ⟨ha, rfl⟩\n  exact hts ha\n· intro h s hs\n  rw [← image_eq_image_graph] at hs\n  exact h _ hs\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "constructor\n· intro h s hs\n  rcases mem_map.1 hs with ⟨t, ht, hts⟩\n  refine mem_of_superset (inter_mem ht (mem_principal_self _)) ?_\n  rintro ⟨a, b⟩ ⟨ha, rfl⟩\n  exact hts ha\n· intro h s hs\n  rw [← image_eq_image_graph] at hs\n  exact h _ hs",
+      "proof_info": {
+        "chars": 227,
+        "lines": 9,
+        "names": 8,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_206.lean:12:29: error: Tactic `rcases` failed: `x✝ : l₂.1 ((fun x => x) ⁻¹' s)` is not an inductive datatype\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_206.lean:17:10: error(lean.unknownIdentifier): Unknown identifier `image_eq_image_graph`\n",
+        "build_ms": 1812,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderFilterPartial\n\nuniverse u v w\nnamespace Filter\nvariable {α : Type u} {β : Type v} {γ : Type w}\nopen Filter\n\ntheorem p0169_plain (l₁ : Filter α) (l₂ : Filter β) (f : α → β) :\n    Tendsto f l₁ l₂ ↔ RTendsto (Function.graph f) l₁ l₂ := by\n  constructor\n  · intro h s hs\n    rcases mem_map.1 hs with ⟨t, ht, hts⟩\n    refine mem_of_superset (inter_mem ht (mem_principal_self _)) ?_\n    rintro ⟨a, b⟩ ⟨ha, rfl⟩\n    exact hts ha\n  · intro h s hs\n    rw [← image_eq_image_graph] at hs\n    exact h _ hs\nend Filter\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_206.lean:12:29: error: Tactic `rcases` failed: `x✝ : l₂.1 ((fun x => x) ⁻¹' s)` is not an inductive datatype\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_206.lean:17:10: error(lean.unknownIdentifier): Unknown identifier `image_eq_image_graph`"
+    },
+    {
+      "phase": "repair",
+      "call_index": 213,
+      "reply": "```lean\nconstructor\n· intro h s hs\n  rw [RTendsto, mem_map]\n  exact h hs\n· intro h s hs\n  rw [RTendsto, mem_map] at h\n  exact h hs\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "constructor\n· intro h s hs\n  rw [RTendsto, mem_map]\n  exact h hs\n· intro h s hs\n  rw [RTendsto, mem_map] at h\n  exact h hs",
+      "proof_info": {
+        "chars": 114,
+        "lines": 7,
+        "names": 2,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_209.lean:12:8: error: Failed to rewrite using equation theorems for `RTendsto`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_209.lean:15:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?m.40 ∈ map ?m.39 ?m.38\nin the target expression\n  rmap (Function.graph f) l₁ ≤ l₂\n\ncase mpr\nα : Type u\nβ : Type v\nl₁ : Filter α\nl₂ : Filter β\nf : α → β\nh : rmap (Function.graph f) l₁ ≤ l₂\ns : Set β\nhs : s ∈ l₂\n⊢ s ∈ map f l₁\n",
+        "build_ms": 1581,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderFilterPartial\n\nuniverse u v w\nnamespace Filter\nvariable {α : Type u} {β : Type v} {γ : Type w}\nopen Filter\n\ntheorem p0169_plain (l₁ : Filter α) (l₂ : Filter β) (f : α → β) :\n    Tendsto f l₁ l₂ ↔ RTendsto (Function.graph f) l₁ l₂ := by\n  constructor\n  · intro h s hs\n    rw [RTendsto, mem_map]\n    exact h hs\n  · intro h s hs\n    rw [RTendsto, mem_map] at h\n    exact h hs\nend Filter\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_209.lean:12:8: error: Failed to rewrite using equation theorems for `RTendsto`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_209.lean:15:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?m.40 ∈ map ?m.39 ?m.38\nin the target expression\n  rmap (Function.graph f) l₁ ≤ l₂\n\ncase mpr\nα : Type u\nβ : Type v\nl₁ : Filter α\nl₂ : Filter β\nf : α → β\nh : rmap (Function.graph f) l₁ ≤ l₂\ns : Set β\nhs : s ∈ l₂\n⊢ s ∈ map f l₁"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 212,
+      "lemma": "p0169",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:09:08+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Filter/Partial.lean\nuniverse u v w\nnamespace Filter\nvariable {α : Type u} {β : Type v} {γ : Type w}\nopen Filter\n```\n\nTheorem statement:\n```lean\ntheorem p0169_plain (l₁ : Filter α) (l₂ : Filter β) (f : α → β) :\n    Tendsto f l₁ l₂ ↔ RTendsto (Function.graph f) l₁ l₂\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· intro h s hs\n  rcases mem_map.1 hs with ⟨t, ht, hts⟩\n  refine mem_of_superset (inter_mem ht (mem_principal_self _)) ?_\n  rintro ⟨a, b⟩ ⟨ha, rfl⟩\n  exact hts ha\n· intro h s hs\n  rw [← image_eq_image_graph] at hs\n  exact h _ hs\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 99,
+        "prompt_tokens": 462,
+        "total_tokens": 561,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 7.4382e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.4382e-05,
+          "upstream_inference_prompt_cost": 4.5276e-05,
+          "upstream_inference_completions_cost": 2.9106e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1083,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 213,
+      "lemma": "p0169",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:09:11+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Filter/Partial.lean\nuniverse u v w\nnamespace Filter\nvariable {α : Type u} {β : Type v} {γ : Type w}\nopen Filter\n```\n\nTheorem statement:\n```lean\ntheorem p0169_plain (l₁ : Filter α) (l₂ : Filter β) (f : α → β) :\n    Tendsto f l₁ l₂ ↔ RTendsto (Function.graph f) l₁ l₂\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\nconstructor\n· intro h s hs\n  rcases mem_map.1 hs with ⟨t, ht, hts⟩\n  refine mem_of_superset (inter_mem ht (mem_principal_self _)) ?_\n  rintro ⟨a, b⟩ ⟨ha, rfl⟩\n  exact hts ha\n· intro h s hs\n  rw [← image_eq_image_graph] at hs\n  exact h _ hs\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_206.lean:12:29: error: Tactic `rcases` failed: `x✝ : l₂.1 ((fun x => x) ⁻¹' s)` is not an inductive datatype\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_206.lean:17:10: error(lean.unknownIdentifier): Unknown identifier `image_eq_image_graph`\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· intro h s hs\n  rw [RTendsto, mem_map]\n  exact h hs\n· intro h s hs\n  rw [RTendsto, mem_map] at h\n  exact h hs\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 757,
+        "total_tokens": 811,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 512,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 4.139128e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.139128e-05,
+          "upstream_inference_prompt_cost": 2.551528e-05,
+          "upstream_inference_completions_cost": 1.5876e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 782,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:09:12+00:00"
+}

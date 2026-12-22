@@ -1,0 +1,203 @@
+{
+  "lemma": "p0926",
+  "group": "Young",
+  "file": "MaithRepr/Mid2Bench/CombinatoricsYoungYoungDiagram_p0926.lean",
+  "statement": "theorem p0926_plain {w : List ℕ} {hw : w.SortedGE} (i : Fin w.length) :\n    (ofRowLens w hw).rowLen i = w[i]",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/Young/YoungDiagram.lean\nopen Function\nnamespace YoungDiagram\n```\n\nTheorem statement:\n```lean\ntheorem p0926_plain {w : List ℕ} {hw : w.SortedGE} (i : Fin w.length) :\n    (ofRowLens w hw).rowLen i = w[i]\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "05d1c97a253b439ab5ffdfa678e5d7bca5eb796a3e2a604d3029b9ee3f450e31",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "simp only [ofRowLens]\nrw [rowLen_cellsOfRowLens]",
+  "final_proof_chars": 48,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1298,
+      "reply": "```lean\n  simp [ofRowLens]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "simp [ofRowLens]",
+      "proof_info": {
+        "chars": 16,
+        "lines": 1,
+        "names": 0,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1280.lean:7:40: error: unsolved goals\nw : List ℕ\nhw : w.SortedGE\ni : Fin w.length\n⊢ { cells := YoungDiagram.cellsOfRowLens w, isLowerSet := ⋯ }.rowLen ↑i = w[↑i]\n",
+        "build_ms": 2547,
+        "check_file": "import MaithRepr.Mid2Shadow.CombinatoricsYoungYoungDiagram\n\nopen Function\nnamespace YoungDiagram\n\ntheorem p0926_plain {w : List ℕ} {hw : w.SortedGE} (i : Fin w.length) :\n    (ofRowLens w hw).rowLen i = w[i] := by\n  simp [ofRowLens]\nend YoungDiagram\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1280.lean:7:40: error: unsolved goals\nw : List ℕ\nhw : w.SortedGE\ni : Fin w.length\n⊢ { cells := YoungDiagram.cellsOfRowLens w, isLowerSet := ⋯ }.rowLen ↑i = w[↑i]"
+    },
+    {
+      "phase": "repair",
+      "call_index": 1299,
+      "reply": "```lean\n  simp only [ofRowLens]\n  rw [rowLen_cellsOfRowLens]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "simp only [ofRowLens]\nrw [rowLen_cellsOfRowLens]",
+      "proof_info": {
+        "chars": 48,
+        "lines": 2,
+        "names": 1,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1283.lean:9:6: error(lean.unknownIdentifier): Unknown identifier `rowLen_cellsOfRowLens`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1283.lean:7:40: error: unsolved goals\nw : List ℕ\nhw : w.SortedGE\ni : Fin w.length\n⊢ { cells := YoungDiagram.cellsOfRowLens w, isLowerSet := ⋯ }.rowLen ↑i = w[i]\n",
+        "build_ms": 2537,
+        "check_file": "import MaithRepr.Mid2Shadow.CombinatoricsYoungYoungDiagram\n\nopen Function\nnamespace YoungDiagram\n\ntheorem p0926_plain {w : List ℕ} {hw : w.SortedGE} (i : Fin w.length) :\n    (ofRowLens w hw).rowLen i = w[i] := by\n  simp only [ofRowLens]\n  rw [rowLen_cellsOfRowLens]\nend YoungDiagram\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1283.lean:9:6: error(lean.unknownIdentifier): Unknown identifier `rowLen_cellsOfRowLens`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1283.lean:7:40: error: unsolved goals\nw : List ℕ\nhw : w.SortedGE\ni : Fin w.length\n⊢ { cells := YoungDiagram.cellsOfRowLens w, isLowerSet := ⋯ }.rowLen ↑i = w[i]"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1298,
+      "lemma": "p0926",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:23:48+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/Young/YoungDiagram.lean\nopen Function\nnamespace YoungDiagram\n```\n\nTheorem statement:\n```lean\ntheorem p0926_plain {w : List ℕ} {hw : w.SortedGE} (i : Fin w.length) :\n    (ofRowLens w hw).rowLen i = w[i]\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  simp [ofRowLens]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 438,
+        "total_tokens": 451,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 4.6746e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.6746e-05,
+          "upstream_inference_prompt_cost": 4.2924e-05,
+          "upstream_inference_completions_cost": 3.822e-06
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 349,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 1299,
+      "lemma": "p0926",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:23:51+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/Young/YoungDiagram.lean\nopen Function\nnamespace YoungDiagram\n```\n\nTheorem statement:\n```lean\ntheorem p0926_plain {w : List ℕ} {hw : w.SortedGE} (i : Fin w.length) :\n    (ofRowLens w hw).rowLen i = w[i]\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  simp [ofRowLens]\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1280.lean:7:40: error: unsolved goals\nw : List ℕ\nhw : w.SortedGE\ni : Fin w.length\n⊢ { cells := YoungDiagram.cellsOfRowLens w, isLowerSet := ⋯ }.rowLen ↑i = w[↑i]\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  simp only [ofRowLens]\n  rw [rowLen_cellsOfRowLens]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 612,
+        "total_tokens": 639,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 384,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 3.141096e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 3.141096e-05,
+          "upstream_inference_prompt_cost": 2.347296e-05,
+          "upstream_inference_completions_cost": 7.938e-06
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 492,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:23:53+00:00"
+}

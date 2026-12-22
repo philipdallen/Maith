@@ -1,0 +1,203 @@
+{
+  "lemma": "p1062",
+  "group": "List",
+  "file": "MaithRepr/Mid2Bench/DataListInduction_p1062.lean",
+  "statement": "theorem p1062_plain {motive : List α → Sort*} (nil : motive [])\n    (append_singleton : ∀ (l : List α) (a : α), motive l → motive (l ++ [a])) :\n    reverseRecOn [] nil append_singleton = nil",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/List/Induction.lean\nvariable {α : Type*}\nnamespace List\n```\n\nTheorem statement:\n```lean\ntheorem p1062_plain {motive : List α → Sort*} (nil : motive [])\n    (append_singleton : ∀ (l : List α) (a : α), motive l → motive (l ++ [a])) :\n    reverseRecOn [] nil append_singleton = nil\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "131707ff04c618f055c0e94945e2852e1d05a780f4a5a83003b735b44d0a60e4",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": true,
+  "final_success": true,
+  "edit_count": 1,
+  "accepted_phase": "repair",
+  "accepted_proof": "simp [reverseRecOn]",
+  "accepted_proof_chars": 19,
+  "final_proof": "simp [reverseRecOn]",
+  "final_proof_chars": 19,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1514,
+      "reply": "```lean\nrfl\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rfl",
+      "proof_info": {
+        "chars": 3,
+        "lines": 1,
+        "names": 0,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1495.lean:9:2: error: Tactic `rfl` failed: The left-hand side\n  reverseRecOn [] nil append_singleton\nis not definitionally equal to the right-hand side\n  nil\n\nα : Type u_1\nmotive : List α → Sort u_2\nnil : motive []\nappend_singleton : (l : List α) → (a : α) → motive l → motive (l ++ [a])\n⊢ reverseRecOn [] nil append_singleton = nil\n",
+        "build_ms": 2417,
+        "check_file": "import MaithRepr.Mid2Shadow.DataListInduction\n\nvariable {α : Type*}\nnamespace List\n\ntheorem p1062_plain {motive : List α → Sort*} (nil : motive [])\n    (append_singleton : ∀ (l : List α) (a : α), motive l → motive (l ++ [a])) :\n    reverseRecOn [] nil append_singleton = nil := by\n  rfl\nend List\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1495.lean:9:2: error: Tactic `rfl` failed: The left-hand side\n  reverseRecOn [] nil append_singleton\nis not definitionally equal to the right-hand side\n  nil\n\nα : Type u_1\nmotive : List α → Sort u_2\nnil : motive []\nappend_singleton : (l : List α) → (a : α) → motive l → motive (l ++ [a])\n⊢ reverseRecOn [] nil append_singleton = nil"
+    },
+    {
+      "phase": "repair",
+      "call_index": 1515,
+      "reply": "```lean\nsimp [reverseRecOn]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "simp [reverseRecOn]",
+      "proof_info": {
+        "chars": 19,
+        "lines": 1,
+        "names": 0,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": true,
+        "compiler_returncode": 0,
+        "compiler_output": "",
+        "build_ms": 2296,
+        "check_file": "import MaithRepr.Mid2Shadow.DataListInduction\n\nvariable {α : Type*}\nnamespace List\n\ntheorem p1062_plain {motive : List α → Sort*} (nil : motive [])\n    (append_singleton : ∀ (l : List α) (a : α), motive l → motive (l ++ [a])) :\n    reverseRecOn [] nil append_singleton = nil := by\n  simp [reverseRecOn]\nend List\n"
+      },
+      "success": true,
+      "checker_error": "The proof did not compile (no compiler output)."
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1514,
+      "lemma": "p1062",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:26:43+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/List/Induction.lean\nvariable {α : Type*}\nnamespace List\n```\n\nTheorem statement:\n```lean\ntheorem p1062_plain {motive : List α → Sort*} (nil : motive [])\n    (append_singleton : ∀ (l : List α) (a : α), motive l → motive (l ++ [a])) :\n    reverseRecOn [] nil append_singleton = nil\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nrfl\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 455,
+        "total_tokens": 463,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 4.6942e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.6942e-05,
+          "upstream_inference_prompt_cost": 4.459e-05,
+          "upstream_inference_completions_cost": 2.352e-06
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 295,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 1515,
+      "lemma": "p1062",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:26:46+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/List/Induction.lean\nvariable {α : Type*}\nnamespace List\n```\n\nTheorem statement:\n```lean\ntheorem p1062_plain {motive : List α → Sort*} (nil : motive [])\n    (append_singleton : ∀ (l : List α) (a : α), motive l → motive (l ++ [a])) :\n    reverseRecOn [] nil append_singleton = nil\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\nrfl\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1495.lean:9:2: error: Tactic `rfl` failed: The left-hand side\n  reverseRecOn [] nil append_singleton\nis not definitionally equal to the right-hand side\n  nil\n\nα : Type u_1\nmotive : List α → Sort u_2\nnil : motive []\nappend_singleton : (l : List α) → (a : α) → motive l → motive (l ++ [a])\n⊢ reverseRecOn [] nil append_singleton = nil\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nsimp [reverseRecOn]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 671,
+        "total_tokens": 682,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 384,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 3.248896e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 3.248896e-05,
+          "upstream_inference_prompt_cost": 2.925496e-05,
+          "upstream_inference_completions_cost": 3.234e-06
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 380,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:26:49+00:00"
+}

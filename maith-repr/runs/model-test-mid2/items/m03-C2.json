@@ -1,0 +1,111 @@
+{
+  "lemma": "m03",
+  "group": "Cast",
+  "file": "MaithRepr/Mid2FinalBench/DataIntCastField_m03.lean",
+  "statement": "theorem m03_plain {R} [DivisionRing R] (n : ℕ) : ((-n : ℤ) : R) = -n",
+  "condition": "C2",
+  "condition_name": "representation layer + one-line cheat sheet",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Int/Cast/Field.lean\nnamespace Int\nopen Nat\nvariable {α : Type*}\n```\n\nTheorem statement:\n```lean\ntheorem m03_plain {R} [DivisionRing R] (n : ℕ) : ((-n : ℤ) : R) = -n\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nOne-line cheat sheet (five MaithRepr constructs): `steps [h1, ← h2, h3]` (rewrite chain), `calc_block | h1 | h2` (vertical rewrite chain), `close_from [h1, h2, lemma]` (close from named facts), `unfold_norm [d1, d2]` (unfold and simplify), `finish [h1, h2]` (try a fixed battery of closers).\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "0b3ed50c765a840162ac9abab1103e9d84507c298ad9ce4d39c5b941316af871",
+  "one_shot_success": true,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": true,
+  "edit_count": 0,
+  "accepted_phase": "initial",
+  "accepted_proof": "rw [Int.cast_neg, Int.cast_natCast]",
+  "accepted_proof_chars": 35,
+  "final_proof": "rw [Int.cast_neg, Int.cast_natCast]",
+  "final_proof_chars": 35,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 20,
+      "reply": "```lean\n  rw [Int.cast_neg, Int.cast_natCast]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [Int.cast_neg, Int.cast_natCast]",
+      "proof_info": {
+        "chars": 35,
+        "lines": 1,
+        "names": 2,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": true,
+        "compiler_returncode": 0,
+        "compiler_output": "",
+        "build_ms": 1682,
+        "check_file": "import MaithRepr.Mid2FinalSrc.DataIntCastField\n\nnamespace Int\nopen Nat\nvariable {α : Type*}\n\ntheorem m03_plain {R} [DivisionRing R] (n : ℕ) : ((-n : ℤ) : R) = -n := by\n  rw [Int.cast_neg, Int.cast_natCast]\nend Int\n"
+      },
+      "success": true,
+      "checker_error": "The proof did not compile (no compiler output)."
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 20,
+      "lemma": "m03",
+      "condition": "C2",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:29:09+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Int/Cast/Field.lean\nnamespace Int\nopen Nat\nvariable {α : Type*}\n```\n\nTheorem statement:\n```lean\ntheorem m03_plain {R} [DivisionRing R] (n : ℕ) : ((-n : ℤ) : R) = -n\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nOne-line cheat sheet (five MaithRepr constructs): `steps [h1, ← h2, h3]` (rewrite chain), `calc_block | h1 | h2` (vertical rewrite chain), `close_from [h1, h2, lemma]` (close from named facts), `unfold_norm [d1, d2]` (unfold and simplify), `finish [h1, h2]` (try a fixed battery of closers).\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  rw [Int.cast_neg, Int.cast_natCast]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 22,
+        "prompt_tokens": 833,
+        "total_tokens": 855,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 8.8102e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 8.8102e-05,
+          "upstream_inference_prompt_cost": 8.1634e-05,
+          "upstream_inference_completions_cost": 6.468e-06
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 571,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:29:10+00:00"
+}

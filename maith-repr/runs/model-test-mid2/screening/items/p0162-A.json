@@ -1,0 +1,111 @@
+{
+  "lemma": "p0162",
+  "group": "Set",
+  "file": "MaithRepr/Mid2Bench/DataSetInsert_p0162.lean",
+  "statement": "theorem p0162_plain : Disjoint {a} s ↔ a ∉ s",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Set/Insert.lean\nopen Function\nnamespace Set\nvariable {α β : Type*} {s t : Set α} {a b : α}\n```\n\nTheorem statement:\n```lean\ntheorem p0162_plain : Disjoint {a} s ↔ a ∉ s\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "af51b42728d884f74580b5276d5711b84ca26f14d14faec7439b8def1d212946",
+  "one_shot_success": true,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": true,
+  "edit_count": 0,
+  "accepted_phase": "initial",
+  "accepted_proof": "simp [Set.disjoint_left]",
+  "accepted_proof_chars": 24,
+  "final_proof": "simp [Set.disjoint_left]",
+  "final_proof_chars": 24,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 200,
+      "reply": "```lean\nsimp [Set.disjoint_left]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "simp [Set.disjoint_left]",
+      "proof_info": {
+        "chars": 24,
+        "lines": 1,
+        "names": 1,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": true,
+        "compiler_returncode": 0,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_195.lean:8:8: warning: This simp argument is unused:\n  Set.disjoint_left\n\nHint: Omit it from the simp argument list.\n  simp ̵[̵S̵e̵t̵.̵d̵i̵s̵j̵o̵i̵n̵t̵_̵l̵e̵f̵t̵]̵\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+        "build_ms": 1669,
+        "check_file": "import MaithRepr.Mid2Shadow.DataSetInsert\n\nopen Function\nnamespace Set\nvariable {α β : Type*} {s t : Set α} {a b : α}\n\ntheorem p0162_plain : Disjoint {a} s ↔ a ∉ s := by\n  simp [Set.disjoint_left]\nend Set\n"
+      },
+      "success": true,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_195.lean:8:8: warning: This simp argument is unused:\n  Set.disjoint_left\n\nHint: Omit it from the simp argument list.\n  simp ̵[̵S̵e̵t̵.̵d̵i̵s̵j̵o̵i̵n̵t̵_̵l̵e̵f̵t̵]̵\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 200,
+      "lemma": "p0162",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:08:58+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Set/Insert.lean\nopen Function\nnamespace Set\nvariable {α β : Type*} {s t : Set α} {a b : α}\n```\n\nTheorem statement:\n```lean\ntheorem p0162_plain : Disjoint {a} s ↔ a ∉ s\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nsimp [Set.disjoint_left]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 12,
+        "prompt_tokens": 426,
+        "total_tokens": 438,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 4.5276e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.5276e-05,
+          "upstream_inference_prompt_cost": 4.1748e-05,
+          "upstream_inference_completions_cost": 3.528e-06
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 736,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:09:00+00:00"
+}

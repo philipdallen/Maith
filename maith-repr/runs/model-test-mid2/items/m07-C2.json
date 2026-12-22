@@ -1,0 +1,111 @@
+{
+  "lemma": "m07",
+  "group": "Option",
+  "file": "MaithRepr/Mid2FinalBench/DataOptionBasic_m07.lean",
+  "statement": "theorem m07_plain {f : α → β} {o : Option α} {p : β → Prop} :\n    (∃ y ∈ o.map f, p y) ↔ ∃ x ∈ o, p (f x)",
+  "condition": "C2",
+  "condition_name": "representation layer + one-line cheat sheet",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Option/Basic.lean\nuniverse u\nnamespace Option\nvariable {α β γ δ : Type*}\n```\n\nTheorem statement:\n```lean\ntheorem m07_plain {f : α → β} {o : Option α} {p : β → Prop} :\n    (∃ y ∈ o.map f, p y) ↔ ∃ x ∈ o, p (f x)\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nOne-line cheat sheet (five MaithRepr constructs): `steps [h1, ← h2, h3]` (rewrite chain), `calc_block | h1 | h2` (vertical rewrite chain), `close_from [h1, h2, lemma]` (close from named facts), `unfold_norm [d1, d2]` (unfold and simplify), `finish [h1, h2]` (try a fixed battery of closers).\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "782613697e6066a89d545127e4df82a13c04a962a02043466c529e8c5b5d9b88",
+  "one_shot_success": true,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": true,
+  "edit_count": 0,
+  "accepted_phase": "initial",
+  "accepted_proof": "constructor\n· rintro ⟨y, hy, hp⟩\n  rw [mem_map] at hy\n  obtain ⟨x, hx, rfl⟩ := hy\n  exact ⟨x, hx, hp⟩\n· rintro ⟨x, hx, hp⟩\n  exact ⟨f x, mem_map.mpr ⟨x, hx, rfl⟩, hp⟩",
+  "accepted_proof_chars": 158,
+  "final_proof": "constructor\n· rintro ⟨y, hy, hp⟩\n  rw [mem_map] at hy\n  obtain ⟨x, hx, rfl⟩ := hy\n  exact ⟨x, hx, hp⟩\n· rintro ⟨x, hx, hp⟩\n  exact ⟨f x, mem_map.mpr ⟨x, hx, rfl⟩, hp⟩",
+  "final_proof_chars": 158,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 45,
+      "reply": "```lean\nconstructor\n· rintro ⟨y, hy, hp⟩\n  rw [mem_map] at hy\n  obtain ⟨x, hx, rfl⟩ := hy\n  exact ⟨x, hx, hp⟩\n· rintro ⟨x, hx, hp⟩\n  exact ⟨f x, mem_map.mpr ⟨x, hx, rfl⟩, hp⟩\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "constructor\n· rintro ⟨y, hy, hp⟩\n  rw [mem_map] at hy\n  obtain ⟨x, hx, rfl⟩ := hy\n  exact ⟨x, hx, hp⟩\n· rintro ⟨x, hx, hp⟩\n  exact ⟨f x, mem_map.mpr ⟨x, hx, rfl⟩, hp⟩",
+      "proof_info": {
+        "chars": 158,
+        "lines": 7,
+        "names": 2,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": true,
+        "compiler_returncode": 0,
+        "compiler_output": "",
+        "build_ms": 1930,
+        "check_file": "import MaithRepr.Mid2FinalSrc.DataOptionBasic\n\nuniverse u\nnamespace Option\nvariable {α β γ δ : Type*}\n\ntheorem m07_plain {f : α → β} {o : Option α} {p : β → Prop} :\n    (∃ y ∈ o.map f, p y) ↔ ∃ x ∈ o, p (f x) := by\n  constructor\n  · rintro ⟨y, hy, hp⟩\n    rw [mem_map] at hy\n    obtain ⟨x, hx, rfl⟩ := hy\n    exact ⟨x, hx, hp⟩\n  · rintro ⟨x, hx, hp⟩\n    exact ⟨f x, mem_map.mpr ⟨x, hx, rfl⟩, hp⟩\nend Option\n"
+      },
+      "success": true,
+      "checker_error": "The proof did not compile (no compiler output)."
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 45,
+      "lemma": "m07",
+      "condition": "C2",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:29:29+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Option/Basic.lean\nuniverse u\nnamespace Option\nvariable {α β γ δ : Type*}\n```\n\nTheorem statement:\n```lean\ntheorem m07_plain {f : α → β} {o : Option α} {p : β → Prop} :\n    (∃ y ∈ o.map f, p y) ↔ ∃ x ∈ o, p (f x)\n  <your proof body goes here>\n```\n\nCondition C — representation layer:\n- You may use plain Lean tactics and the five MaithRepr constructs in the reference below. The checker runs `open MaithRepr.R`.\n- You may use any Mathlib lemma from the Lean file's imports and `simp`.\n- Do not use `exact?` or `aesop` (or `aesop?`).\n- Keep the constructs as they are: `close_from` only uses facts you name; it does not search the library and does not do `intro`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nOne-line cheat sheet (five MaithRepr constructs): `steps [h1, ← h2, h3]` (rewrite chain), `calc_block | h1 | h2` (vertical rewrite chain), `close_from [h1, h2, lemma]` (close from named facts), `unfold_norm [d1, d2]` (unfold and simplify), `finish [h1, h2]` (try a fixed battery of closers).\n\nMaithRepr construct reference. The checker runs `open MaithRepr.R`, so use the construct names directly. One example each:\n\n1. `steps`: apply named rewrites in order; `← rule` reverses a rewrite; optional `at h1 h2`.\n```lean\nexample {G : Type*} [Group G] (a : G) : a * 1 = a := by\n  steps [mul_one]\n```\n\n2. `calc_block`: vertical chain; write only the rules, the layer computes the intermediate terms.\n```lean\nexample (n m : Nat) : (n * 1) + m = m + n := by\n  calc_block\n    | Nat.mul_one\n    | Nat.add_comm\n```\n\n3. `close_from`: close from named facts only. It tries `exact`, `assumption`, `rfl`, then `apply` with recursion. It does not search the library and does not do `intro`.\n```lean\nexample (a b c : Nat) (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by\n  close_from [le_trans, h1, h2]\n```\n\n4. `unfold_norm`: unfold named definitions, then simplify or close.\n```lean\ndef double (n : Nat) : Nat := 2 * n\n\nexample (n : Nat) : double n = n + n := by\n  unfold_norm [double]\n```\n\n5. `finish`: try a fixed battery of closing tactics. Optional facts may be given in brackets.\n```lean\nexample (a b : Nat) (h : a = b) : b = a := by\n  finish [h]\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· rintro ⟨y, hy, hp⟩\n  rw [mem_map] at hy\n  obtain ⟨x, hx, rfl⟩ := hy\n  exact ⟨x, hx, hp⟩\n· rintro ⟨x, hx, hp⟩\n  exact ⟨f x, mem_map.mpr ⟨x, hx, rfl⟩, hp⟩\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 88,
+        "prompt_tokens": 852,
+        "total_tokens": 940,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 256,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 8.503264e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 8.503264e-05,
+          "upstream_inference_prompt_cost": 5.916064e-05,
+          "upstream_inference_completions_cost": 2.5872e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 743,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:29:31+00:00"
+}

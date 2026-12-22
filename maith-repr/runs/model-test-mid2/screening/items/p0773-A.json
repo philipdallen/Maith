@@ -1,0 +1,111 @@
+{
+  "lemma": "p0773",
+  "group": "String",
+  "file": "MaithRepr/Mid2Bench/DataStringLemmas_p0773.lean",
+  "statement": "theorem p0773_plain (a b : String) : a ++ b = String.ofList (a.toList ++ b.toList)",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/String/Lemmas.lean\nnamespace String\n```\n\nTheorem statement:\n```lean\ntheorem p0773_plain (a b : String) : a ++ b = String.ofList (a.toList ++ b.toList)\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "ddc0ee703d5bd367ed029ea0579661ecd90289f1a9360aa71d028178df5ae7b1",
+  "one_shot_success": true,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": true,
+  "edit_count": 0,
+  "accepted_phase": "initial",
+  "accepted_proof": "simp [String.toList_append, String.ofList_append]",
+  "accepted_proof_chars": 49,
+  "final_proof": "simp [String.toList_append, String.ofList_append]",
+  "final_proof_chars": 49,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1078,
+      "reply": "```lean\n  simp [String.toList_append, String.ofList_append]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "simp [String.toList_append, String.ofList_append]",
+      "proof_info": {
+        "chars": 49,
+        "lines": 1,
+        "names": 2,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": true,
+        "compiler_returncode": 0,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1062.lean:6:8: warning: This simp argument is unused:\n  String.toList_append\n\nHint: Omit it from the simp argument list.\n  simp [̵S̵t̵r̵i̵n̵g̵.̵t̵o̵L̵i̵s̵t̵_̵a̵p̵p̵e̵n̵d̵,̵ ̵S̵t̵r̵i̵n̵g̵.̵o̵f̵L̵i̵s̵t̵_̵a̵p̵p̵e̵n̵d̵]̵[̲S̲t̲r̲i̲n̲g̲.̲o̲f̲L̲i̲s̲t̲_̲a̲p̲p̲e̲n̲d̲]̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+        "build_ms": 1819,
+        "check_file": "import MaithRepr.Mid2Shadow.DataStringLemmas\n\nnamespace String\n\ntheorem p0773_plain (a b : String) : a ++ b = String.ofList (a.toList ++ b.toList) := by\n  simp [String.toList_append, String.ofList_append]\nend String\n"
+      },
+      "success": true,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1062.lean:6:8: warning: This simp argument is unused:\n  String.toList_append\n\nHint: Omit it from the simp argument list.\n  simp [̵S̵t̵r̵i̵n̵g̵.̵t̵o̵L̵i̵s̵t̵_̵a̵p̵p̵e̵n̵d̵,̵ ̵S̵t̵r̵i̵n̵g̵.̵o̵f̵L̵i̵s̵t̵_̵a̵p̵p̵e̵n̵d̵]̵[̲S̲t̲r̲i̲n̲g̲.̲o̲f̲L̲i̲s̲t̲_̲a̲p̲p̲e̲n̲d̲]̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1078,
+      "lemma": "p0773",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:21:00+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/String/Lemmas.lean\nnamespace String\n```\n\nTheorem statement:\n```lean\ntheorem p0773_plain (a b : String) : a ++ b = String.ofList (a.toList ++ b.toList)\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  simp [String.toList_append, String.ofList_append]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 413,
+        "total_tokens": 433,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 4.6354e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 4.6354e-05,
+          "upstream_inference_prompt_cost": 4.0474e-05,
+          "upstream_inference_completions_cost": 5.88e-06
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 398,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:21:02+00:00"
+}

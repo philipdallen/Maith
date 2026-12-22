@@ -1,0 +1,203 @@
+{
+  "lemma": "p0341",
+  "group": "SimpleGraph",
+  "file": "MaithRepr/Mid2Bench/CombinatoricsSimpleGraphIncMatrix_p0341.lean",
+  "statement": "theorem p0341_plain : G.incMatrix R a e * G.incMatrix R b e =\n    (G.incidenceSet a ∩ G.incidenceSet b).indicator 1 e",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/SimpleGraph/IncMatrix.lean\nopen Finset Matrix SimpleGraph Sym2\nnamespace SimpleGraph\nvariable (R : Type*) {α : Type*} (G : SimpleGraph α)\nvariable {R}\nvariable [MulZeroOneClass R] [DecidableEq α] [DecidableRel G.Adj] {a b : α} {e : Sym2 α}\n```\n\nTheorem statement:\n```lean\ntheorem p0341_plain : G.incMatrix R a e * G.incMatrix R b e =\n    (G.incidenceSet a ∩ G.incidenceSet b).indicator 1 e\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "a7468b412f02fd92946066a741341369839bac33d58c5affdfdd47f88766d4c1",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "by_cases h : e ∈ G.incidenceSet a ∩ G.incidenceSet b\n· rw [indicator_of_mem h]\n  rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet] at h\n  obtain ⟨ha, hb⟩ := h\n  rw [incMatrix, incMatrix, if_pos ha, if_pos hb]\n  simp\n· rw [indicator_of_not_mem h]\n  rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet, not_and_or] at h\n  rcases h with h | h\n  · rw [incMatrix, incMatrix, if_neg h]\n    simp\n  · rw [incMatrix, incMatrix, if_neg h]\n    simp",
+  "final_proof_chars": 428,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 451,
+      "reply": "```lean\n  by\n  rw [incMatrix, incMatrix]\n  by_cases h : e ∈ G.incidenceSet a ∩ G.incidenceSet b\n  · rw [indicator_of_mem h]\n    rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet] at h\n    obtain ⟨ha, hb⟩ := h\n    rw [if_pos ha, if_pos hb]\n    simp\n  · rw [indicator_of_not_mem h]\n    rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet, not_and_or] at h\n    rcases h with h | h\n    · rw [if_neg h]\n      simp\n    · rw [if_neg h]\n      simp\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [incMatrix, incMatrix]\nby_cases h : e ∈ G.incidenceSet a ∩ G.incidenceSet b\n· rw [indicator_of_mem h]\n  rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet] at h\n  obtain ⟨ha, hb⟩ := h\n  rw [if_pos ha, if_pos hb]\n  simp\n· rw [indicator_of_not_mem h]\n  rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet, not_and_or] at h\n  rcases h with h | h\n  · rw [if_neg h]\n    simp\n  · rw [if_neg h]\n    simp",
+      "proof_info": {
+        "chars": 388,
+        "lines": 14,
+        "names": 16,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_445.lean:11:17: error: Failed to rewrite using equation theorems for `incMatrix`\n",
+        "build_ms": 2706,
+        "check_file": "import MaithRepr.Mid2Shadow.CombinatoricsSimpleGraphIncMatrix\n\nopen Finset Matrix SimpleGraph Sym2\nnamespace SimpleGraph\nvariable (R : Type*) {α : Type*} (G : SimpleGraph α)\nvariable {R}\nvariable [MulZeroOneClass R] [DecidableEq α] [DecidableRel G.Adj] {a b : α} {e : Sym2 α}\n\ntheorem p0341_plain : G.incMatrix R a e * G.incMatrix R b e =\n    (G.incidenceSet a ∩ G.incidenceSet b).indicator 1 e := by\n  rw [incMatrix, incMatrix]\n  by_cases h : e ∈ G.incidenceSet a ∩ G.incidenceSet b\n  · rw [indicator_of_mem h]\n    rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet] at h\n    obtain ⟨ha, hb⟩ := h\n    rw [if_pos ha, if_pos hb]\n    simp\n  · rw [indicator_of_not_mem h]\n    rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet, not_and_or] at h\n    rcases h with h | h\n    · rw [if_neg h]\n      simp\n    · rw [if_neg h]\n      simp\nend SimpleGraph\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_445.lean:11:17: error: Failed to rewrite using equation theorems for `incMatrix`"
+    },
+    {
+      "phase": "repair",
+      "call_index": 452,
+      "reply": "```lean\n  by\n  by_cases h : e ∈ G.incidenceSet a ∩ G.incidenceSet b\n  · rw [indicator_of_mem h]\n    rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet] at h\n    obtain ⟨ha, hb⟩ := h\n    rw [incMatrix, incMatrix, if_pos ha, if_pos hb]\n    simp\n  · rw [indicator_of_not_mem h]\n    rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet, not_and_or] at h\n    rcases h with h | h\n    · rw [incMatrix, incMatrix, if_neg h]\n      simp\n    · rw [incMatrix, incMatrix, if_neg h]\n      simp\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "by_cases h : e ∈ G.incidenceSet a ∩ G.incidenceSet b\n· rw [indicator_of_mem h]\n  rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet] at h\n  obtain ⟨ha, hb⟩ := h\n  rw [incMatrix, incMatrix, if_pos ha, if_pos hb]\n  simp\n· rw [indicator_of_not_mem h]\n  rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet, not_and_or] at h\n  rcases h with h | h\n  · rw [incMatrix, incMatrix, if_neg h]\n    simp\n  · rw [incMatrix, incMatrix, if_neg h]\n    simp",
+      "proof_info": {
+        "chars": 428,
+        "lines": 13,
+        "names": 16,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_450.lean:12:8: error(lean.unknownIdentifier): Unknown identifier `indicator_of_mem`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_450.lean:17:8: error(lean.unknownIdentifier): Unknown identifier `indicator_of_not_mem`\n",
+        "build_ms": 2545,
+        "check_file": "import MaithRepr.Mid2Shadow.CombinatoricsSimpleGraphIncMatrix\n\nopen Finset Matrix SimpleGraph Sym2\nnamespace SimpleGraph\nvariable (R : Type*) {α : Type*} (G : SimpleGraph α)\nvariable {R}\nvariable [MulZeroOneClass R] [DecidableEq α] [DecidableRel G.Adj] {a b : α} {e : Sym2 α}\n\ntheorem p0341_plain : G.incMatrix R a e * G.incMatrix R b e =\n    (G.incidenceSet a ∩ G.incidenceSet b).indicator 1 e := by\n  by_cases h : e ∈ G.incidenceSet a ∩ G.incidenceSet b\n  · rw [indicator_of_mem h]\n    rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet] at h\n    obtain ⟨ha, hb⟩ := h\n    rw [incMatrix, incMatrix, if_pos ha, if_pos hb]\n    simp\n  · rw [indicator_of_not_mem h]\n    rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet, not_and_or] at h\n    rcases h with h | h\n    · rw [incMatrix, incMatrix, if_neg h]\n      simp\n    · rw [incMatrix, incMatrix, if_neg h]\n      simp\nend SimpleGraph\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_450.lean:12:8: error(lean.unknownIdentifier): Unknown identifier `indicator_of_mem`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_450.lean:17:8: error(lean.unknownIdentifier): Unknown identifier `indicator_of_not_mem`"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 451,
+      "lemma": "p0341",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:12:31+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/SimpleGraph/IncMatrix.lean\nopen Finset Matrix SimpleGraph Sym2\nnamespace SimpleGraph\nvariable (R : Type*) {α : Type*} (G : SimpleGraph α)\nvariable {R}\nvariable [MulZeroOneClass R] [DecidableEq α] [DecidableRel G.Adj] {a b : α} {e : Sym2 α}\n```\n\nTheorem statement:\n```lean\ntheorem p0341_plain : G.incMatrix R a e * G.incMatrix R b e =\n    (G.incidenceSet a ∩ G.incidenceSet b).indicator 1 e\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  by\n  rw [incMatrix, incMatrix]\n  by_cases h : e ∈ G.incidenceSet a ∩ G.incidenceSet b\n  · rw [indicator_of_mem h]\n    rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet] at h\n    obtain ⟨ha, hb⟩ := h\n    rw [if_pos ha, if_pos hb]\n    simp\n  · rw [indicator_of_not_mem h]\n    rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet, not_and_or] at h\n    rcases h with h | h\n    · rw [if_neg h]\n      simp\n    · rw [if_neg h]\n      simp\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 183,
+        "prompt_tokens": 502,
+        "total_tokens": 685,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 0.000102998,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 0.000102998,
+          "upstream_inference_prompt_cost": 4.9196e-05,
+          "upstream_inference_completions_cost": 5.3802e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 961,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 452,
+      "lemma": "p0341",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:12:35+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/SimpleGraph/IncMatrix.lean\nopen Finset Matrix SimpleGraph Sym2\nnamespace SimpleGraph\nvariable (R : Type*) {α : Type*} (G : SimpleGraph α)\nvariable {R}\nvariable [MulZeroOneClass R] [DecidableEq α] [DecidableRel G.Adj] {a b : α} {e : Sym2 α}\n```\n\nTheorem statement:\n```lean\ntheorem p0341_plain : G.incMatrix R a e * G.incMatrix R b e =\n    (G.incidenceSet a ∩ G.incidenceSet b).indicator 1 e\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  by\n  rw [incMatrix, incMatrix]\n  by_cases h : e ∈ G.incidenceSet a ∩ G.incidenceSet b\n  · rw [indicator_of_mem h]\n    rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet] at h\n    obtain ⟨ha, hb⟩ := h\n    rw [if_pos ha, if_pos hb]\n    simp\n  · rw [indicator_of_not_mem h]\n    rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet, not_and_or] at h\n    rcases h with h | h\n    · rw [if_neg h]\n      simp\n    · rw [if_neg h]\n      simp\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_445.lean:11:17: error: Failed to rewrite using equation theorems for `incMatrix`\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  by\n  by_cases h : e ∈ G.incidenceSet a ∩ G.incidenceSet b\n  · rw [indicator_of_mem h]\n    rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet] at h\n    obtain ⟨ha, hb⟩ := h\n    rw [incMatrix, incMatrix, if_pos ha, if_pos hb]\n    simp\n  · rw [indicator_of_not_mem h]\n    rw [Set.mem_inter_iff, mem_incidenceSet, mem_incidenceSet, not_and_or] at h\n    rcases h with h | h\n    · rw [incMatrix, incMatrix, if_neg h]\n      simp\n    · rw [incMatrix, incMatrix, if_neg h]\n      simp\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 191,
+        "prompt_tokens": 801,
+        "total_tokens": 992,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 640,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 7.38136e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.38136e-05,
+          "upstream_inference_prompt_cost": 1.76596e-05,
+          "upstream_inference_completions_cost": 5.6154e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1151,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:12:37+00:00"
+}

@@ -1,0 +1,203 @@
+{
+  "lemma": "p0283",
+  "group": "Graph",
+  "file": "MaithRepr/Mid2Bench/CombinatoricsGraphLattice_p0283.lean",
+  "statement": "theorem p0283_plain : (G ⊓ H).IsNonloopAt e x ↔ ∃ y ≠ x, G.IsLink e x y ∧ H.IsLink e x y",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/Graph/Lattice.lean\nopen Function Set\nvariable {α β : Type*} {x y : α} {e : β} {G H : Graph α β}\nnamespace Graph\n```\n\nTheorem statement:\n```lean\ntheorem p0283_plain : (G ⊓ H).IsNonloopAt e x ↔ ∃ y ≠ x, G.IsLink e x y ∧ H.IsLink e x y\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "bdbfacbe074e02c61e2eed2cde576739c221baf4d3a2c7391515465eb396c16b",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "constructor\n· intro h\n  rw [Graph.isNonloopAt_iff] at h\n  obtain ⟨h1, h2⟩ := h\n  rw [Graph.isLink_iff] at h1\n  obtain ⟨hne, hG, hH⟩ := h1\n  exact ⟨h2, hne, hG, hH⟩\n· rintro ⟨y, hyx, hG, hH⟩\n  rw [Graph.isNonloopAt_iff]\n  constructor\n  · rw [Graph.isLink_iff]\n    exact ⟨hyx, hG, hH⟩\n  · exact hyx",
+  "final_proof_chars": 274,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 368,
+      "reply": "```lean\nconstructor\n· intro h\n  rw [isNonloopAt_iff] at h\n  obtain ⟨h1, h2⟩ := h\n  rw [isLink_iff] at h1 h2\n  obtain ⟨hne, hG, hH⟩ := h1\n  exact ⟨h2, hne, hG, hH⟩\n· rintro ⟨y, hyx, hG, hH⟩\n  rw [isNonloopAt_iff]\n  constructor\n  · rw [isLink_iff]\n    exact ⟨hyx, hG, hH⟩\n  · exact hyx\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "constructor\n· intro h\n  rw [isNonloopAt_iff] at h\n  obtain ⟨h1, h2⟩ := h\n  rw [isLink_iff] at h1 h2\n  obtain ⟨hne, hG, hH⟩ := h1\n  exact ⟨h2, hne, hG, hH⟩\n· rintro ⟨y, hyx, hG, hH⟩\n  rw [isNonloopAt_iff]\n  constructor\n  · rw [isLink_iff]\n    exact ⟨hyx, hG, hH⟩\n  · exact hyx",
+      "proof_info": {
+        "chars": 253,
+        "lines": 13,
+        "names": 4,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_359.lean:10:8: error(lean.unknownIdentifier): Unknown identifier `isNonloopAt_iff`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_359.lean:16:8: error(lean.unknownIdentifier): Unknown identifier `isNonloopAt_iff`\n",
+        "build_ms": 2570,
+        "check_file": "import MaithRepr.Mid2Shadow.CombinatoricsGraphLattice\n\nopen Function Set\nvariable {α β : Type*} {x y : α} {e : β} {G H : Graph α β}\nnamespace Graph\n\ntheorem p0283_plain : (G ⊓ H).IsNonloopAt e x ↔ ∃ y ≠ x, G.IsLink e x y ∧ H.IsLink e x y := by\n  constructor\n  · intro h\n    rw [isNonloopAt_iff] at h\n    obtain ⟨h1, h2⟩ := h\n    rw [isLink_iff] at h1 h2\n    obtain ⟨hne, hG, hH⟩ := h1\n    exact ⟨h2, hne, hG, hH⟩\n  · rintro ⟨y, hyx, hG, hH⟩\n    rw [isNonloopAt_iff]\n    constructor\n    · rw [isLink_iff]\n      exact ⟨hyx, hG, hH⟩\n    · exact hyx\nend Graph\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_359.lean:10:8: error(lean.unknownIdentifier): Unknown identifier `isNonloopAt_iff`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_359.lean:16:8: error(lean.unknownIdentifier): Unknown identifier `isNonloopAt_iff`"
+    },
+    {
+      "phase": "repair",
+      "call_index": 369,
+      "reply": "```lean\nconstructor\n· intro h\n  rw [Graph.isNonloopAt_iff] at h\n  obtain ⟨h1, h2⟩ := h\n  rw [Graph.isLink_iff] at h1\n  obtain ⟨hne, hG, hH⟩ := h1\n  exact ⟨h2, hne, hG, hH⟩\n· rintro ⟨y, hyx, hG, hH⟩\n  rw [Graph.isNonloopAt_iff]\n  constructor\n  · rw [Graph.isLink_iff]\n    exact ⟨hyx, hG, hH⟩\n  · exact hyx\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "constructor\n· intro h\n  rw [Graph.isNonloopAt_iff] at h\n  obtain ⟨h1, h2⟩ := h\n  rw [Graph.isLink_iff] at h1\n  obtain ⟨hne, hG, hH⟩ := h1\n  exact ⟨h2, hne, hG, hH⟩\n· rintro ⟨y, hyx, hG, hH⟩\n  rw [Graph.isNonloopAt_iff]\n  constructor\n  · rw [Graph.isLink_iff]\n    exact ⟨hyx, hG, hH⟩\n  · exact hyx",
+      "proof_info": {
+        "chars": 274,
+        "lines": 13,
+        "names": 4,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_363.lean:10:8: error(lean.unknownIdentifier): Unknown constant `Graph.isNonloopAt_iff`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_363.lean:16:8: error(lean.unknownIdentifier): Unknown constant `Graph.isNonloopAt_iff`\n",
+        "build_ms": 2422,
+        "check_file": "import MaithRepr.Mid2Shadow.CombinatoricsGraphLattice\n\nopen Function Set\nvariable {α β : Type*} {x y : α} {e : β} {G H : Graph α β}\nnamespace Graph\n\ntheorem p0283_plain : (G ⊓ H).IsNonloopAt e x ↔ ∃ y ≠ x, G.IsLink e x y ∧ H.IsLink e x y := by\n  constructor\n  · intro h\n    rw [Graph.isNonloopAt_iff] at h\n    obtain ⟨h1, h2⟩ := h\n    rw [Graph.isLink_iff] at h1\n    obtain ⟨hne, hG, hH⟩ := h1\n    exact ⟨h2, hne, hG, hH⟩\n  · rintro ⟨y, hyx, hG, hH⟩\n    rw [Graph.isNonloopAt_iff]\n    constructor\n    · rw [Graph.isLink_iff]\n      exact ⟨hyx, hG, hH⟩\n    · exact hyx\nend Graph\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_363.lean:10:8: error(lean.unknownIdentifier): Unknown constant `Graph.isNonloopAt_iff`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_363.lean:16:8: error(lean.unknownIdentifier): Unknown constant `Graph.isNonloopAt_iff`"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 368,
+      "lemma": "p0283",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:11:23+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/Graph/Lattice.lean\nopen Function Set\nvariable {α β : Type*} {x y : α} {e : β} {G H : Graph α β}\nnamespace Graph\n```\n\nTheorem statement:\n```lean\ntheorem p0283_plain : (G ⊓ H).IsNonloopAt e x ↔ ∃ y ≠ x, G.IsLink e x y ∧ H.IsLink e x y\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· intro h\n  rw [isNonloopAt_iff] at h\n  obtain ⟨h1, h2⟩ := h\n  rw [isLink_iff] at h1 h2\n  obtain ⟨hne, hG, hH⟩ := h1\n  exact ⟨h2, hne, hG, hH⟩\n· rintro ⟨y, hyx, hG, hH⟩\n  rw [isNonloopAt_iff]\n  constructor\n  · rw [isLink_iff]\n    exact ⟨hyx, hG, hH⟩\n  · exact hyx\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 143,
+        "prompt_tokens": 456,
+        "total_tokens": 599,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 8.673e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 8.673e-05,
+          "upstream_inference_prompt_cost": 4.4688e-05,
+          "upstream_inference_completions_cost": 4.2042e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 930,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 369,
+      "lemma": "p0283",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:11:27+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/Graph/Lattice.lean\nopen Function Set\nvariable {α β : Type*} {x y : α} {e : β} {G H : Graph α β}\nnamespace Graph\n```\n\nTheorem statement:\n```lean\ntheorem p0283_plain : (G ⊓ H).IsNonloopAt e x ↔ ∃ y ≠ x, G.IsLink e x y ∧ H.IsLink e x y\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\nconstructor\n· intro h\n  rw [isNonloopAt_iff] at h\n  obtain ⟨h1, h2⟩ := h\n  rw [isLink_iff] at h1 h2\n  obtain ⟨hne, hG, hH⟩ := h1\n  exact ⟨h2, hne, hG, hH⟩\n· rintro ⟨y, hyx, hG, hH⟩\n  rw [isNonloopAt_iff]\n  constructor\n  · rw [isLink_iff]\n    exact ⟨hyx, hG, hH⟩\n  · exact hyx\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_359.lean:10:8: error(lean.unknownIdentifier): Unknown identifier `isNonloopAt_iff`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_359.lean:16:8: error(lean.unknownIdentifier): Unknown identifier `isNonloopAt_iff`\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· intro h\n  rw [Graph.isNonloopAt_iff] at h\n  obtain ⟨h1, h2⟩ := h\n  rw [Graph.isLink_iff] at h1\n  obtain ⟨hne, hG, hH⟩ := h1\n  exact ⟨h2, hne, hG, hH⟩\n· rintro ⟨y, hyx, hG, hH⟩\n  rw [Graph.isNonloopAt_iff]\n  constructor\n  · rw [Graph.isLink_iff]\n    exact ⟨hyx, hG, hH⟩\n  · exact hyx\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 145,
+        "prompt_tokens": 776,
+        "total_tokens": 921,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 512,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 7.000728e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 7.000728e-05,
+          "upstream_inference_prompt_cost": 2.737728e-05,
+          "upstream_inference_completions_cost": 4.263e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 835,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:11:29+00:00"
+}

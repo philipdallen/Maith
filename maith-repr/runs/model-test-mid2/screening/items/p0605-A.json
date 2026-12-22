@@ -1,0 +1,203 @@
+{
+  "lemma": "p0605",
+  "group": "Set",
+  "file": "MaithRepr/Mid2Bench/OrderIntervalSetDisjoint_p0605.lean",
+  "statement": "theorem p0605_plain {f : ι → α} {a : α} :\n    ⋃ i, Ioc a (f i) = Ioi a ↔ ∀ x, a < x → ∃ i, x ≤ f i",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Interval/Set/Disjoint.lean\nuniverse u v w\nvariable {ι : Sort u} {α : Type v} {β : Type w}\nopen Set\nopen OrderDual (toDual)\nnamespace Set\nvariable [LinearOrder α] {a₁ a₂ b₁ b₂ : α}\n```\n\nTheorem statement:\n```lean\ntheorem p0605_plain {f : ι → α} {a : α} :\n    ⋃ i, Ioc a (f i) = Ioi a ↔ ∀ x, a < x → ∃ i, x ≤ f i\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "0f25f8f9901b56183b03f66e3efbb75ac0ccef8ce8cbd7d2e8ad9ddc4af1af1d",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "rw [h]\n    exact hx\n  rcases mem_iUnion.mp hx' with ⟨i, hi⟩\n  exact ⟨i, hi.2⟩\n· intro h\n  ext x\n  constructor\n  · intro hx\n    rcases mem_iUnion.mp hx with ⟨i, hi⟩\n    exact hi.1\n  · intro hx\n    rcases h x hx with ⟨i, hi⟩\n    exact mem_iUnion.mpr ⟨i, ⟨hx, hi⟩⟩",
+  "final_proof_chars": 229,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 844,
+      "reply": "```lean\nconstructor\n· intro h x hx\n  have : x ∈ ⋃ i, Ioc a (f i) := by\n    rw [h]\n    exact hx\n  rcases mem_iUnion.mp this with ⟨i, hi⟩\n  exact ⟨i, hi.2⟩\n· intro h\n  ext x\n  constructor\n  · intro hx\n    rcases mem_iUnion.mp hx with ⟨i, hi⟩\n    exact hi.1\n  · intro hx\n    rcases h x hx with ⟨i, hi⟩\n    exact mem_iUnion.mpr ⟨i, ⟨hx, hi⟩⟩\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [h]\n    exact hx\n  rcases mem_iUnion.mp this with ⟨i, hi⟩\n  exact ⟨i, hi.2⟩\n· intro h\n  ext x\n  constructor\n  · intro hx\n    rcases mem_iUnion.mp hx with ⟨i, hi⟩\n    exact hi.1\n  · intro hx\n    rcases h x hx with ⟨i, hi⟩\n    exact mem_iUnion.mpr ⟨i, ⟨hx, hi⟩⟩",
+      "proof_info": {
+        "chars": 230,
+        "lines": 13,
+        "names": 5,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_831.lean:12:6: error(lean.unknownIdentifier): Unknown identifier `h`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_831.lean:11:60: error: unsolved goals\nι : Sort u\nα : Type v\ninst✝ : LinearOrder α\nf : ι → α\na : α\n⊢ ⋃ i, Ioc a (f i) = Ioi a ↔ ∀ (x : α), a < x → ∃ i, x ≤ f i\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_831.lean:13:6: error: unexpected identifier; expected command\n",
+        "build_ms": 1867,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderIntervalSetDisjoint\n\nuniverse u v w\nvariable {ι : Sort u} {α : Type v} {β : Type w}\nopen Set\nopen OrderDual (toDual)\nnamespace Set\nvariable [LinearOrder α] {a₁ a₂ b₁ b₂ : α}\n\ntheorem p0605_plain {f : ι → α} {a : α} :\n    ⋃ i, Ioc a (f i) = Ioi a ↔ ∀ x, a < x → ∃ i, x ≤ f i := by\n  rw [h]\n      exact hx\n    rcases mem_iUnion.mp this with ⟨i, hi⟩\n    exact ⟨i, hi.2⟩\n  · intro h\n    ext x\n    constructor\n    · intro hx\n      rcases mem_iUnion.mp hx with ⟨i, hi⟩\n      exact hi.1\n    · intro hx\n      rcases h x hx with ⟨i, hi⟩\n      exact mem_iUnion.mpr ⟨i, ⟨hx, hi⟩⟩\nend Set\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_831.lean:12:6: error(lean.unknownIdentifier): Unknown identifier `h`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_831.lean:11:60: error: unsolved goals\nι : Sort u\nα : Type v\ninst✝ : LinearOrder α\nf : ι → α\na : α\n⊢ ⋃ i, Ioc a (f i) = Ioi a ↔ ∀ (x : α), a < x → ∃ i, x ≤ f i\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_831.lean:13:6: error: unexpected identifier; expected command"
+    },
+    {
+      "phase": "repair",
+      "call_index": 845,
+      "reply": "```lean\nconstructor\n· intro h x hx\n  have hx' : x ∈ ⋃ i, Ioc a (f i) := by\n    rw [h]\n    exact hx\n  rcases mem_iUnion.mp hx' with ⟨i, hi⟩\n  exact ⟨i, hi.2⟩\n· intro h\n  ext x\n  constructor\n  · intro hx\n    rcases mem_iUnion.mp hx with ⟨i, hi⟩\n    exact hi.1\n  · intro hx\n    rcases h x hx with ⟨i, hi⟩\n    exact mem_iUnion.mpr ⟨i, ⟨hx, hi⟩⟩\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [h]\n    exact hx\n  rcases mem_iUnion.mp hx' with ⟨i, hi⟩\n  exact ⟨i, hi.2⟩\n· intro h\n  ext x\n  constructor\n  · intro hx\n    rcases mem_iUnion.mp hx with ⟨i, hi⟩\n    exact hi.1\n  · intro hx\n    rcases h x hx with ⟨i, hi⟩\n    exact mem_iUnion.mpr ⟨i, ⟨hx, hi⟩⟩",
+      "proof_info": {
+        "chars": 229,
+        "lines": 13,
+        "names": 5,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_835.lean:12:6: error(lean.unknownIdentifier): Unknown identifier `h`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_835.lean:11:60: error: unsolved goals\nι : Sort u\nα : Type v\ninst✝ : LinearOrder α\nf : ι → α\na : α\n⊢ ⋃ i, Ioc a (f i) = Ioi a ↔ ∀ (x : α), a < x → ∃ i, x ≤ f i\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_835.lean:13:6: error: unexpected identifier; expected command\n",
+        "build_ms": 2104,
+        "check_file": "import MaithRepr.Mid2Shadow.OrderIntervalSetDisjoint\n\nuniverse u v w\nvariable {ι : Sort u} {α : Type v} {β : Type w}\nopen Set\nopen OrderDual (toDual)\nnamespace Set\nvariable [LinearOrder α] {a₁ a₂ b₁ b₂ : α}\n\ntheorem p0605_plain {f : ι → α} {a : α} :\n    ⋃ i, Ioc a (f i) = Ioi a ↔ ∀ x, a < x → ∃ i, x ≤ f i := by\n  rw [h]\n      exact hx\n    rcases mem_iUnion.mp hx' with ⟨i, hi⟩\n    exact ⟨i, hi.2⟩\n  · intro h\n    ext x\n    constructor\n    · intro hx\n      rcases mem_iUnion.mp hx with ⟨i, hi⟩\n      exact hi.1\n    · intro hx\n      rcases h x hx with ⟨i, hi⟩\n      exact mem_iUnion.mpr ⟨i, ⟨hx, hi⟩⟩\nend Set\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_835.lean:12:6: error(lean.unknownIdentifier): Unknown identifier `h`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_835.lean:11:60: error: unsolved goals\nι : Sort u\nα : Type v\ninst✝ : LinearOrder α\nf : ι → α\na : α\n⊢ ⋃ i, Ioc a (f i) = Ioi a ↔ ∀ (x : α), a < x → ∃ i, x ≤ f i\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_835.lean:13:6: error: unexpected identifier; expected command"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 844,
+      "lemma": "p0605",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:17:42+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Interval/Set/Disjoint.lean\nuniverse u v w\nvariable {ι : Sort u} {α : Type v} {β : Type w}\nopen Set\nopen OrderDual (toDual)\nnamespace Set\nvariable [LinearOrder α] {a₁ a₂ b₁ b₂ : α}\n```\n\nTheorem statement:\n```lean\ntheorem p0605_plain {f : ι → α} {a : α} :\n    ⋃ i, Ioc a (f i) = Ioi a ↔ ∀ x, a < x → ∃ i, x ≤ f i\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· intro h x hx\n  have : x ∈ ⋃ i, Ioc a (f i) := by\n    rw [h]\n    exact hx\n  rcases mem_iUnion.mp this with ⟨i, hi⟩\n  exact ⟨i, hi.2⟩\n· intro h\n  ext x\n  constructor\n  · intro hx\n    rcases mem_iUnion.mp hx with ⟨i, hi⟩\n    exact hi.1\n  · intro hx\n    rcases h x hx with ⟨i, hi⟩\n    exact mem_iUnion.mpr ⟨i, ⟨hx, hi⟩⟩\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 146,
+        "prompt_tokens": 493,
+        "total_tokens": 639,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 9.1238e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 9.1238e-05,
+          "upstream_inference_prompt_cost": 4.8314e-05,
+          "upstream_inference_completions_cost": 4.2924e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 845,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 845,
+      "lemma": "p0605",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:17:45+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Order/Interval/Set/Disjoint.lean\nuniverse u v w\nvariable {ι : Sort u} {α : Type v} {β : Type w}\nopen Set\nopen OrderDual (toDual)\nnamespace Set\nvariable [LinearOrder α] {a₁ a₂ b₁ b₂ : α}\n```\n\nTheorem statement:\n```lean\ntheorem p0605_plain {f : ι → α} {a : α} :\n    ⋃ i, Ioc a (f i) = Ioi a ↔ ∀ x, a < x → ∃ i, x ≤ f i\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\nconstructor\n· intro h x hx\n  have : x ∈ ⋃ i, Ioc a (f i) := by\n    rw [h]\n    exact hx\n  rcases mem_iUnion.mp this with ⟨i, hi⟩\n  exact ⟨i, hi.2⟩\n· intro h\n  ext x\n  constructor\n  · intro hx\n    rcases mem_iUnion.mp hx with ⟨i, hi⟩\n    exact hi.1\n  · intro hx\n    rcases h x hx with ⟨i, hi⟩\n    exact mem_iUnion.mpr ⟨i, ⟨hx, hi⟩⟩\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_831.lean:12:6: error(lean.unknownIdentifier): Unknown identifier `h`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_831.lean:11:60: error: unsolved goals\nι : Sort u\nα : Type v\ninst✝ : LinearOrder α\nf : ι → α\na : α\n⊢ ⋃ i, Ioc a (f i) = Ioi a ↔ ∀ (x : α), a < x → ∃ i, x ≤ f i\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_831.lean:13:6: error: unexpected identifier; expected command\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· intro h x hx\n  have hx' : x ∈ ⋃ i, Ioc a (f i) := by\n    rw [h]\n    exact hx\n  rcases mem_iUnion.mp hx' with ⟨i, hi⟩\n  exact ⟨i, hi.2⟩\n· intro h\n  ext x\n  constructor\n  · intro hx\n    rcases mem_iUnion.mp hx with ⟨i, hi⟩\n    exact hi.1\n  · intro hx\n    rcases h x hx with ⟨i, hi⟩\n    exact mem_iUnion.mpr ⟨i, ⟨hx, hi⟩⟩\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 151,
+        "prompt_tokens": 912,
+        "total_tokens": 1063,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 512,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 8.509928e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 8.509928e-05,
+          "upstream_inference_prompt_cost": 4.070528e-05,
+          "upstream_inference_completions_cost": 4.4394e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 834,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:17:47+00:00"
+}

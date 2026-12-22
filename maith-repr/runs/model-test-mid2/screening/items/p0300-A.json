@@ -1,0 +1,203 @@
+{
+  "lemma": "p0300",
+  "group": "Int",
+  "file": "MaithRepr/Mid2Bench/DataIntModEq_p0300.lean",
+  "statement": "theorem p0300_plain : a ≡ b [ZMOD -n] ↔ a ≡ b [ZMOD n]",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Int/ModEq.lean\nnamespace Int\nvariable {m n a b c d : ℤ}\n```\n\nTheorem statement:\n```lean\ntheorem p0300_plain : a ≡ b [ZMOD -n] ↔ a ≡ b [ZMOD n]\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "a103d9fb85cbfe9f5876c38de8fe9c71df8799bd09a9660e097b3772a96c64c2",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "constructor\n· intro h\n  rw [Int.ModEq] at h ⊢\n  rwa [Int.emod_neg] at h\n· intro h\n  rw [Int.ModEq] at h ⊢\n  rwa [Int.emod_neg]",
+  "final_proof_chars": 118,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 392,
+      "reply": "```lean\n  constructor\n  · intro h\n    exact h.neg_right\n  · intro h\n    exact h.neg_right\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "constructor\n· intro h\n  exact h.neg_right\n· intro h\n  exact h.neg_right",
+      "proof_info": {
+        "chars": 67,
+        "lines": 5,
+        "names": 2,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_384.lean:9:12: error(lean.invalidField): Invalid field `neg_right`: The environment does not contain `Eq.neg_right`, so it is not possible to project the field `neg_right` from an expression\n  h\nof type `a % -n = b % -n`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_384.lean:11:12: error(lean.invalidField): Invalid field `neg_right`: The environment does not contain `Eq.neg_right`, so it is not possible to project the field `neg_right` from an expression\n  h\nof type `a % n = b % n`\n",
+        "build_ms": 2340,
+        "check_file": "import MaithRepr.Mid2Shadow.DataIntModEq\n\nnamespace Int\nvariable {m n a b c d : ℤ}\n\ntheorem p0300_plain : a ≡ b [ZMOD -n] ↔ a ≡ b [ZMOD n] := by\n  constructor\n  · intro h\n    exact h.neg_right\n  · intro h\n    exact h.neg_right\nend Int\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_384.lean:9:12: error(lean.invalidField): Invalid field `neg_right`: The environment does not contain `Eq.neg_right`, so it is not possible to project the field `neg_right` from an expression\n  h\nof type `a % -n = b % -n`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_384.lean:11:12: error(lean.invalidField): Invalid field `neg_right`: The environment does not contain `Eq.neg_right`, so it is not possible to project the field `neg_right` from an expression\n  h\nof type `a % n = b % n`"
+    },
+    {
+      "phase": "repair",
+      "call_index": 393,
+      "reply": "```lean\n  constructor\n  · intro h\n    rw [Int.ModEq] at h ⊢\n    rwa [Int.emod_neg] at h\n  · intro h\n    rw [Int.ModEq] at h ⊢\n    rwa [Int.emod_neg]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "constructor\n· intro h\n  rw [Int.ModEq] at h ⊢\n  rwa [Int.emod_neg] at h\n· intro h\n  rw [Int.ModEq] at h ⊢\n  rwa [Int.emod_neg]",
+      "proof_info": {
+        "chars": 118,
+        "lines": 7,
+        "names": 4,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_387.lean:10:4: error: Tactic `assumption` failed\n\ncase mp\nn a b : ℤ\nh : a % n = b % -n\n⊢ a % n = b % n\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_387.lean:13:4: error: Tactic `assumption` failed\n\ncase mpr\nn a b : ℤ\nh : a % n = b % n\n⊢ a % n = b % -n\n",
+        "build_ms": 2360,
+        "check_file": "import MaithRepr.Mid2Shadow.DataIntModEq\n\nnamespace Int\nvariable {m n a b c d : ℤ}\n\ntheorem p0300_plain : a ≡ b [ZMOD -n] ↔ a ≡ b [ZMOD n] := by\n  constructor\n  · intro h\n    rw [Int.ModEq] at h ⊢\n    rwa [Int.emod_neg] at h\n  · intro h\n    rw [Int.ModEq] at h ⊢\n    rwa [Int.emod_neg]\nend Int\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_387.lean:10:4: error: Tactic `assumption` failed\n\ncase mp\nn a b : ℤ\nh : a % n = b % -n\n⊢ a % n = b % n\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_387.lean:13:4: error: Tactic `assumption` failed\n\ncase mpr\nn a b : ℤ\nh : a % n = b % n\n⊢ a % n = b % -n"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 392,
+      "lemma": "p0300",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:11:43+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Int/ModEq.lean\nnamespace Int\nvariable {m n a b c d : ℤ}\n```\n\nTheorem statement:\n```lean\ntheorem p0300_plain : a ≡ b [ZMOD -n] ↔ a ≡ b [ZMOD n]\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  constructor\n  · intro h\n    exact h.neg_right\n  · intro h\n    exact h.neg_right\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 422,
+        "total_tokens": 454,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 5.0764e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 5.0764e-05,
+          "upstream_inference_prompt_cost": 4.1356e-05,
+          "upstream_inference_completions_cost": 9.408e-06
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 391,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 393,
+      "lemma": "p0300",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:11:46+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/Int/ModEq.lean\nnamespace Int\nvariable {m n a b c d : ℤ}\n```\n\nTheorem statement:\n```lean\ntheorem p0300_plain : a ≡ b [ZMOD -n] ↔ a ≡ b [ZMOD n]\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\n  constructor\n  · intro h\n    exact h.neg_right\n  · intro h\n    exact h.neg_right\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_384.lean:9:12: error(lean.invalidField): Invalid field `neg_right`: The environment does not contain `Eq.neg_right`, so it is not possible to project the field `neg_right` from an expression\n  h\nof type `a % -n = b % -n`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_384.lean:11:12: error(lean.invalidField): Invalid field `neg_right`: The environment does not contain `Eq.neg_right`, so it is not possible to project the field `neg_right` from an expression\n  h\nof type `a % n = b % n`\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  constructor\n  · intro h\n    rw [Int.ModEq] at h ⊢\n    rwa [Int.emod_neg] at h\n  · intro h\n    rw [Int.ModEq] at h ⊢\n    rwa [Int.emod_neg]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 709,
+        "total_tokens": 774,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 384,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 5.208896e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 5.208896e-05,
+          "upstream_inference_prompt_cost": 3.297896e-05,
+          "upstream_inference_completions_cost": 1.911e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 511,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:11:48+00:00"
+}

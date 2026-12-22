@@ -1,0 +1,203 @@
+{
+  "lemma": "p0101",
+  "group": "Additive",
+  "file": "MaithRepr/Mid2Bench/CombinatoricsAdditiveCovBySMul_p0101.lean",
+  "statement": "theorem p0101_plain : CovBySMul M 0 A B ↔ A = ∅",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/Additive/CovBySMul.lean\nopen scoped Finset Pointwise\nvariable {M N X : Type*} [Monoid M] [Monoid N] [MulAction M X] [MulAction N X] {K L : ℝ}\n  {A A₁ A₂ B B₁ B₂ C : Set X}\nvariable (M) in\n```\n\nTheorem statement:\n```lean\ntheorem p0101_plain : CovBySMul M 0 A B ↔ A = ∅\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "6823e80a7f6444941b336af8d5cc045ea5216e10ee01d5fa2212056d83058ebe",
+  "one_shot_success": false,
+  "repair_attempted": true,
+  "repair_fixed": false,
+  "final_success": false,
+  "edit_count": 1,
+  "accepted_phase": null,
+  "accepted_proof": null,
+  "accepted_proof_chars": null,
+  "final_proof": "rw [Set.zero_smul_set]\n    exact hB\n  exact h.not_subset hx0\n· intro h\n  subst h\n  constructor\n  · intro x hx\n    simp at hx\n  · intro x hx\n    simp at hx",
+  "final_proof_chars": 132,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 125,
+      "reply": "```lean\nconstructor\n· intro h\n  by_contra hne\n  obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.mpr hne\n  have hx' : x ∈ (0 : ℝ) • A := by\n    rw [zero_smul_set]\n    exact hx\n  have hB : x ∈ B := h.subset hx'\n  have hx0 : x ∈ (0 : ℝ) • B := by\n    rw [zero_smul_set]\n    exact hB\n  exact h.not_subset hx0\n· intro h\n  subst h\n  constructor\n  · intro x hx\n    simp at hx\n  · intro x hx\n    simp at hx\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [zero_smul_set]\n    exact hB\n  exact h.not_subset hx0\n· intro h\n  subst h\n  constructor\n  · intro x hx\n    simp at hx\n  · intro x hx\n    simp at hx",
+      "proof_info": {
+        "chars": 128,
+        "lines": 10,
+        "names": 2,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_121.lean:9:6: error(lean.unknownIdentifier): Unknown identifier `zero_smul_set`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_121.lean:8:51: error: unsolved goals\nM : Type u_1\nX : Type u_3\ninst✝¹ : Monoid M\ninst✝ : MulAction M X\nA B : Set X\n⊢ CovBySMul M 0 A B ↔ A = ∅\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_121.lean:10:6: error: unexpected identifier; expected command\n",
+        "build_ms": 2522,
+        "check_file": "import MaithRepr.Mid2Shadow.CombinatoricsAdditiveCovBySMul\n\nopen scoped Finset Pointwise\nvariable {M N X : Type*} [Monoid M] [Monoid N] [MulAction M X] [MulAction N X] {K L : ℝ}\n  {A A₁ A₂ B B₁ B₂ C : Set X}\nvariable (M) in\n\ntheorem p0101_plain : CovBySMul M 0 A B ↔ A = ∅ := by\n  rw [zero_smul_set]\n      exact hB\n    exact h.not_subset hx0\n  · intro h\n    subst h\n    constructor\n    · intro x hx\n      simp at hx\n    · intro x hx\n      simp at hx\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_121.lean:9:6: error(lean.unknownIdentifier): Unknown identifier `zero_smul_set`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_121.lean:8:51: error: unsolved goals\nM : Type u_1\nX : Type u_3\ninst✝¹ : Monoid M\ninst✝ : MulAction M X\nA B : Set X\n⊢ CovBySMul M 0 A B ↔ A = ∅\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_121.lean:10:6: error: unexpected identifier; expected command"
+    },
+    {
+      "phase": "repair",
+      "call_index": 126,
+      "reply": "```lean\nconstructor\n· intro h\n  by_contra hne\n  obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.mpr hne\n  have hx' : x ∈ (0 : ℝ) • A := by\n    rw [Set.zero_smul_set]\n    exact hx\n  have hB : x ∈ B := h.subset hx'\n  have hx0 : x ∈ (0 : ℝ) • B := by\n    rw [Set.zero_smul_set]\n    exact hB\n  exact h.not_subset hx0\n· intro h\n  subst h\n  constructor\n  · intro x hx\n    simp at hx\n  · intro x hx\n    simp at hx\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "rw [Set.zero_smul_set]\n    exact hB\n  exact h.not_subset hx0\n· intro h\n  subst h\n  constructor\n  · intro x hx\n    simp at hx\n  · intro x hx\n    simp at hx",
+      "proof_info": {
+        "chars": 132,
+        "lines": 10,
+        "names": 2,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": false,
+        "compiler_returncode": 1,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_125.lean:9:6: error(lean.unknownIdentifier): Unknown constant `Set.zero_smul_set`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_125.lean:8:51: error: unsolved goals\nM : Type u_1\nX : Type u_3\ninst✝¹ : Monoid M\ninst✝ : MulAction M X\nA B : Set X\n⊢ CovBySMul M 0 A B ↔ A = ∅\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_125.lean:10:6: error: unexpected identifier; expected command\n",
+        "build_ms": 2674,
+        "check_file": "import MaithRepr.Mid2Shadow.CombinatoricsAdditiveCovBySMul\n\nopen scoped Finset Pointwise\nvariable {M N X : Type*} [Monoid M] [Monoid N] [MulAction M X] [MulAction N X] {K L : ℝ}\n  {A A₁ A₂ B B₁ B₂ C : Set X}\nvariable (M) in\n\ntheorem p0101_plain : CovBySMul M 0 A B ↔ A = ∅ := by\n  rw [Set.zero_smul_set]\n      exact hB\n    exact h.not_subset hx0\n  · intro h\n    subst h\n    constructor\n    · intro x hx\n      simp at hx\n    · intro x hx\n      simp at hx\n"
+      },
+      "success": false,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_125.lean:9:6: error(lean.unknownIdentifier): Unknown constant `Set.zero_smul_set`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_125.lean:8:51: error: unsolved goals\nM : Type u_1\nX : Type u_3\ninst✝¹ : Monoid M\ninst✝ : MulAction M X\nA B : Set X\n⊢ CovBySMul M 0 A B ↔ A = ∅\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_125.lean:10:6: error: unexpected identifier; expected command"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 125,
+      "lemma": "p0101",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:08:04+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/Additive/CovBySMul.lean\nopen scoped Finset Pointwise\nvariable {M N X : Type*} [Monoid M] [Monoid N] [MulAction M X] [MulAction N X] {K L : ℝ}\n  {A A₁ A₂ B B₁ B₂ C : Set X}\nvariable (M) in\n```\n\nTheorem statement:\n```lean\ntheorem p0101_plain : CovBySMul M 0 A B ↔ A = ∅\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· intro h\n  by_contra hne\n  obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.mpr hne\n  have hx' : x ∈ (0 : ℝ) • A := by\n    rw [zero_smul_set]\n    exact hx\n  have hB : x ∈ B := h.subset hx'\n  have hx0 : x ∈ (0 : ℝ) • B := by\n    rw [zero_smul_set]\n    exact hB\n  exact h.not_subset hx0\n· intro h\n  subst h\n  constructor\n  · intro x hx\n    simp at hx\n  · intro x hx\n    simp at hx\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 167,
+        "prompt_tokens": 477,
+        "total_tokens": 644,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 9.5844e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 9.5844e-05,
+          "upstream_inference_prompt_cost": 4.6746e-05,
+          "upstream_inference_completions_cost": 4.9098e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 992,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    },
+    {
+      "call_index": 126,
+      "lemma": "p0101",
+      "condition": "A",
+      "phase": "repair",
+      "started_at": "2026-12-22T12:08:08+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Combinatorics/Additive/CovBySMul.lean\nopen scoped Finset Pointwise\nvariable {M N X : Type*} [Monoid M] [Monoid N] [MulAction M X] [MulAction N X] {K L : ℝ}\n  {A A₁ A₂ B B₁ B₂ C : Set X}\nvariable (M) in\n```\n\nTheorem statement:\n```lean\ntheorem p0101_plain : CovBySMul M 0 A B ↔ A = ∅\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        },
+        {
+          "role": "assistant",
+          "content": "```lean\nconstructor\n· intro h\n  by_contra hne\n  obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.mpr hne\n  have hx' : x ∈ (0 : ℝ) • A := by\n    rw [zero_smul_set]\n    exact hx\n  have hB : x ∈ B := h.subset hx'\n  have hx0 : x ∈ (0 : ℝ) • B := by\n    rw [zero_smul_set]\n    exact hB\n  exact h.not_subset hx0\n· intro h\n  subst h\n  constructor\n  · intro x hx\n    simp at hx\n  · intro x hx\n    simp at hx\n```"
+        },
+        {
+          "role": "user",
+          "content": "Your proof did not compile or was rejected by the checker. The checker reported:\n```text\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_121.lean:9:6: error(lean.unknownIdentifier): Unknown identifier `zero_smul_set`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_121.lean:8:51: error: unsolved goals\nM : Type u_1\nX : Type u_3\ninst✝¹ : Monoid M\ninst✝ : MulAction M X\nA B : Set X\n⊢ CovBySMul M 0 A B ↔ A = ∅\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_121.lean:10:6: error: unexpected identifier; expected command\n```\nFix it and return only the complete replacement proof body (after `:= by`) in one fenced `lean` code block. You get one repair attempt. Follow the same condition rules as before."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\nconstructor\n· intro h\n  by_contra hne\n  obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.mpr hne\n  have hx' : x ∈ (0 : ℝ) • A := by\n    rw [Set.zero_smul_set]\n    exact hx\n  have hB : x ∈ B := h.subset hx'\n  have hx0 : x ∈ (0 : ℝ) • B := by\n    rw [Set.zero_smul_set]\n    exact hB\n  exact h.not_subset hx0\n· intro h\n  subst h\n  constructor\n  · intro x hx\n    simp at hx\n  · intro x hx\n    simp at hx\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 171,
+        "prompt_tokens": 910,
+        "total_tokens": 1081,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 512,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 9.078328e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 9.078328e-05,
+          "upstream_inference_prompt_cost": 4.050928e-05,
+          "upstream_inference_completions_cost": 5.0274e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1354,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:08:10+00:00"
+}

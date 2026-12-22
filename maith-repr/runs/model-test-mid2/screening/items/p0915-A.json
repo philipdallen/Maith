@@ -1,0 +1,111 @@
+{
+  "lemma": "p0915",
+  "group": "List",
+  "file": "MaithRepr/Mid2Bench/DataListZip_p0915.lean",
+  "statement": "theorem p0915_plain (l : List α) : (revzip l).map Prod.swap = revzip l.reverse",
+  "condition": "A",
+  "condition_name": "plain, shortcuts allowed",
+  "initial_prompt": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/List/Zip.lean\nuniverse u\nopen Nat\nnamespace List\nvariable {α : Type u} {β γ δ ε : Type*}\n```\n\nTheorem statement:\n```lean\ntheorem p0915_plain (l : List α) : (revzip l).map Prod.swap = revzip l.reverse\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`).",
+  "initial_prompt_sha256": "948d528a8f1ddd502ff3a2b73fef97e7543b67aebbabfdfae6ec20da8fc1998f",
+  "one_shot_success": true,
+  "repair_attempted": false,
+  "repair_fixed": false,
+  "final_success": true,
+  "edit_count": 0,
+  "accepted_phase": "initial",
+  "accepted_proof": "induction l with\n| nil => rfl\n| cons a l ih =>\n  cases l with\n  | nil => rfl\n  | cons b l =>\n    simp [revzip, ih, List.map_map, Function.comp_def]",
+  "accepted_proof_chars": 137,
+  "final_proof": "induction l with\n| nil => rfl\n| cons a l ih =>\n  cases l with\n  | nil => rfl\n  | cons b l =>\n    simp [revzip, ih, List.map_map, Function.comp_def]",
+  "final_proof_chars": 137,
+  "used_layer": [],
+  "cap_hit": false,
+  "attempts": [
+    {
+      "phase": "initial",
+      "call_index": 1277,
+      "reply": "```lean\n  induction l with\n  | nil => rfl\n  | cons a l ih =>\n    cases l with\n    | nil => rfl\n    | cons b l =>\n      simp [revzip, ih, List.map_map, Function.comp_def]\n```",
+      "api_error": null,
+      "finish_reason": "stop",
+      "cap_hit": false,
+      "proof": "induction l with\n| nil => rfl\n| cons a l ih =>\n  cases l with\n  | nil => rfl\n  | cons b l =>\n    simp [revzip, ih, List.map_map, Function.comp_def]",
+      "proof_info": {
+        "chars": 137,
+        "lines": 7,
+        "names": 2,
+        "used_layer": [],
+        "used_shortcuts": []
+      },
+      "validation_errors": [],
+      "compile": {
+        "compile_attempted": true,
+        "compile_success": true,
+        "compiler_returncode": 0,
+        "compiler_output": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1260.lean:15:20: warning: This simp argument is unused:\n  ih\n\nHint: Omit it from the simp argument list.\n  simp [revzip, i̵h̵,̵ ̵List.map_map, Function.comp_def]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1260.lean:15:24: warning: This simp argument is unused:\n  List.map_map\n\nHint: Omit it from the simp argument list.\n  simp [revzip, ih, L̵i̵s̵t̵.̵m̵a̵p̵_̵m̵a̵p̵,̵ ̵Function.comp_def]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1260.lean:15:38: warning: This simp argument is unused:\n  Function.comp_def\n\nHint: Omit it from the simp argument list.\n  simp [revzip, ih, List.map_map,̵ ̵F̵u̵n̵c̵t̵i̵o̵n̵.̵c̵o̵m̵p̵_̵d̵e̵f̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+        "build_ms": 2184,
+        "check_file": "import MaithRepr.Mid2Shadow.DataListZip\n\nuniverse u\nopen Nat\nnamespace List\nvariable {α : Type u} {β γ δ ε : Type*}\n\ntheorem p0915_plain (l : List α) : (revzip l).map Prod.swap = revzip l.reverse := by\n  induction l with\n  | nil => rfl\n  | cons a l ih =>\n    cases l with\n    | nil => rfl\n    | cons b l =>\n      simp [revzip, ih, List.map_map, Function.comp_def]\nend List\n"
+      },
+      "success": true,
+      "checker_error": "/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1260.lean:15:20: warning: This simp argument is unused:\n  ih\n\nHint: Omit it from the simp argument list.\n  simp [revzip, i̵h̵,̵ ̵List.map_map, Function.comp_def]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1260.lean:15:24: warning: This simp argument is unused:\n  List.map_map\n\nHint: Omit it from the simp argument list.\n  simp [revzip, ih, L̵i̵s̵t̵.̵m̵a̵p̵_̵m̵a̵p̵,̵ ̵Function.comp_def]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/workspace/project/maith-repr-gh/maith-repr/MaithRepr/Mid2Tmp/chk_125210_1260.lean:15:38: warning: This simp argument is unused:\n  Function.comp_def\n\nHint: Omit it from the simp argument list.\n  simp [revzip, ih, List.map_map,̵ ̵F̵u̵n̵c̵t̵i̵o̵n̵.̵c̵o̵m̵p̵_̵d̵e̵f̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    }
+  ],
+  "calls": [
+    {
+      "call_index": 1277,
+      "lemma": "p0915",
+      "condition": "A",
+      "phase": "initial",
+      "started_at": "2026-12-22T12:23:32+00:00",
+      "request": {
+        "model": "deepseek-v4.1-flash",
+        "max_tokens": 1024,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      },
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are OpenHands agent, a helpful AI assistant that can interact with a computer to solve tasks.\n\nYou are helping write one Lean 4 proof. Follow the user's instructions exactly. Return only the proof body in one fenced `lean` code block."
+        },
+        {
+          "role": "user",
+          "content": "Solve one Lean 4 theorem using Mathlib. The checker inserts your proof body into a copy of the bench file and runs `lake build`. Return only the proof body that belongs after `:= by`, inside one fenced `lean` code block. Do not repeat the theorem statement, imports, `by`, or any explanation. You get one attempt.\n\nLean context:\n```lean\n-- Source: Mathlib/Data/List/Zip.lean\nuniverse u\nopen Nat\nnamespace List\nvariable {α : Type u} {β γ δ ε : Type*}\n```\n\nTheorem statement:\n```lean\ntheorem p0915_plain (l : List α) : (revzip l).map Prod.swap = revzip l.reverse\n  <your proof body goes here>\n```\n\nCondition A — plain Lean, shortcuts allowed:\n- Write ordinary Lean 4 tactics only. Do not use MaithRepr layer constructs.\n- You may use any Mathlib lemma from the Lean file's imports.\n- You may use `exact?`, `aesop`, and `simp`.\n- Do not use `sorry`, `admit`, or new `axiom` declarations.\n\nPlain-style examples (pattern only; these are not bench lemmas):\n```lean\nexample (n : Nat) : n * 0 = 0 := by\n  exact Nat.mul_zero n\n\nexample (n m : Nat) : (n + 1) + m = n + m + 1 := by\n  calc (n + 1) + m = (n + m) + 1 := by rw [Nat.succ_add]\n    _ = n + m + 1 := rfl\n```\n\nReturn only one fenced `lean` code block containing the proof body (the lines after `:= by`)."
+        }
+      ],
+      "ok": true,
+      "content": "```lean\n  induction l with\n  | nil => rfl\n  | cons a l ih =>\n    cases l with\n    | nil => rfl\n    | cons b l =>\n      simp [revzip, ih, List.map_map, Function.comp_def]\n```",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 434,
+        "total_tokens": 492,
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "image_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "video_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        },
+        "cost": 5.9584e-05,
+        "is_byok": false,
+        "cost_details": {
+          "upstream_inference_cost": 5.9584e-05,
+          "upstream_inference_prompt_cost": 4.2532e-05,
+          "upstream_inference_completions_cost": 1.7052e-05
+        }
+      },
+      "model": "deepseek-v4.1-flash",
+      "provider": "DeepInfra",
+      "api_error": null,
+      "elapsed_ms": 1021,
+      "http_attempts": 1,
+      "cap_hit": false,
+      "charged_cost_usd": 0.0
+    }
+  ],
+  "finished_at": "2026-12-22T12:23:34+00:00"
+}
