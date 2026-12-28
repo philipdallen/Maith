@@ -1,5 +1,10 @@
 # Maith: Semantic IR for Lean Mathematics
 
+> **A Lean 4 pipeline directed by a non-mathematician — agents draft, the kernel decides.** Started 2026-07.
+
+_Context: the checker (Lean 4) in Phil Allen's AI-first program — see the [profile evidence index](https://github.com/philipdallen/philipdallen); sibling checker [PleaNP](https://github.com/philipdallen/PleaNP); dashboard [HuB](https://github.com/philipdallen/HuB)._
+
+
 ## 1) Research Question
 
 Can language models become better theorem provers if trained on a representation of mathematics that exposes semantic structure rather than source syntax?
