@@ -1,5 +1,8 @@
 # Maith: Semantic IR for Lean Mathematics
 
+> **A Lean 4 pipeline directed by a non-mathematician — agents draft, the kernel decides.** Started 2026-07.
+
+
 ## 1) Research Question
 
 Can language models become better theorem provers if trained on a representation of mathematics that exposes semantic structure rather than source syntax?
